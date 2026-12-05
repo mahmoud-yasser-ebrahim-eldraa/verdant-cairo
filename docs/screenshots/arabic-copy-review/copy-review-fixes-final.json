@@ -1,0 +1,187 @@
+[
+  {
+    "page": "journal",
+    "width": 360,
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": 0,
+    "h1": "مجلة فيردانت",
+    "note": "6 قصص في المجلة لحد دلوقتي",
+    "count": "6 قصص",
+    "errors": [],
+    "hasDuplicate": false,
+    "hasEnglish": false,
+    "hasArabicSix": true
+  },
+  {
+    "page": "about",
+    "width": 360,
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": 0,
+    "has4Zones": true,
+    "has4ZoneWrong": false,
+    "errors": []
+  },
+  {
+    "page": "dashboard",
+    "width": 360,
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": 0,
+    "hasMacroWord": false,
+    "errors": []
+  },
+  {
+    "page": "journal",
+    "width": 390,
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": 0,
+    "h1": "مجلة فيردانت",
+    "note": "6 قصص في المجلة لحد دلوقتي",
+    "count": "6 قصص",
+    "errors": [],
+    "hasDuplicate": false,
+    "hasEnglish": false,
+    "hasArabicSix": true
+  },
+  {
+    "page": "about",
+    "width": 390,
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": 0,
+    "has4Zones": true,
+    "has4ZoneWrong": false,
+    "errors": []
+  },
+  {
+    "page": "dashboard",
+    "width": 390,
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": 0,
+    "hasMacroWord": false,
+    "errors": []
+  },
+  {
+    "page": "journal",
+    "width": 768,
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": 0,
+    "h1": "مجلة فيردانت",
+    "note": "6 قصص في المجلة لحد دلوقتي",
+    "count": "6 قصص",
+    "errors": [],
+    "hasDuplicate": false,
+    "hasEnglish": false,
+    "hasArabicSix": true
+  },
+  {
+    "page": "about",
+    "width": 768,
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": 0,
+    "has4Zones": true,
+    "has4ZoneWrong": false,
+    "errors": []
+  },
+  {
+    "page": "dashboard",
+    "width": 768,
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": 0,
+    "hasMacroWord": false,
+    "errors": []
+  },
+  {
+    "page": "journal",
+    "width": 1024,
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": 0,
+    "h1": "مجلة فيردانت",
+    "note": "6 قصص في المجلة لحد دلوقتي",
+    "count": "6 قصص",
+    "errors": [],
+    "hasDuplicate": false,
+    "hasEnglish": false,
+    "hasArabicSix": true
+  },
+  {
+    "page": "about",
+    "width": 1024,
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": 0,
+    "has4Zones": true,
+    "has4ZoneWrong": false,
+    "errors": []
+  },
+  {
+    "page": "dashboard",
+    "width": 1024,
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": 0,
+    "hasMacroWord": false,
+    "errors": []
+  },
+  {
+    "page": "privacy",
+    "width": 1024,
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": 0,
+    "legalMacroFixed": true,
+    "legalMacroOld": false,
+    "errors": []
+  },
+  {
+    "page": "journal-filter",
+    "category": "Nutrition",
+    "width": 1440,
+    "count": "3 قصص في التغذية",
+    "gridTitle": "اقرا كمان",
+    "englishLeftover": false,
+    "arabicCategory": true
+  },
+  {
+    "page": "journal-filter",
+    "category": "Habits",
+    "width": 1440,
+    "count": "قصة واحدة في العادات",
+    "gridTitle": "قصص العادات",
+    "englishLeftover": false,
+    "arabicCategory": true
+  },
+  {
+    "page": "journal-filter",
+    "category": "Sustainability",
+    "width": 1440,
+    "count": "قصتان في الاستدامة",
+    "gridTitle": "قصص الاستدامة",
+    "englishLeftover": false,
+    "arabicCategory": true
+  },
+  {
+    "page": "journal-filter",
+    "category": "Kitchen",
+    "width": 1440,
+    "count": "0 قصة في المطبخ",
+    "gridTitle": "قصص المطبخ",
+    "englishLeftover": false,
+    "arabicCategory": true
+  },
+  {
+    "page": "journal-search",
+    "width": 1440,
+    "count": "0 قصة ماشية مع «quinoa»",
+    "gridTitle": "أحدث القصص",
+    "englishLeftover": false
+  }
+]

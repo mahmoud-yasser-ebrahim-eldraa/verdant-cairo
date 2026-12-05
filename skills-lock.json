@@ -1,0 +1,21 @@
+{
+  "skills": {
+    "responsive-design": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "computedHash": "3ff2c1acd7067b5fbd30dc370364054f7d470d26e288cf3d454fed457478cdc0",
+      "installMode": "copy",
+      "skillPath": "plugins/ui-design/skills/responsive-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "responsiveness-check": {
+      "commit": "1260fa7439b36b18dbf16648ccc7fb44783f6c23",
+      "computedHash": "3fb35e3eb00d025118efc29a190e768c5a4183571e559f50b387783eab4c6c40",
+      "installMode": "copy",
+      "skillPath": "plugins/dev-tools/skills/responsiveness-check/SKILL.md",
+      "source": "jezweb/claude-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

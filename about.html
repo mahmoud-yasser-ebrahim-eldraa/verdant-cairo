@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our story — Verdant</title>
+  <meta name="description" content="Food with roots. How Verdant began in a Maadi home kitchen, the farms and people behind every meal, and why we put season, sourcing and your health first.">
+  <meta property="og:title" content="Our story — Verdant">
+  <meta property="og:description" content="Food with roots. The story of a Cairo kitchen built on seasonal produce, fourteen local farms and meals you can trust.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://verdant.example/about.html">
+  <meta property="og:image" content="https://verdant.example/assets/images/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Our story — Verdant">
+  <meta name="twitter:description" content="Food with roots. The story of a Cairo kitchen built on seasonal produce, fourteen local farms and meals you can trust.">
+  <meta name="twitter:image" content="https://verdant.example/assets/images/og-cover.jpg">
+  <link rel="canonical" href="https://verdant.example/about.html">
+  <meta name="theme-color" content="#F26A1B">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/clash-display-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Shell bootstrap: runs before the stylesheets so a dismissed
+       announcement is already reflected in the reserved shell height.
+       Parser-blocking by design; it is not an event handler. -->
+  <script>
+    (function () {
+      try {
+        if (window.sessionStorage.getItem("verdant.announce") === "1") {
+          document.documentElement.classList.add("shell-announcement-dismissed");
+        }
+      } catch (err) { /* storage blocked: keep the reserved bar */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/fonts.css?v=8">
+  <link rel="stylesheet" href="assets/css/base.css?v=8">
+  <link rel="stylesheet" href="assets/css/layout.css?v=8">
+  <link rel="stylesheet" href="assets/css/components.css?v=8">
+  <link rel="stylesheet" href="assets/css/pages/story.css?v=8">
+  <link rel="stylesheet" href="assets/css/theme-market.css?v=8">
+  <link rel="stylesheet" href="assets/css/rtl.css?v=8">
+  <link rel="stylesheet" href="assets/css/i18n.css?v=8">
+  <link rel="stylesheet" href="assets/css/motion.css?v=8">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "Restaurant",
+      "LocalBusiness"
+    ],
+    "name": "Verdant",
+    "url": "https://verdant.example/",
+    "image": "https://verdant.example/assets/images/og-cover.jpg",
+    "telephone": "+20 100 123 4567",
+    "email": "hello@verdant.eg",
+    "priceRange": "EGP",
+    "servesCuisine": [
+      "Egyptian",
+      "Healthy"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "14 Road 9",
+      "addressLocality": "Maadi",
+      "addressRegion": "Cairo",
+      "addressCountry": "EG"
+    },
+    "sameAs": [
+      "https://www.instagram.com/verdant.eg",
+      "https://www.facebook.com/verdant.eg",
+      "https://www.tiktok.com/@verdant.eg"
+    ]
+  }
+  </script>
+</head>
+<body data-page="about">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="story-hero" aria-labelledby="about-hero-title">
+      <div class="container story-hero__grid">
+        <div class="story-hero__copy reveal">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="index.html">Home</a></li>
+              <li aria-current="page">About</li>
+            </ol>
+          </nav>
+          <p class="eyebrow">Our story</p>
+          <h1 id="about-hero-title">Food with <span class="serif-italic">roots.</span></h1>
+          <p class="lede story-hero__lede">
+            Verdant began with weekly lunches cooked for neighbours in Maadi. It still begins the
+            same way every morning: with what is in season nearby, and with the question of
+            whether a meal will leave you properly fed, not just full.
+          </p>
+          <div class="story-hero__actions">
+            <a class="btn btn--primary" href="menu.html">Taste the difference
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+            </a>
+            <a class="btn btn--secondary" href="contact.html">Come say hello</a>
+          </div>
+          <p class="story-hero__meta">
+            <span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-leaf"></use></svg> Seasonal · Local · Chef-crafted</span>
+            <span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-map-pin"></use></svg> Made on Road 9, Maadi</span>
+          </p>
+        </div>
+
+        <div class="story-hero__media reveal" style="--i:1">
+          <figure class="story-hero__figure torn-edge">
+            <img src="assets/images/story-foods.jpg" alt="A table of Verdant dishes made with seasonal vegetables, grains and herbs" width="1200" height="1334" fetchpriority="high" decoding="async">
+            <figcaption class="story-hero__caption">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chef"></use></svg>
+              <span><strong>The Road 9 kitchen.</strong> Every menu is tasted at the pass before it reaches yours.</span>
+            </figcaption>
+          </figure>
+          <span class="story-hero__chip">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-truck"></use></svg>
+            14 farms · 4 Cairo zones
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manifesto -->
+    <section class="section section--tight section--cream" aria-labelledby="manifesto-title">
+      <div class="container">
+        <div class="reveal" style="--i:0">
+          <div class="story-rule" aria-hidden="true"></div>
+          <h2 id="manifesto-title" class="sr-only">Our manifesto</h2>
+          <p class="story-manifesto__statement">
+            We believe food should be <em>rooted</em> — in season, in place, and in the people
+            who grow and cook it.
+          </p>
+        </div>
+        <div class="story-manifesto__body reveal" style="--i:1">
+          <p>
+            Most healthy eating advice asks you to think harder about food. We think the kitchen
+            should do that work for you. When tomatoes are ripe, we use them. When lentils and
+            greens are at their best, they become the centre of the plate. A meal built this way
+            rarely needs rules added afterwards, because the flavour is already doing the persuading.
+          </p>
+          <p>
+            That is why every Verdant meal shows its calories, macros and allergens plainly, and
+            why our menus change with the Egyptian seasons. You should be able to see what you are
+            eating, where it came from, and what it will give you — then simply enjoy it.
+          </p>
+        </div>
+        <p class="story-manifesto__signature reveal" style="--i:2">
+          <span class="story-manifesto__signature-name">The Verdant kitchen</span>
+          <span class="story-manifesto__signature-role">Nour El-Sayed, founder and head chef · Maadi, Cairo</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="section--forest story-stats" aria-label="Verdant in numbers">
+      <div class="container">
+        <div class="grid grid--4 story-stats__grid stagger" data-stats-grid>
+          <div class="stat stat--light reveal"><span class="stat__value">12,000+</span><span class="stat__label">Meals served</span></div>
+          <div class="stat stat--light reveal"><span class="stat__value">14</span><span class="stat__label">Local farms</span></div>
+          <div class="stat stat--light reveal"><span class="stat__value">92%</span><span class="stat__label">Plant-forward menu</span></div>
+          <div class="stat stat--light reveal"><span class="stat__value">0</span><span class="stat__label">Single-use plastic</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section class="section story-values" aria-labelledby="values-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">What we hold to</p>
+          <h2 id="values-title">Four things we will not compromise</h2>
+          <p class="lede">These are not slogans for the website. They are the checks we run when a menu, a supplier or a delivery day is being decided.</p>
+        </div>
+        <div class="grid grid--4 stagger" data-values-grid>
+          <article class="value-card reveal">
+            <span class="value-card__num" aria-hidden="true">01</span>
+            <span class="value-card__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-leaf"></use></svg></span>
+            <h3 class="value-card__title">Seasonal first</h3>
+            <p class="value-card__text">We plan menus around what Egyptian farms are harvesting well, so ingredients arrive ripe, nearby and full of flavour.</p>
+          </article>
+          <article class="value-card reveal">
+            <span class="value-card__num" aria-hidden="true">02</span>
+            <span class="value-card__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-shield"></use></svg></span>
+            <h3 class="value-card__title">Radical transparency</h3>
+            <p class="value-card__text">Calories, macros, allergens, sourcing and prices are shown plainly on every meal. No fine print, no hidden extras.</p>
+          </article>
+          <article class="value-card reveal">
+            <span class="value-card__num" aria-hidden="true">03</span>
+            <span class="value-card__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-heart"></use></svg></span>
+            <h3 class="value-card__title">Fair to farmers</h3>
+            <p class="value-card__text">We agree seasonal prices in advance and order steadily through the year, giving partner farms income they can plan around.</p>
+          </article>
+          <article class="value-card reveal">
+            <span class="value-card__num" aria-hidden="true">04</span>
+            <span class="value-card__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-recycle"></use></svg></span>
+            <h3 class="value-card__title">Waste nothing</h3>
+            <p class="value-card__text">Trimmings become stocks, stale bread becomes croutons and the rest goes to compost. Our packaging contains no single-use plastic.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="section section--cream" aria-labelledby="timeline-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">How we got here</p>
+          <h2 id="timeline-title">From a home kitchen to four zones</h2>
+          <p class="lede">We grew slowly on purpose, one kitchen and one delivery area at a time.</p>
+        </div>
+        <div class="story-timeline-wrap">
+          <ol class="story-timeline stagger" data-timeline-list>
+            <li class="story-timeline__item reveal">
+              <span class="story-timeline__year"><time datetime="2019">2019</time></span>
+              <div class="story-timeline__body">
+                <h3 class="story-timeline__title">A kitchen table idea</h3>
+                <p class="story-timeline__text">Nour starts cooking weekly lunches for neighbours in Maadi from a home kitchen and a borrowed freezer.</p>
+              </div>
+            </li>
+            <li class="story-timeline__item reveal">
+              <span class="story-timeline__year"><time datetime="2021">2021</time></span>
+              <div class="story-timeline__body">
+                <h3 class="story-timeline__title">Our first kitchen</h3>
+                <p class="story-timeline__text">Verdant opens its first professional kitchen on Road 9 in Maadi and serves its first hundred meals a week.</p>
+              </div>
+            </li>
+            <li class="story-timeline__item reveal">
+              <span class="story-timeline__year"><time datetime="2023">2023</time></span>
+              <div class="story-timeline__body">
+                <h3 class="story-timeline__title">5,000 meals served</h3>
+                <p class="story-timeline__text">The planner launches, and regular weekly ordering becomes the heart of how Cairo customers eat with us.</p>
+              </div>
+            </li>
+            <li class="story-timeline__item reveal">
+              <span class="story-timeline__year"><time datetime="2025">2025</time></span>
+              <div class="story-timeline__body">
+                <h3 class="story-timeline__title">Zero-waste packaging</h3>
+                <p class="story-timeline__text">We remove single-use plastic from every order and set up compost partnerships for kitchen scraps.</p>
+              </div>
+            </li>
+            <li class="story-timeline__item reveal">
+              <span class="story-timeline__year"><time datetime="2026">2026</time></span>
+              <div class="story-timeline__body">
+                <h3 class="story-timeline__title">Four delivery zones</h3>
+                <p class="story-timeline__text">Fourteen partner farms now supply the kitchen, delivering daily to Maadi, Zamalek, New Cairo and Sheikh Zayed.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section" aria-labelledby="team-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">The people</p>
+          <h2 id="team-title">Cooked and checked by people you can name</h2>
+          <p class="lede">A head chef who tastes everything, a nutrition lead who cooks the numbers at home, and the two people who make sure it all arrives on time.</p>
+        </div>
+        <div class="grid grid--4 stagger" data-team-grid>
+          <article class="story-team-card reveal">
+            <div class="story-team-card__media">
+              <img src="assets/images/team/nour.webp" alt="Portrait of Nour El-Sayed" width="600" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="story-team-card__body">
+              <h3 class="story-team-card__name">Nour El-Sayed</h3>
+              <span class="story-team-card__role">Founder &amp; Head Chef</span>
+              <p class="story-team-card__bio">Nour founded Verdant in Maadi and still tastes every new menu before it reaches the pass.</p>
+            </div>
+          </article>
+          <article class="story-team-card reveal">
+            <div class="story-team-card__media">
+              <img src="assets/images/team/karim.webp" alt="Portrait of Karim Hassan" width="600" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="story-team-card__body">
+              <h3 class="story-team-card__name">Karim Hassan</h3>
+              <span class="story-team-card__role">Nutrition Lead</span>
+              <p class="story-team-card__bio">Karim checks every recipe for a useful balance of protein, fibre and energy, then cooks it at home to make sure the numbers also work in a real kitchen.</p>
+            </div>
+          </article>
+          <article class="story-team-card reveal">
+            <div class="story-team-card__media">
+              <img src="assets/images/team/salma.webp" alt="Portrait of Salma Fathy" width="600" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="story-team-card__body">
+              <h3 class="story-team-card__name">Salma Fathy</h3>
+              <span class="story-team-card__role">Head of Sourcing</span>
+              <p class="story-team-card__bio">Salma works directly with fourteen local farms to plan menus around the Egyptian seasons.</p>
+            </div>
+          </article>
+          <article class="story-team-card reveal">
+            <div class="story-team-card__media">
+              <img src="assets/images/team/omar.webp" alt="Portrait of Omar Adel" width="600" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="story-team-card__body">
+              <h3 class="story-team-card__name">Omar Adel</h3>
+              <span class="story-team-card__role">Operations</span>
+              <p class="story-team-card__bio">Omar runs the kitchen schedule, delivery slots and our zero-waste system from morning prep to last order.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sourcing -->
+    <section class="section section--cream story-sourcing" aria-labelledby="sourcing-title">
+      <div class="container split split--start">
+        <div class="reveal">
+          <div class="section-head" style="margin-block-end:0">
+            <p class="eyebrow">Sourcing</p>
+            <h2 id="sourcing-title">Fourteen farms, four seasons, one kitchen</h2>
+            <p class="lede">Salma plans the menu backwards from the harvest calendar. When a crop is plentiful, it leads the menu. When it is not, we wait for it.</p>
+          </div>
+          <ul class="story-sourcing__list">
+            <li class="story-sourcing__item">
+              <span class="story-sourcing__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-leaf"></use></svg></span>
+              <div>
+                <h3>Vegetables and herbs</h3>
+                <p>Leafy greens, tomatoes, courgette and herbs from partner farms across the Nile Delta, cut close to cooking day.</p>
+              </div>
+            </li>
+            <li class="story-sourcing__item">
+              <span class="story-sourcing__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-wheat"></use></svg></span>
+              <div>
+                <h3>Grains and legumes</h3>
+                <p>Freekeh, lentils, chickpeas and beans from valley suppliers we order from steadily, all year round.</p>
+              </div>
+            </li>
+            <li class="story-sourcing__item">
+              <span class="story-sourcing__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-milk"></use></svg></span>
+              <div>
+                <h3>Dairy, eggs and labneh</h3>
+                <p>From local creameries near Cairo, chosen for freshness and for how they cook, not just how they travel.</p>
+              </div>
+            </li>
+            <li class="story-sourcing__item">
+              <span class="story-sourcing__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-apple"></use></svg></span>
+              <div>
+                <h3>Fruit, in its moment</h3>
+                <p>Citrus in winter, melons and stone fruit when they ripen properly — eaten fresh, juiced or folded into salads.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="story-sourcing__panel reveal" style="--i:1">
+          <h3>How to read our labels</h3>
+          <p>
+            Every meal lists its ingredients, allergens and nutrition before you order. If an
+            ingredient comes from a partner farm, the menu season tells you when it is at its best.
+            Prices are agreed with farmers in advance for the season, so a good harvest is shared
+            rather than squeezed.
+          </p>
+          <p>
+            Packaging is recyclable fibre with no single-use plastic, and kitchen scraps go to
+            compost partners. Trimmings become stocks first — waste is the last resort, not the bin.
+          </p>
+          <div class="story-sourcing__badges" aria-label="Sourcing commitments">
+            <span class="badge badge--forest"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-leaf"></use></svg> Seasonal sourcing</span>
+            <span class="badge badge--forest"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-recycle"></use></svg> No single-use plastic</span>
+            <span class="badge badge--sun"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg> Allergens on every meal</span>
+            <span class="badge badge--terracotta"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-heart"></use></svg> Fair seasonal prices</span>
+          </div>
+          <p class="story-section-note" style="margin-top:1rem">Commitment badges shown for this demo illustrate how sourcing information is presented on each meal.</p>
+          <div class="story-sourcing__zones">
+            <span class="story-sourcing__zones-label">Delivering to</span>
+            <span class="chip">Maadi</span>
+            <span class="chip">Zamalek</span>
+            <span class="chip">New Cairo</span>
+            <span class="chip">Sheikh Zayed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section--tight" aria-labelledby="about-cta-title">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <h2 id="about-cta-title">Taste the difference</h2>
+            <p>Seasonal food, balanced by a nutritionist and cooked in Maadi. Start with this week’s menu, or tell us what you are planning.</p>
+          </div>
+          <div class="cta-band__actions">
+            <a class="btn btn--light" href="menu.html">Explore the menu
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+            </a>
+            <a class="btn btn--terracotta" href="contact.html">Come say hello</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="cart-root"></div>
+  <div id="search-root"></div>
+  <div id="modal-root"></div>
+  <div class="toast-root" id="toast-root" role="region" aria-label="Notifications" aria-live="polite"></div>
+  <div id="mobile-root"></div>
+
+  <script src="assets/js/data.js?v=8" defer></script>
+  <script src="assets/js/data-ar.js?v=8" defer></script>
+  <script src="assets/js/i18n-dictionary.js?v=8" defer></script>
+  <script src="assets/js/i18n-dictionary-eg.js?v=8" defer></script>
+  <script src="assets/js/i18n.js?v=8" defer></script>
+  <script src="assets/js/store.js?v=8" defer></script>
+  <script src="assets/js/ui.js?v=8" defer></script>
+  <script src="assets/js/layout.js?v=8" defer></script>
+  <script src="assets/js/pages/about.js?v=8" defer></script>
+  <script src="assets/js/motion.js?v=8" defer></script>
+  <script src="assets/js/pwa.js?v=8" defer></script>
+</body>
+</html>

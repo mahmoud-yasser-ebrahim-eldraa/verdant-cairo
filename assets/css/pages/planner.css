@@ -1,0 +1,828 @@
+/* ==========================================================================
+   Verdant — planner.css (page-owned styles for planner.html)
+   Builds on the shared planner components in components.css. Everything
+   here is scoped to body[data-page="planner"] or a .planner-* / .picker-*
+   page class. Layout is mobile-first: 1 column, then 2 at 720px, then a
+   compact 7-column week with vertical slots at 1100px.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. HERO
+   ========================================================================== */
+
+.planner-saved-note {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: .55rem;
+  margin: 0;
+  font-size: .95rem;
+  font-weight: 620;
+  color: var(--forest-deep);
+}
+
+.planner-saved-note svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: .2rem;
+  color: var(--leaf);
+  flex: none;
+}
+
+.planner-hero__aside-title {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.planner-hero__aside-title svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--terracotta-dark);
+}
+
+.planner-hero__stats {
+  display: grid;
+  gap: .55rem;
+  margin: 0;
+}
+
+.planner-hero__stats > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block-end: .55rem;
+  border-block-end: 1px dashed var(--line-strong);
+}
+
+.planner-hero__stats > div:last-child {
+  border-block-end: 0;
+  padding-block-end: 0;
+}
+
+.planner-hero__stats dt {
+  margin: 0;
+  font-size: .88rem;
+  font-weight: 620;
+  color: var(--muted);
+}
+
+.planner-hero__stats dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--forest-deep);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.planner-hero__aside-note {
+  margin: 0;
+  font-size: .88rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+
+/* ==========================================================================
+   2. BOARD & CONTROL PANEL
+   ========================================================================== */
+
+.planner-board {
+  padding-block-end: calc(var(--section) * .6);
+}
+
+.planner-controls {
+  margin-block-end: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.planner-controls__body {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.planner-controls__grid {
+  display: grid;
+  gap: 1rem 1.5rem;
+  align-items: start;
+}
+
+.planner-controls__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+  margin-top: .25rem;
+}
+
+.planner-controls__actions .btn:not(.planner-print) {
+  flex: 1 1 150px;
+}
+
+.planner-targets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 2rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background-color: var(--cream);
+}
+
+.planner-targets__title {
+  margin: 0;
+  font-size: .92rem;
+  font-weight: 700;
+  color: var(--forest-deep);
+}
+
+.planner-targets__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 2rem;
+  margin: 0;
+}
+
+.planner-targets__item {
+  display: grid;
+  gap: .05rem;
+}
+
+.planner-targets__item dt {
+  margin: 0;
+  font-size: .8rem;
+  font-weight: 620;
+  color: var(--muted);
+}
+
+.planner-targets__item dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--forest-deep);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.planner-week-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .4rem 1.5rem;
+  margin-block-end: 1rem;
+}
+
+.planner-week-title {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+}
+
+.planner-week-hint {
+  margin: 0;
+  font-size: .92rem;
+}
+
+
+/* ==========================================================================
+   3. WEEK GRID & SLOTS
+   ========================================================================== */
+
+/* The week takes the full board width at every size; the summary sits
+   below it as a wide card so the 7 day columns stay readable. */
+body[data-page="planner"] .planner-layout {
+  grid-template-columns: 1fr;
+}
+
+body[data-page="planner"] .planner-grid {
+  grid-template-columns: 1fr;
+}
+
+body[data-page="planner"] .slot {
+  padding: 0;
+  overflow: hidden;
+  min-height: 92px;
+}
+
+body[data-page="planner"] .slot:focus-within {
+  border-color: var(--forest);
+  box-shadow: 0 0 0 3px var(--lime);
+}
+
+/* The pick button fills the slot frame; the remove button is a sibling
+   so no interactive element is ever nested inside another button. */
+body[data-page="planner"] .slot__pick {
+  display: grid;
+  align-content: start;
+  gap: .4rem;
+  width: 100%;
+  height: 100%;
+  padding: .65rem;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+body[data-page="planner"] .slot__pick--empty {
+  place-items: center;
+  align-content: center;
+  text-align: center;
+}
+
+body[data-page="planner"] .slot__pick:focus-visible {
+  outline-offset: -3px;
+}
+
+body[data-page="planner"] .slot__empty {
+  gap: .45rem;
+}
+
+.planner-slot-plus {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background-color: var(--lime);
+  color: var(--forest-deep);
+}
+
+.planner-slot-plus svg {
+  width: 18px;
+  height: 18px;
+}
+
+body[data-page="planner"] .slot__remove {
+  z-index: 2;
+}
+
+/* Day-count meta in the card head: keep it at ink-soft for contrast
+   (the shared orange/meta colour falls below 4.5:1 on the head tint). */
+body[data-page="planner"] .day-card__head span {
+  color: var(--ink-soft);
+}
+
+
+/* ==========================================================================
+   4. WEEKLY SUMMARY
+   ========================================================================== */
+
+body[data-page="planner"] .planner-summary {
+  position: static;
+}
+
+.planner-summary__grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.planner-summary__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem 1rem;
+  margin-block-end: 1.1rem;
+}
+
+.planner-summary__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem 1rem;
+  margin-block-end: 1rem;
+}
+
+body[data-page="planner"] .planner-summary .stat__value {
+  font-size: 1.65rem;
+}
+
+body[data-page="planner"] .planner-summary .stat__label {
+  font-size: .85rem;
+}
+
+/* Summary note on the charcoal summary surface: sage keeps it above
+   4.5:1 where the muted tone fell short. */
+body[data-page="planner"] .planner-summary .summary-note {
+  color: var(--sage);
+}
+
+.planner-summary__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+  margin-top: 1.1rem;
+}
+
+.planner-summary__macros {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.planner-macro__hint {
+  margin: .15rem 0 0;
+  font-size: .8rem;
+}
+
+body[data-page="planner"] .macro-bar--kcal .macro-bar__fill {
+  background-color: var(--forest);
+}
+
+
+/* ==========================================================================
+   5. MEAL PICKER MODAL
+   ========================================================================== */
+
+.planner-picker__controls {
+  display: grid;
+  gap: 1rem;
+  margin-block-end: 1rem;
+}
+
+.planner-picker__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: .9rem 1.25rem;
+}
+
+.planner-picker__dietfield {
+  flex: 0 1 190px;
+}
+
+.planner-picker__diet {
+  min-height: 42px;
+  padding-block: .55rem;
+  font-size: .92rem;
+}
+
+.planner-picker__count {
+  margin: 0 0 .9rem;
+  font-size: .9rem;
+  font-weight: 620;
+}
+
+.picker-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.picker-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background-color: var(--paper);
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+
+.picker-card:hover {
+  border-color: var(--sage);
+  box-shadow: var(--shadow-sm);
+}
+
+.picker-card.is-selected {
+  border-color: var(--forest);
+  box-shadow: var(--shadow-sm);
+}
+
+.picker-card__img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background-color: var(--lime);
+}
+
+.picker-card__body {
+  display: grid;
+  align-content: start;
+  gap: .35rem;
+  flex: 1;
+  padding: .95rem 1rem 1rem;
+}
+
+.picker-card__title {
+  margin: 0;
+  font-size: 1.18rem;
+}
+
+.picker-card__meta {
+  margin: 0;
+  font-size: .84rem;
+  font-weight: 650;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.picker-card__desc {
+  margin: 0;
+  font-size: .88rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.picker-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-top: auto;
+  padding-top: .7rem;
+}
+
+.picker-card__choose.is-selected {
+  background-color: var(--lime);
+  color: var(--forest-deep);
+  box-shadow: none;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.planner-picker__foot {
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.planner-picker__remove {
+  color: var(--danger);
+}
+
+.planner-picker__empty {
+  margin: 0;
+}
+
+
+/* ==========================================================================
+   6. FOOTER CTA
+   ========================================================================== */
+
+.planner-cta {
+  padding-block-end: var(--section);
+}
+
+.planner-cta__ghost {
+  border: 1px solid var(--sage);
+  background-color: transparent;
+  color: var(--cream);
+}
+
+.planner-cta__ghost:hover {
+  background-color: var(--cream);
+  background-color: color-mix(in srgb, var(--cream) 12%, transparent);
+  color: var(--cream);
+}
+
+
+/* ==========================================================================
+   7. RESPONSIVE (720 / 1100 — slots become vertical in the 7-column week)
+   ========================================================================== */
+
+@media (min-width: 720px) {
+  body[data-page="planner"] .planner-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .planner-controls__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .planner-controls__actions {
+    grid-column: 1 / -1;
+  }
+
+  .planner-summary__stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .picker-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  body[data-page="planner"] .planner-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: .7rem;
+  }
+
+  .planner-controls__grid {
+    grid-template-columns: 240px 240px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .planner-controls__actions {
+    grid-column: auto;
+    justify-self: end;
+    margin-top: 1.85rem;
+  }
+
+  .planner-controls__actions .btn:not(.planner-print) {
+    flex: none;
+  }
+
+  .planner-summary__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem 3rem;
+    align-items: start;
+  }
+
+  .planner-summary__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Vertical slots: photography on top, name and macros below. */
+  body[data-page="planner"] .day-card__head {
+    padding: .65rem .6rem;
+    gap: .35rem;
+  }
+
+  body[data-page="planner"] .day-card__head h3 {
+    font-size: 1rem;
+  }
+
+  body[data-page="planner"] .day-card__head span {
+    font-size: .66rem;
+    text-align: end;
+  }
+
+  body[data-page="planner"] .day-card__slots {
+    gap: .5rem;
+    padding: .5rem;
+  }
+
+  body[data-page="planner"] .day-card__total {
+    padding: .6rem .65rem;
+    font-size: .76rem;
+  }
+
+  body[data-page="planner"] .slot {
+    min-height: 0;
+  }
+
+  body[data-page="planner"] .slot__pick {
+    padding: .55rem;
+  }
+
+  body[data-page="planner"] .slot.is-filled .slot__meal {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .5rem;
+    padding-right: 0;
+  }
+
+  body[data-page="planner"] .slot__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+  }
+
+  body[data-page="planner"] .slot__name {
+    font-size: .84rem;
+  }
+
+  body[data-page="planner"] .slot__meta {
+    font-size: .72rem;
+    white-space: normal;
+    line-height: 1.4;
+  }
+}
+
+
+/* ==========================================================================
+   8. REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="planner"] .slot:active {
+    transform: none;
+  }
+}
+
+
+/* ==========================================================================
+   9. PRINT — a clean landscape week sheet for the fridge door
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 10mm;
+  }
+
+  .planner-breadcrumbs,
+  .planner-saved-note,
+  .planner-hero__aside,
+  .planner-controls,
+  .planner-week-hint,
+  .planner-cta,
+  .planner-summary__actions,
+  body[data-page="planner"] .slot__remove,
+  .planner-picker__foot {
+    display: none !important;
+  }
+
+  .page-hero::before {
+    display: none !important;
+  }
+
+  .page-hero.planner-hero {
+    padding: 0 0 10px;
+  }
+
+  .planner-hero__content .lede,
+  .planner-hero__content .eyebrow {
+    display: none !important;
+  }
+
+  .planner-hero__content h1 {
+    font-size: 24pt;
+    margin: 0;
+  }
+
+  .planner-board {
+    padding: 0;
+  }
+
+  .planner-board .container--wide,
+  .planner-hero .container {
+    max-width: none;
+    padding: 0;
+  }
+
+  .planner-week-head {
+    margin-block-end: 8px;
+  }
+
+  .planner-week-title {
+    font-size: 14pt;
+  }
+
+  body[data-page="planner"] .planner-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  body[data-page="planner"] .day-card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  body[data-page="planner"] .day-card__head {
+    padding: 5px 6px;
+  }
+
+  body[data-page="planner"] .day-card__head h3 {
+    font-size: 10pt;
+  }
+
+  body[data-page="planner"] .day-card__slots {
+    gap: 5px;
+    padding: 5px;
+  }
+
+  body[data-page="planner"] .day-card__total {
+    padding: 5px 6px;
+    font-size: 8pt;
+  }
+
+  body[data-page="planner"] .slot {
+    min-height: 0;
+    box-shadow: none;
+  }
+
+  body[data-page="planner"] .slot__pick {
+    padding: 5px;
+    pointer-events: none;
+  }
+
+  body[data-page="planner"] .slot.is-filled .slot__meal {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding-right: 0;
+  }
+
+  body[data-page="planner"] .slot__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: 6px;
+  }
+
+  body[data-page="planner"] .slot__label {
+    font-size: 6.5pt;
+    margin-block-end: 2px;
+  }
+
+  body[data-page="planner"] .slot__name {
+    font-size: 8.5pt;
+  }
+
+  body[data-page="planner"] .slot__meta {
+    font-size: 7pt;
+    white-space: normal;
+  }
+
+  body[data-page="planner"] .planner-summary {
+    position: static;
+    margin-top: 12px;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .planner-summary__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 24px;
+  }
+
+  .planner-summary__stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+
+/* ==========================================================================
+   MARKET POLISH — orange slot actions, legible headings, mobile hero
+   blobs, and a print guard so the orange never reaches paper.
+   ========================================================================== */
+
+/* Headlines: relax the theme's tight tracking so words stay legible */
+body[data-page="planner"] #main h1,
+body[data-page="planner"] #main h2,
+body[data-page="planner"] #main h3 {
+  letter-spacing: -.01em;
+}
+
+/* Empty-slot plus becomes the market orange affordance */
+body[data-page="planner"] main .planner-slot-plus {
+  background-color: var(--terracotta);
+  color: var(--paper);
+}
+
+body[data-page="planner"] main .slot:hover .planner-slot-plus {
+  background-color: var(--terracotta-dark);
+}
+
+/* Remove (×) confirms in orange on hover/focus instead of staying grey */
+body[data-page="planner"] main .slot .slot__remove:hover,
+body[data-page="planner"] main .slot .slot__remove:focus-visible {
+  border-color: var(--terracotta);
+  background-color: var(--terracotta);
+  color: var(--paper);
+}
+
+@media (max-width: 720px) {
+  /* Page-hero blobs: shrink so they frame the headline instead of
+     sitting behind the lede text */
+  body[data-page="planner"] main .page-hero::before {
+    top: -110px;
+    right: -70px;
+    width: 200px;
+    height: 200px;
+    opacity: .45;
+  }
+
+  body[data-page="planner"] main .page-hero::after {
+    width: 110px;
+    height: 110px;
+    opacity: .08;
+  }
+}
+
+@media print {
+  body[data-page="planner"] main .planner-slot-plus {
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  body[data-page="planner"] main .slot .slot__remove:hover {
+    border-color: var(--line-strong);
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+}

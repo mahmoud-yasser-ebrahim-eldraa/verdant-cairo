@@ -1,0 +1,561 @@
+/* ==========================================================================
+   Verdant — pages/nutrition.css
+   Nutrition calculator: editorial hero, calculator card, results panel.
+   Shared primitives live in base/layout/components; this file only adds
+   page-scoped nutrition composition under body[data-page="nutrition"].
+   All colour comes from design tokens — no raw hex outside :root.
+   ========================================================================== */
+
+
+/* Hero ------------------------------------------------------------------ */
+
+body[data-page="nutrition"] .nutrition-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-block-start: 1.25rem;
+  margin-block-end: 0;
+}
+
+body[data-page="nutrition"] .nutrition-hero-note {
+  max-width: 56ch;
+  margin-block-start: 1.1rem;
+  margin-block-end: 0;
+}
+
+body[data-page="nutrition"] .nutrition-hero-aside h2 {
+  margin-block-end: .35rem;
+  font-size: 1.35rem;
+}
+
+body[data-page="nutrition"] .nutrition-hero-list {
+  display: grid;
+  gap: .9rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+body[data-page="nutrition"] .nutrition-hero-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: .7rem;
+  margin-top: 0;
+  font-size: .95rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+body[data-page="nutrition"] .nutrition-hero-list svg {
+  width: 22px;
+  height: 22px;
+  margin-top: .15rem;
+  color: var(--terracotta-dark);
+}
+
+body[data-page="nutrition"] .nutrition-hero-aside-note {
+  margin-block-end: 0;
+  font-size: .9rem;
+}
+
+
+/* Calculator ------------------------------------------------------------ */
+
+body[data-page="nutrition"] .nutrition-calc-section {
+  padding-block-start: 0;
+}
+
+body[data-page="nutrition"] .nutrition-calc-card {
+  max-width: 980px;
+}
+
+body[data-page="nutrition"] .nutrition-fieldset {
+  min-width: 0;
+}
+
+body[data-page="nutrition"] .nutrition-fieldset legend {
+  float: left;
+  width: 100%;
+  margin-block-end: .55rem;
+  padding: 0;
+  font-size: .92rem;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+body[data-page="nutrition"] .nutrition-fieldset .radio-group {
+  clear: left;
+}
+
+body[data-page="nutrition"] .nutrition-fieldset .field__error {
+  clear: left;
+}
+
+/* Let the real radio input receive clicks anywhere on its card (the shared
+   style shrinks it to 1px, which defeats direct clicks on the control). */
+body[data-page="nutrition"] .radio-card input {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  z-index: 1;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+body[data-page="nutrition"] .radio-card::after {
+  z-index: 2;
+  pointer-events: none;
+}
+
+body[data-page="nutrition"] .nutrition-calc-grid {
+  margin-block: 1.35rem;
+  row-gap: 1.25rem;
+}
+
+body[data-page="nutrition"] .nutrition-calc-grid .field {
+  align-content: start;
+}
+
+body[data-page="nutrition"] .nutrition-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1rem;
+  margin-block-start: 1.75rem;
+  padding-block-start: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+body[data-page="nutrition"] .nutrition-form-note {
+  margin-block-start: .85rem;
+  margin-block-end: 0;
+}
+
+
+/* Results --------------------------------------------------------------- */
+
+body[data-page="nutrition"] .nutrition-results {
+  max-width: 980px;
+  margin-block-start: 1.5rem;
+}
+
+body[data-page="nutrition"] .nutrition-results.is-visible {
+  animation: nutrition-rise 480ms var(--ease);
+}
+
+@keyframes nutrition-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body[data-page="nutrition"] .nutrition-results-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem 2.5rem;
+}
+
+body[data-page="nutrition"] .nutrition-results-eyebrow {
+  color: var(--lime);
+}
+
+body[data-page="nutrition"] .nutrition-result-summary {
+  max-width: 52ch;
+  margin-block-end: 0;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--cream);
+  color: color-mix(in srgb, var(--cream) 82%, transparent);
+}
+
+body[data-page="nutrition"] .nutrition-stale-note {
+  margin-block-start: .9rem;
+}
+
+/* .badge sets display:inline-flex after the [hidden] reset, so re-assert it */
+body[data-page="nutrition"] .nutrition-stale-note[hidden] {
+  display: none;
+}
+
+body[data-page="nutrition"] .nutrition-target {
+  display: grid;
+  justify-items: end;
+  gap: .2rem;
+  text-align: right;
+}
+
+body[data-page="nutrition"] .nutrition-target-value {
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  white-space: nowrap;
+}
+
+body[data-page="nutrition"] .nutrition-result-stats {
+  margin-block-start: 2rem;
+  padding-block-start: 1.5rem;
+  border-top: 1px solid var(--line);
+  border-top-color: color-mix(in srgb, var(--cream) 20%, transparent);
+}
+
+body[data-page="nutrition"] .nutrition-bmi {
+  margin-block-start: 2rem;
+  padding-block-start: 1.75rem;
+  border-top: 1px solid var(--line);
+  border-top-color: color-mix(in srgb, var(--cream) 20%, transparent);
+}
+
+body[data-page="nutrition"] .nutrition-bmi-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .85rem 2rem;
+}
+
+body[data-page="nutrition"] .nutrition-bmi-head h3 {
+  margin-block-end: .3rem;
+}
+
+body[data-page="nutrition"] .nutrition-bmi-note {
+  max-width: 48ch;
+  margin-block-end: 0;
+  font-size: .92rem;
+}
+
+body[data-page="nutrition"] .nutrition-bmi-value-wrap {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin-block-end: 0;
+}
+
+body[data-page="nutrition"] .nutrition-bmi-value {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.03em;
+  color: var(--lime);
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-page="nutrition"] .nutrition-bmi .bmi-scale {
+  margin-block-start: 2.4rem;
+}
+
+/* Proportional labels under the 14–40 scale (18.5 ≈ 17.3%, 25 ≈ 42.3%, 30 ≈ 61.5%) */
+body[data-page="nutrition"] .nutrition-bmi-labels {
+  position: relative;
+  height: 1.35rem;
+  margin-block-start: .55rem;
+}
+
+body[data-page="nutrition"] .nutrition-bmi-labels span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+body[data-page="nutrition"] .nutrition-bmi-labels span:first-child {
+  transform: none;
+}
+
+body[data-page="nutrition"] .nutrition-bmi-labels span:last-child {
+  transform: translateX(-100%);
+}
+
+body[data-page="nutrition"] .nutrition-bmi-categories {
+  margin-block-start: .35rem;
+  margin-block-end: 0;
+  font-size: .82rem;
+  line-height: 1.55;
+  color: var(--sage);
+  color: color-mix(in srgb, var(--cream) 72%, transparent);
+}
+
+body[data-page="nutrition"] .nutrition-macros-title {
+  margin-block-start: 2.25rem;
+}
+
+body[data-page="nutrition"] .nutrition-macro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-block-start: 1.1rem;
+}
+
+body[data-page="nutrition"] .nutrition-macro-card {
+  align-content: start;
+}
+
+body[data-page="nutrition"] .nutrition-macro-card .macro-ring {
+  margin-block-end: .65rem;
+}
+
+body[data-page="nutrition"] .nutrition-macro-card .macro-card__label {
+  margin-block-end: .15rem;
+  font-size: 1.05rem;
+}
+
+body[data-page="nutrition"] .nutrition-macro-card .macro-card__value {
+  margin-block-end: 0;
+}
+
+body[data-page="nutrition"] .nutrition-macro-tip {
+  margin-block-start: .55rem;
+  margin-block-end: 0;
+  font-size: .87rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+body[data-page="nutrition"] .nutrition-wells {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-block-start: 1.15rem;
+}
+
+body[data-page="nutrition"] .nutrition-well {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.2rem 1.25rem;
+  border: 1px solid var(--line);
+  border-color: color-mix(in srgb, var(--cream) 22%, transparent);
+  border-radius: var(--radius-md);
+  background-color: var(--forest);
+  background-color: color-mix(in srgb, var(--cream) 7%, transparent);
+}
+
+body[data-page="nutrition"] .nutrition-well__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  background-color: var(--lime);
+  background-color: color-mix(in srgb, var(--lime) 88%, transparent);
+  color: var(--forest-deep);
+}
+
+body[data-page="nutrition"] .nutrition-well__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+body[data-page="nutrition"] .nutrition-well__label {
+  margin-block-end: .1rem;
+  font-size: .72rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--sage);
+  color: color-mix(in srgb, var(--cream) 76%, transparent);
+}
+
+body[data-page="nutrition"] .nutrition-well__value {
+  margin-block-end: .15rem;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 620;
+  line-height: 1.15;
+  letter-spacing: -.015em;
+  color: var(--cream);
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-page="nutrition"] .nutrition-well__sub {
+  margin-block-end: 0;
+  font-size: .88rem;
+  line-height: 1.5;
+  color: var(--sage);
+  color: color-mix(in srgb, var(--cream) 76%, transparent);
+}
+
+body[data-page="nutrition"] .nutrition-results-foot {
+  display: grid;
+  gap: 1.25rem;
+  margin-block-start: 2rem;
+  padding-block-start: 1.75rem;
+  border-top: 1px solid var(--line);
+  border-top-color: color-mix(in srgb, var(--cream) 20%, transparent);
+}
+
+body[data-page="nutrition"] .nutrition-results-foot-note {
+  margin-block-start: .7rem;
+  margin-block-end: 0;
+  font-size: .9rem;
+  color: var(--sage);
+  color: color-mix(in srgb, var(--cream) 76%, transparent);
+}
+
+body[data-page="nutrition"] .nutrition-disclaimer {
+  max-width: 72ch;
+  margin-block-end: 0;
+  font-size: .85rem;
+  line-height: 1.6;
+  color: var(--sage);
+  color: color-mix(in srgb, var(--cream) 72%, transparent);
+}
+
+
+/* Accordion & balance cards ---------------------------------------------- */
+
+body[data-page="nutrition"] .nutrition-accordion {
+  max-width: 860px;
+}
+
+body[data-page="nutrition"] .nutrition-accordion .accordion__panel-inner {
+  max-width: 68ch;
+}
+
+/* Formula lists are valid <dl> markup (Lighthouse dlitem/definition-list):
+   the row <div> carries the card styling the shared .formula-list li rules
+   used to target, and each <code> lives inside its <dd> (a <div> in a <dl>
+   may only wrap dt/dd groups). The shared .formula-list dt/dd/code
+   descendant rules still apply; here <dd> is a flex row so the code chip
+   keeps its pushed-to-the-end position. */
+body[data-page="nutrition"] .formula-list__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .5rem 1rem;
+  padding: .95rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background-color: var(--paper);
+}
+
+body[data-page="nutrition"] .formula-list__row dd {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem 1rem;
+}
+
+body[data-page="nutrition"] .formula-list__row dd code {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+body[data-page="nutrition"] .nutrition-balance-card {
+  height: 100%;
+}
+
+
+/* CTA --------------------------------------------------------------------- */
+
+body[data-page="nutrition"] .nutrition-cta-section {
+  padding-block-start: 0;
+}
+
+
+/* Responsive -------------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  body[data-page="nutrition"] .nutrition-macro-grid {
+    gap: .9rem;
+  }
+}
+
+@media (max-width: 900px) {
+  body[data-page="nutrition"] .nutrition-target {
+    justify-items: start;
+    text-align: left;
+  }
+}
+
+@media (max-width: 720px) {
+  body[data-page="nutrition"] .nutrition-macro-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="nutrition"] .nutrition-wells {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="nutrition"] .nutrition-results-head {
+    flex-direction: column;
+  }
+
+  body[data-page="nutrition"] .nutrition-target {
+    justify-items: start;
+  }
+
+  body[data-page="nutrition"] .nutrition-actions .btn--lg {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  body[data-page="nutrition"] .nutrition-result-stats {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  body[data-page="nutrition"] .nutrition-bmi-labels span:nth-child(2) {
+    transform: translateX(-50%);
+  }
+
+  body[data-page="nutrition"] .nutrition-results-foot .btn--lg {
+    width: 100%;
+    white-space: normal;
+  }
+}
+
+
+/* Reduced motion ----------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="nutrition"] .nutrition-results.is-visible {
+    animation: none;
+  }
+}
+
+
+/* ==========================================================================
+   MARKET POLISH — legible headings/accordion, mobile hero blobs. The
+   calculator card, charcoal result panel, macro rings and BMI scale
+   already follow the market language via theme-market.css.
+   ========================================================================== */
+
+/* Headlines: relax the theme's tight tracking so words stay legible */
+body[data-page="nutrition"] #main h1,
+body[data-page="nutrition"] #main h2,
+body[data-page="nutrition"] #main h3 {
+  letter-spacing: -.01em;
+}
+
+/* Accordion triggers carry display tracking in the theme — open them up */
+body[data-page="nutrition"] main .nutrition-accordion .accordion__trigger {
+  letter-spacing: -.01em;
+}
+
+@media (max-width: 720px) {
+  /* Page-hero blobs: shrink so they frame the headline instead of
+     sitting behind the lede text */
+  body[data-page="nutrition"] main .page-hero::before {
+    top: -110px;
+    right: -70px;
+    width: 200px;
+    height: 200px;
+    opacity: .45;
+  }
+
+  body[data-page="nutrition"] main .page-hero::after {
+    width: 110px;
+    height: 110px;
+    opacity: .08;
+  }
+}

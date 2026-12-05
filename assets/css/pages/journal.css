@@ -1,0 +1,677 @@
+/* ==========================================================================
+   Verdant Journal — page styles (body[data-page="journal"])
+   Magazine masthead, sticky filters, featured story, article grid,
+   reader modal and newsletter. Shared tokens and primitives only.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Masthead
+   -------------------------------------------------------------------------- */
+
+body[data-page="journal"] .journal-masthead {
+  padding-block: clamp(44px, 7vw, 88px) clamp(36px, 5vw, 64px);
+  border-block-end: 1px solid var(--line);
+  background-color: var(--bone);
+}
+
+body[data-page="journal"] .journal-masthead__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, .8fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: end;
+}
+
+body[data-page="journal"] .journal-masthead__title {
+  margin: 0 0 1.1rem;
+  font-size: clamp(2.9rem, 6.5vw, 5rem);
+  font-weight: 560;
+  line-height: .98;
+  letter-spacing: -.035em;
+  color: var(--ink);
+}
+
+body[data-page="journal"] .journal-masthead__title em {
+  color: var(--forest);
+}
+
+body[data-page="journal"] .journal-masthead__intro {
+  margin-block-end: 0;
+  max-width: 56ch;
+}
+
+body[data-page="journal"] .journal-masthead__note {
+  padding: 1.35rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background-color: var(--paper);
+  box-shadow: var(--shadow-sm);
+}
+
+body[data-page="journal"] .journal-masthead__note-title {
+  margin: 0 0 .5rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+body[data-page="journal"] .journal-masthead__note p {
+  margin: 0 0 .7rem;
+  font-size: .96rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+body[data-page="journal"] .journal-masthead__note-meta {
+  margin-block-end: 0;
+  padding-block-start: .7rem;
+  border-block-start: 1px solid var(--line);
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--terracotta-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Filter bar
+   -------------------------------------------------------------------------- */
+
+body[data-page="journal"] .journal-filter__row {
+  align-items: center;
+}
+
+body[data-page="journal"] .journal-chips {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+body[data-page="journal"] .journal-search {
+  flex: 1 1 260px;
+  max-width: 400px;
+  margin-inline-start: auto;
+}
+
+body[data-page="journal"] .journal-filter__meta-row .filter-count {
+  margin-inline-start: 0;
+}
+
+body[data-page="journal"] .journal-filter__meta-row .filter-clear {
+  margin-inline-start: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Featured story
+   -------------------------------------------------------------------------- */
+
+body[data-page="journal"] .journal-featured-section {
+  padding-block: clamp(36px, 5vw, 64px) 0;
+}
+
+body[data-page="journal"] .journal-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  margin: 0 0 1rem;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--terracotta-dark);
+}
+
+body[data-page="journal"] .journal-kicker::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background-color: currentColor;
+  flex: none;
+}
+
+body[data-page="journal"] .journal-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background-color: var(--paper);
+  box-shadow: var(--shadow-sm);
+}
+
+body[data-page="journal"] .journal-featured__media {
+  position: relative;
+  display: block;
+  min-height: 360px;
+  overflow: hidden;
+  background-color: var(--lime);
+  text-decoration: none;
+}
+
+body[data-page="journal"] .journal-featured__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease);
+}
+
+body[data-page="journal"] .journal-featured__badge {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-start: 1rem;
+  z-index: 1;
+  box-shadow: var(--shadow-sm);
+}
+
+body[data-page="journal"] .journal-featured__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding: clamp(1.6rem, 3.5vw, 2.9rem);
+}
+
+body[data-page="journal"] .journal-featured__meta,
+body[data-page="journal"] .journal-reader__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .9rem;
+  font-size: .88rem;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+body[data-page="journal"] .journal-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+body[data-page="journal"] .journal-meta-item svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+body[data-page="journal"] .journal-featured__title {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+  font-weight: 580;
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  color: var(--ink);
+}
+
+body[data-page="journal"] .journal-featured__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+body[data-page="journal"] .journal-featured__title a:hover {
+  color: var(--forest);
+}
+
+body[data-page="journal"] .journal-featured__excerpt {
+  margin: 0;
+  max-width: 48ch;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+body[data-page="journal"] .journal-featured__author {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+}
+
+body[data-page="journal"] .journal-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  background-color: var(--lime);
+  color: var(--forest-deep);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: .02em;
+}
+
+body[data-page="journal"] .journal-featured__author-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+body[data-page="journal"] .journal-featured__author-text strong {
+  color: var(--ink);
+}
+
+body[data-page="journal"] .journal-featured__cta {
+  align-self: flex-start;
+  margin-block-start: .35rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body[data-page="journal"] .journal-featured__media:hover img {
+    transform: scale(1.04);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Article grid + empty state
+   -------------------------------------------------------------------------- */
+
+body[data-page="journal"] .journal-grid-section {
+  padding-block-end: var(--section);
+}
+
+body[data-page="journal"] .journal-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  margin-block-end: clamp(1.4rem, 3vw, 2.2rem);
+  padding-block-end: 1rem;
+  border-block-end: 1px solid var(--line);
+}
+
+body[data-page="journal"] .journal-grid-title {
+  margin: 0;
+}
+
+body[data-page="journal"] .journal-section-head__note {
+  margin: 0;
+  font-size: .94rem;
+}
+
+body[data-page="journal"] .journal-grid .article-card {
+  height: 100%;
+}
+
+body[data-page="journal"] .journal-empty-wrap {
+  padding-block-end: var(--section);
+}
+
+/* --------------------------------------------------------------------------
+   Newsletter
+   -------------------------------------------------------------------------- */
+
+body[data-page="journal"] .journal-newsletter__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+}
+
+body[data-page="journal"] .journal-newsletter__copy h2 {
+  margin: 0 0 .9rem;
+  color: var(--cream);
+}
+
+body[data-page="journal"] .journal-newsletter__copy p {
+  margin: 0;
+  max-width: 52ch;
+  line-height: 1.7;
+  color: var(--cream);
+  color: color-mix(in srgb, var(--cream) 82%, transparent);
+}
+
+body[data-page="journal"] .journal-newsletter-form .field__label {
+  color: var(--cream);
+}
+
+body[data-page="journal"] .journal-newsletter-form__row {
+  display: flex;
+  gap: .6rem;
+  align-items: stretch;
+}
+
+body[data-page="journal"] .journal-newsletter-form .input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border-color: transparent;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+body[data-page="journal"] .journal-newsletter-form .input::placeholder {
+  color: var(--muted);
+}
+
+body[data-page="journal"] .journal-newsletter-form .field__help {
+  margin-block-start: .6rem;
+  color: var(--lime);
+  color: color-mix(in srgb, var(--cream) 72%, transparent);
+}
+
+body[data-page="journal"] .journal-newsletter-form .field__error {
+  min-height: 1.4em;
+  margin-block-start: .35rem;
+  color: var(--sun);
+  font-weight: 650;
+}
+
+body[data-page="journal"] .journal-newsletter-form .field__error.is-success {
+  color: var(--lime);
+}
+
+/* --------------------------------------------------------------------------
+   Article reader modal
+   -------------------------------------------------------------------------- */
+
+/* Shared modal CSS keys visibility off .is-open (added by journal.js);
+   these scoped rules keep the reader visible regardless of ordering. */
+body[data-page="journal"] .journal-reader-modal {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+body[data-page="journal"] .journal-reader-modal .modal__backdrop {
+  opacity: 1;
+}
+
+body[data-page="journal"] .journal-reader-modal .modal__panel {
+  opacity: 1;
+  transform: none;
+}
+
+body[data-page="journal"] .journal-reader {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+body[data-page="journal"] .journal-reader__meta {
+  margin-block-end: 1rem;
+}
+
+body[data-page="journal"] .journal-reader__excerpt {
+  margin-block-end: 1.5rem;
+}
+
+body[data-page="journal"] .journal-reader__hero {
+  margin: 0 0 1.75rem;
+}
+
+body[data-page="journal"] .journal-reader__hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  background-color: var(--lime);
+}
+
+body[data-page="journal"] .journal-reader__prose {
+  margin-inline: auto;
+}
+
+/* Pull quotes carry the shared .prose paragraph sizing; restore display type. */
+body[data-page="journal"] .journal-reader__prose blockquote p {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+body[data-page="journal"] .journal-reader__prose blockquote footer {
+  margin-block-start: .9rem;
+}
+
+body[data-page="journal"] .journal-reader__prose blockquote cite {
+  font-family: var(--font-body);
+  font-size: .95rem;
+  font-style: normal;
+  font-weight: 650;
+  letter-spacing: .01em;
+  color: var(--muted);
+}
+
+body[data-page="journal"] .journal-author-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  margin-block-start: 2.5rem;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background-color: var(--paper);
+}
+
+body[data-page="journal"] .journal-author-card__img {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: var(--radius-pill);
+  background-color: var(--lime);
+}
+
+body[data-page="journal"] .journal-author-card__initials {
+  width: 96px;
+  height: 96px;
+  font-size: 1.7rem;
+}
+
+body[data-page="journal"] .journal-author-card__kicker {
+  margin: 0 0 .35rem;
+  font-size: .72rem;
+  font-weight: 750;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--terracotta-dark);
+}
+
+body[data-page="journal"] .journal-author-card h3 {
+  margin: 0;
+}
+
+body[data-page="journal"] .journal-author-card__role {
+  margin: .25rem 0 .6rem;
+  font-size: .92rem;
+  font-weight: 650;
+}
+
+body[data-page="journal"] .journal-author-card__body p:last-child {
+  margin-block-end: 0;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+body[data-page="journal"] .journal-related {
+  margin-block-start: 2.5rem;
+}
+
+body[data-page="journal"] .journal-related__title {
+  margin: 0 0 1rem;
+}
+
+body[data-page="journal"] .journal-related__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+body[data-page="journal"] .journal-related__grid .article-card {
+  height: 100%;
+}
+
+body[data-page="journal"] .journal-reader__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .7rem;
+  margin-block-start: 2rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--line);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive (shared breakpoints: 1100 / 900 / 720 / 520)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  body[data-page="journal"] .journal-masthead__grid {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  body[data-page="journal"] .journal-masthead__note {
+    max-width: 580px;
+  }
+}
+
+@media (max-width: 900px) {
+  body[data-page="journal"] .journal-featured {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="journal"] .journal-featured__media {
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+  }
+
+  body[data-page="journal"] .journal-newsletter__inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  body[data-page="journal"] .journal-search {
+    flex-basis: 100%;
+    max-width: none;
+    margin-inline-start: 0;
+  }
+
+  body[data-page="journal"] .journal-related__grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="journal"] .journal-reader__prose p {
+    font-size: 1.02rem;
+    line-height: 1.75;
+  }
+}
+
+@media (max-width: 520px) {
+  body[data-page="journal"] .journal-featured__body {
+    padding: 1.4rem 1.25rem 1.6rem;
+  }
+
+  body[data-page="journal"] .journal-author-card {
+    gap: .9rem;
+    padding: 1.1rem;
+  }
+
+  body[data-page="journal"] .journal-author-card__img,
+  body[data-page="journal"] .journal-author-card__initials {
+    width: 72px;
+    height: 72px;
+  }
+
+  body[data-page="journal"] .journal-newsletter-form__row {
+    flex-direction: column;
+  }
+
+  body[data-page="journal"] .journal-newsletter-form__row .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="journal"] .journal-featured__media img {
+    transition: none;
+  }
+}
+
+
+/* ==========================================================================
+   MARKET POLISH — featured story becomes the dark editorial block (the
+   white article grid below stays light), reader-modal headings legible.
+   ========================================================================== */
+
+/* Headlines: relax the theme's tight tracking so words stay legible */
+body[data-page="journal"] #main h1,
+body[data-page="journal"] #main h2,
+body[data-page="journal"] #main h3 {
+  letter-spacing: -.01em;
+}
+
+/* Reader modal title lives outside <main> in the shared modal root */
+body[data-page="journal"] .journal-reader-modal .modal__title {
+  letter-spacing: -.01em;
+}
+
+/* Featured story: charcoal body panel against the strong photo */
+body[data-page="journal"] main .journal-featured {
+  border-color: var(--forest);
+  background-color: var(--forest);
+  color: var(--paper);
+}
+
+body[data-page="journal"] main .journal-featured .journal-featured__title,
+body[data-page="journal"] main .journal-featured .journal-featured__title a {
+  color: var(--paper);
+}
+
+body[data-page="journal"] main .journal-featured .journal-featured__title a:hover {
+  color: var(--sun);
+}
+
+body[data-page="journal"] main .journal-featured .journal-featured__excerpt {
+  color: color-mix(in srgb, var(--paper) 78%, transparent);
+}
+
+body[data-page="journal"] main .journal-featured .journal-featured__meta {
+  color: color-mix(in srgb, var(--paper) 72%, transparent);
+}
+
+body[data-page="journal"] main .journal-featured .journal-featured__author-text strong {
+  color: var(--paper);
+}
+
+body[data-page="journal"] main .journal-featured .journal-featured__author-text span {
+  color: color-mix(in srgb, var(--paper) 72%, transparent);
+}
+
+/* Amber avatar reads on charcoal where the theme's black one vanishes */
+body[data-page="journal"] main .journal-featured .journal-avatar {
+  background-color: var(--sun);
+  color: var(--ink);
+}
+
+body[data-page="journal"] main .journal-featured .journal-featured__cta {
+  color: var(--paper);
+}
+
+body[data-page="journal"] main .journal-featured .journal-featured__cta:hover {
+  color: var(--paper);
+}
+
+@media print {
+  body[data-page="journal"] main .journal-featured {
+    border-color: var(--line-strong);
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  body[data-page="journal"] main .journal-featured .journal-featured__title,
+  body[data-page="journal"] main .journal-featured .journal-featured__title a,
+  body[data-page="journal"] main .journal-featured .journal-featured__excerpt,
+  body[data-page="journal"] main .journal-featured .journal-featured__meta,
+  body[data-page="journal"] main .journal-featured .journal-featured__author-text strong,
+  body[data-page="journal"] main .journal-featured .journal-featured__author-text span {
+    color: var(--ink);
+  }
+
+  body[data-page="journal"] main .journal-featured .journal-avatar {
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+}

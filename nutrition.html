@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nutrition calculator — Verdant</title>
+  <meta name="description" content="Estimate your daily calories, macros, water and fibre targets with the Verdant nutrition calculator, then send them straight to your meal planner.">
+  <meta property="og:title" content="Nutrition calculator — Verdant">
+  <meta property="og:description" content="Know your numbers, not your guilt. A calm estimate of your calories and macros, ready for your weekly planner.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://verdant.example/nutrition.html">
+  <meta property="og:image" content="https://verdant.example/assets/images/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nutrition calculator — Verdant">
+  <meta name="twitter:description" content="Know your numbers, not your guilt. A calm estimate of your calories and macros, ready for your weekly planner.">
+  <meta name="twitter:image" content="https://verdant.example/assets/images/og-cover.jpg">
+  <link rel="canonical" href="https://verdant.example/nutrition.html">
+  <meta name="theme-color" content="#F26A1B">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/clash-display-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Shell bootstrap: runs before the stylesheets so a dismissed
+       announcement is already reflected in the reserved shell height.
+       Parser-blocking by design; it is not an event handler. -->
+  <script>
+    (function () {
+      try {
+        if (window.sessionStorage.getItem("verdant.announce") === "1") {
+          document.documentElement.classList.add("shell-announcement-dismissed");
+        }
+      } catch (err) { /* storage blocked: keep the reserved bar */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/fonts.css?v=8">
+  <link rel="stylesheet" href="assets/css/base.css?v=8">
+  <link rel="stylesheet" href="assets/css/layout.css?v=8">
+  <link rel="stylesheet" href="assets/css/components.css?v=8">
+  <link rel="stylesheet" href="assets/css/pages/nutrition.css?v=8">
+  <link rel="stylesheet" href="assets/css/theme-market.css?v=8">
+  <link rel="stylesheet" href="assets/css/rtl.css?v=8">
+  <link rel="stylesheet" href="assets/css/i18n.css?v=8">
+  <link rel="stylesheet" href="assets/css/motion.css?v=8">
+</head>
+<body data-page="nutrition">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="page-hero" aria-labelledby="nutrition-page-title">
+      <div class="container page-hero__inner">
+        <div class="page-hero__content">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="index.html">Home</a></li>
+              <li aria-current="page">Nutrition</li>
+            </ol>
+          </nav>
+          <p class="eyebrow">Nutrition calculator</p>
+          <h1 id="nutrition-page-title">Know your numbers. <span class="serif-italic">Not your guilt.</span></h1>
+          <p class="lede">A few honest details give you a sensible starting point for the day: how much energy you burn at rest, how much you need to maintain, and a gentle adjustment for your goal. No judgement, no perfect scores — just numbers you can plan meals around.</p>
+          <p class="nutrition-hero-actions">
+            <a class="btn btn--primary" href="#calculator">Calculate my targets
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+            </a>
+            <a class="link-arrow" href="#how-we-calculate">How we calculate</a>
+          </p>
+          <p class="field__help nutrition-hero-note">These estimates are educational and are not medical advice. If you are pregnant, breastfeeding, managing a medical condition, or unsure what is right for you, please talk to a qualified health professional before changing your diet.</p>
+        </div>
+        <aside class="page-hero__aside nutrition-hero-aside" aria-labelledby="nutrition-hero-aside-title">
+          <h2 id="nutrition-hero-aside-title">What you will get</h2>
+          <ul class="nutrition-hero-list">
+            <li>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flame"></use></svg>
+              <span><strong>BMR and TDEE</strong><br>Your resting burn and your maintenance energy.</span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bowl"></use></svg>
+              <span><strong>A daily target</strong><br>Adjusted gently for losing, maintaining or gaining.</span>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sliders"></use></svg>
+              <span><strong>Macros, water and fibre</strong><br>Protein, carbs and fat in grams, plus simple daily goals.</span>
+            </li>
+          </ul>
+          <p class="muted nutrition-hero-aside-note">Then send the whole set to your planner in one click.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Calculator -->
+    <section class="section--tight nutrition-calc-section" id="calculator" aria-labelledby="calculator-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Your details</p>
+          <h2 id="calculator-title">A minute now, calmer weeks later.</h2>
+          <p class="lede">Use metric today — age in years, height in centimetres, weight in kilograms. Your details stay in this browser.</p>
+        </div>
+
+        <div class="calc-card nutrition-calc-card">
+          <form id="nutrition-form" novalidate>
+            <fieldset class="field nutrition-fieldset">
+              <legend class="field__label">Sex</legend>
+              <div class="radio-group" role="radiogroup" aria-describedby="error-sex">
+                <label class="radio-card" for="sex-female">
+                  <input type="radio" id="sex-female" name="sex" value="female">
+                  <span>
+                    <span class="radio-card__title">Female</span>
+                    <span class="radio-card__text">Used in the Mifflin-St Jeor equation.</span>
+                  </span>
+                </label>
+                <label class="radio-card" for="sex-male">
+                  <input type="radio" id="sex-male" name="sex" value="male">
+                  <span>
+                    <span class="radio-card__title">Male</span>
+                    <span class="radio-card__text">Used in the Mifflin-St Jeor equation.</span>
+                  </span>
+                </label>
+              </div>
+              <p class="field__error" id="error-sex" aria-live="polite"></p>
+            </fieldset>
+
+            <div class="calc-grid nutrition-calc-grid">
+              <div class="field" data-field="age">
+                <label class="field__label field__label--required" for="calc-age">Age (years)</label>
+                <input class="input" type="number" id="calc-age" name="age" inputmode="numeric" autocomplete="off" placeholder="e.g. 30" min="10" max="100" step="1" aria-describedby="help-age error-age">
+                <p class="field__help" id="help-age">Your age in whole years.</p>
+                <p class="field__error" id="error-age" aria-live="polite"></p>
+              </div>
+
+              <div class="field" data-field="height">
+                <label class="field__label field__label--required" for="calc-height">Height (cm)</label>
+                <input class="input" type="number" id="calc-height" name="height" inputmode="decimal" autocomplete="off" placeholder="e.g. 180" min="100" max="250" step="0.1" aria-describedby="help-height error-height">
+                <p class="field__help" id="help-height">Centimetres, without shoes.</p>
+                <p class="field__error" id="error-height" aria-live="polite"></p>
+              </div>
+
+              <div class="field" data-field="weight">
+                <label class="field__label field__label--required" for="calc-weight">Weight (kg)</label>
+                <input class="input" type="number" id="calc-weight" name="weight" inputmode="decimal" autocomplete="off" placeholder="e.g. 80" min="30" max="300" step="0.1" aria-describedby="help-weight error-weight">
+                <p class="field__help" id="help-weight">Kilograms, as you are today.</p>
+                <p class="field__error" id="error-weight" aria-live="polite"></p>
+              </div>
+
+              <div class="field" data-field="activity">
+                <label class="field__label field__label--required" for="calc-activity">Activity level</label>
+                <select class="select" id="calc-activity" name="activity" aria-describedby="activity-help error-activity">
+                  <option value="">Choose your typical week</option>
+                  <option value="sedentary">Sedentary — desk-based, little planned exercise</option>
+                  <option value="light">Lightly active — walks and light training, 1–3 days a week</option>
+                  <option value="moderate">Moderately active — exercise 3–5 days a week</option>
+                  <option value="active">Active — hard training 6–7 days a week</option>
+                  <option value="athlete">Athlete — daily training or a physically demanding job</option>
+                </select>
+                <p class="field__help" id="activity-help">Pick the description closest to a normal week.</p>
+                <p class="field__error" id="error-activity" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <fieldset class="field nutrition-fieldset">
+              <legend class="field__label">Your goal</legend>
+              <div class="radio-group" role="radiogroup" aria-describedby="error-goal">
+                <label class="radio-card" for="goal-lose">
+                  <input type="radio" id="goal-lose" name="goal" value="lose">
+                  <span class="radio-card__icon" aria-hidden="true">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-minus"></use></svg>
+                  </span>
+                  <span>
+                    <span class="radio-card__title">Lose weight</span>
+                    <span class="radio-card__text">15% below maintenance, gently.</span>
+                  </span>
+                </label>
+                <label class="radio-card" for="goal-maintain">
+                  <input type="radio" id="goal-maintain" name="goal" value="maintain">
+                  <span class="radio-card__icon" aria-hidden="true">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>
+                  </span>
+                  <span>
+                    <span class="radio-card__title">Maintain</span>
+                    <span class="radio-card__text">Stay around your current energy.</span>
+                  </span>
+                </label>
+                <label class="radio-card" for="goal-gain">
+                  <input type="radio" id="goal-gain" name="goal" value="gain">
+                  <span class="radio-card__icon" aria-hidden="true">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg>
+                  </span>
+                  <span>
+                    <span class="radio-card__title">Gain weight</span>
+                    <span class="radio-card__text">10% above maintenance, steadily.</span>
+                  </span>
+                </label>
+              </div>
+              <p class="field__error" id="error-goal" aria-live="polite"></p>
+            </fieldset>
+
+            <div class="nutrition-actions">
+              <button type="submit" class="btn btn--primary btn--lg" id="calc-submit">
+                <span>Calculate my targets</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+              </button>
+              <button type="button" class="btn btn--ghost" id="calc-reset">Reset</button>
+            </div>
+            <p class="field__help nutrition-form-note">Your results appear below, and your last calculation is kept for this browser session only.</p>
+          </form>
+        </div>
+
+        <!-- Results (hidden until calculated) -->
+        <section class="result-panel nutrition-results" id="results-panel" aria-labelledby="results-title" hidden>
+          <div class="nutrition-results-head">
+            <div>
+              <p class="eyebrow nutrition-results-eyebrow">Your daily target</p>
+              <h2 id="results-title">Your numbers are ready.</h2>
+              <p class="nutrition-result-summary" id="result-summary">Your estimate will appear here.</p>
+              <p class="badge badge--sun nutrition-stale-note" id="result-stale-note" hidden>Details changed — recalculate to update these numbers</p>
+            </div>
+            <div class="nutrition-target">
+              <span class="stat__value nutrition-target-value" id="result-target">—</span>
+              <span class="stat__label" id="result-target-label">kcal a day for your goal</span>
+            </div>
+          </div>
+
+          <div class="result-grid nutrition-result-stats" aria-label="Energy estimates">
+            <div class="stat">
+              <span class="stat__value" id="result-bmr">—</span>
+              <span class="stat__label">kcal a day at rest (BMR)</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value" id="result-tdee">—</span>
+              <span class="stat__label">kcal a day to maintain (TDEE)</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value" id="result-target-stat">—</span>
+              <span class="stat__label" id="result-target-stat-label">kcal a day for your goal</span>
+            </div>
+          </div>
+
+          <div class="nutrition-bmi">
+            <div class="nutrition-bmi-head">
+              <div>
+                <h3>Body mass index</h3>
+                <p class="muted nutrition-bmi-note">A rough guide only — it cannot tell muscle from fat, or where weight sits on your frame.</p>
+              </div>
+              <p class="nutrition-bmi-value-wrap">
+                <span class="nutrition-bmi-value" id="bmi-value">—</span>
+                <span class="badge badge--sun" id="bmi-category">—</span>
+              </p>
+            </div>
+            <div class="bmi-scale" id="bmi-scale" role="img" aria-label="BMI scale from 14 to 40">
+              <span class="bmi-marker" id="bmi-marker" style="--pos:50%"></span>
+            </div>
+            <div class="bmi-scale__labels nutrition-bmi-labels" aria-hidden="true">
+              <span style="left:0%">14</span>
+              <span style="left:17.3%">18.5</span>
+              <span style="left:42.3%">25</span>
+              <span style="left:61.5%">30</span>
+              <span style="left:100%">40</span>
+            </div>
+            <p class="nutrition-bmi-categories">Under 18.5 underweight · 18.5–24.9 healthy range · 25–29.9 overweight · 30 and above obese range</p>
+          </div>
+
+          <h3 class="nutrition-macros-title">Your macro split</h3>
+          <div class="nutrition-macro-grid">
+            <article class="macro-card nutrition-macro-card">
+              <div class="macro-ring macro-ring--protein" style="--value:30%">
+                <span><strong>30%</strong><small>of energy</small></span>
+              </div>
+              <h4 class="macro-card__label">Protein</h4>
+              <p class="macro-card__value"><span id="macro-protein-grams">—</span> g</p>
+              <p class="macro-card__sub" id="macro-protein-kcal">— kcal a day</p>
+              <p class="nutrition-macro-tip">A palm-sized protein source at most meals is a calm place to start.</p>
+            </article>
+            <article class="macro-card nutrition-macro-card">
+              <div class="macro-ring macro-ring--carbs" style="--value:40%">
+                <span><strong>40%</strong><small>of energy</small></span>
+              </div>
+              <h4 class="macro-card__label">Carbohydrates</h4>
+              <p class="macro-card__value"><span id="macro-carbs-grams">—</span> g</p>
+              <p class="macro-card__sub" id="macro-carbs-kcal">— kcal a day</p>
+              <p class="nutrition-macro-tip">Whole grains, fruit and starchy vegetables carry most of the day well.</p>
+            </article>
+            <article class="macro-card nutrition-macro-card">
+              <div class="macro-ring macro-ring--fat" style="--value:30%">
+                <span><strong>30%</strong><small>of energy</small></span>
+              </div>
+              <h4 class="macro-card__label">Fat</h4>
+              <p class="macro-card__value"><span id="macro-fat-grams">—</span> g</p>
+              <p class="macro-card__sub" id="macro-fat-kcal">— kcal a day</p>
+              <p class="nutrition-macro-tip">Olive oil, nuts, seeds and oily fish make fat felt, not feared.</p>
+            </article>
+          </div>
+
+          <div class="nutrition-wells">
+            <div class="nutrition-well">
+              <span class="nutrition-well__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.2c2.8 3.4 5.8 6.9 5.8 10.4a5.8 5.8 0 1 1-11.6 0C6.2 10.1 9.2 6.6 12 3.2Z"/></svg>
+              </span>
+              <div>
+                <p class="nutrition-well__label">Water</p>
+                <p class="nutrition-well__value"><span id="water-value">—</span> ml a day</p>
+                <p class="nutrition-well__sub" id="water-sub">35 ml per kilogram of body weight.</p>
+              </div>
+            </div>
+            <div class="nutrition-well">
+              <span class="nutrition-well__icon" aria-hidden="true">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wheat"></use></svg>
+              </span>
+              <div>
+                <p class="nutrition-well__label">Fibre</p>
+                <p class="nutrition-well__value"><span id="fibre-value">—</span> g a day</p>
+                <p class="nutrition-well__sub" id="fibre-sub">14 g for every 1,000 kcal in your target.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="nutrition-results-foot">
+            <div>
+              <button type="button" class="btn btn--light btn--lg" id="use-targets-btn">
+                <span>Use these targets in my planner</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+              </button>
+              <p class="nutrition-results-foot-note">Saves your target calories and macros, then opens your weekly planner.</p>
+            </div>
+            <p class="nutrition-disclaimer">An educational estimate based on the Mifflin-St Jeor equation, not medical advice. Bodies vary day to day — treat these numbers as a starting point and adjust with how you actually feel. Talk to a qualified health professional for personal medical guidance.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- How we calculate -->
+    <section class="section section--cream" id="how-we-calculate" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Transparency first</p>
+          <h2 id="how-title">How we calculate</h2>
+          <p class="lede">Nothing hidden, nothing magical. These are the exact equations behind your numbers, so you can check them with a pencil if you like.</p>
+        </div>
+
+        <div class="accordion nutrition-accordion" id="nutrition-accordion">
+          <div class="accordion__item is-open">
+            <h3>
+              <button type="button" class="accordion__trigger" id="acc-trigger-bmr" aria-expanded="true" aria-controls="acc-panel-bmr">
+                <span>Step one — your resting burn (BMR)</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
+              </button>
+            </h3>
+            <div class="accordion__panel is-open" id="acc-panel-bmr" role="region" aria-labelledby="acc-trigger-bmr">
+              <div class="accordion__panel-inner">
+                <p>We use the Mifflin-St Jeor equation, the most widely used estimate for adults. Weight is in kilograms, height in centimetres and age in years.</p>
+                <dl class="formula-list">
+                  <div class="formula-list__row"><dt>Men</dt><dd>10 × weight + 6.25 × height − 5 × age + 5 <code>+5</code></dd></div>
+                  <div class="formula-list__row"><dt>Women</dt><dd>10 × weight + 6.25 × height − 5 × age − 161 <code>−161</code></dd></div>
+                </dl>
+                <p>BMR is the energy your body uses at complete rest — breathing, circulation and keeping warm. Almost everyone needs more than this simply by getting through a normal day.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <h3>
+              <button type="button" class="accordion__trigger" id="acc-trigger-activity" aria-expanded="false" aria-controls="acc-panel-activity">
+                <span>Step two — your activity multiplier (TDEE)</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="acc-panel-activity" role="region" aria-labelledby="acc-trigger-activity" hidden>
+              <div class="accordion__panel-inner">
+                <p>Your BMR is multiplied by a factor for how active a normal week looks. The result is your TDEE — total daily energy expenditure, the amount that keeps your weight roughly steady.</p>
+                <dl class="formula-list">
+                  <div class="formula-list__row"><dt>Sedentary</dt><dd>Desk-based days, little planned exercise. <code>× 1.2</code></dd></div>
+                  <div class="formula-list__row"><dt>Lightly active</dt><dd>Walks and light training, 1–3 days a week. <code>× 1.375</code></dd></div>
+                  <div class="formula-list__row"><dt>Moderately active</dt><dd>Exercise 3–5 days a week. <code>× 1.55</code></dd></div>
+                  <div class="formula-list__row"><dt>Active</dt><dd>Hard training 6–7 days a week. <code>× 1.725</code></dd></div>
+                  <div class="formula-list__row"><dt>Athlete</dt><dd>Daily training or a physically demanding job. <code>× 1.9</code></dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <h3>
+              <button type="button" class="accordion__trigger" id="acc-trigger-goal" aria-expanded="false" aria-controls="acc-panel-goal">
+                <span>Step three — adjusting for your goal</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="acc-panel-goal" role="region" aria-labelledby="acc-trigger-goal" hidden>
+              <div class="accordion__panel-inner">
+                <p>Your target starts from TDEE, then shifts by a modest percentage. Small adjustments are easier to live with — and easier to keep — than dramatic ones.</p>
+                <dl class="formula-list">
+                  <div class="formula-list__row"><dt>Lose weight</dt><dd>15% below maintenance. <code>TDEE × 0.85</code></dd></div>
+                  <div class="formula-list__row"><dt>Maintain</dt><dd>No adjustment. <code>TDEE × 1.0</code></dd></div>
+                  <div class="formula-list__row"><dt>Gain weight</dt><dd>10% above maintenance. <code>TDEE × 1.10</code></dd></div>
+                </dl>
+                <p>Target calories are rounded to the nearest 10, because life is not lived to the nearest calorie.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <h3>
+              <button type="button" class="accordion__trigger" id="acc-trigger-macros" aria-expanded="false" aria-controls="acc-panel-macros">
+                <span>Step four — macros, water, fibre and BMI</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="acc-panel-macros" role="region" aria-labelledby="acc-trigger-macros" hidden>
+              <div class="accordion__panel-inner">
+                <p>Your target calories are split 30% protein, 40% carbohydrates and 30% fat. Protein and carbohydrate carry 4 kcal per gram, fat carries 9 kcal per gram, and each macro is rounded to the nearest gram.</p>
+                <dl class="formula-list">
+                  <div class="formula-list__row"><dt>Water</dt><dd>35 ml for every kilogram you weigh. <code>35 × weight</code></dd></div>
+                  <div class="formula-list__row"><dt>Fibre</dt><dd>14 g for every 1,000 kcal in your target. <code>14 × target ÷ 1,000</code></dd></div>
+                  <div class="formula-list__row"><dt>BMI</dt><dd>Weight in kilograms divided by height in metres, squared. <code>kg ÷ m²</code></dd></div>
+                </dl>
+                <p>BMI bands used here are under 18.5 underweight, 18.5–24.9 healthy range, 25–29.9 overweight, and 30 and above obese range. BMI is a population guide, not a diagnosis — it does not account for muscle mass, bone density, or how weight is distributed.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What balance looks like -->
+    <section class="section" aria-labelledby="balance-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Putting numbers to work</p>
+          <h2 id="balance-title">What balance looks like</h2>
+          <p class="lede">Targets are only useful if a Tuesday lunch can actually meet them. Three quiet habits do most of the work.</p>
+        </div>
+        <div class="grid grid--3 nutrition-balance-grid">
+          <article class="value-card nutrition-balance-card">
+            <span class="value-card__icon" aria-hidden="true">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-fish"></use></svg>
+            </span>
+            <h3 class="value-card__title">Protein at each meal</h3>
+            <p class="value-card__text">Fish, eggs, dairy, legumes, chicken or tofu — a source you enjoy at breakfast, lunch and dinner keeps you fuller for longer and protects muscle. You do not need a shake to hit a number you can reach with food.</p>
+          </article>
+          <article class="value-card nutrition-balance-card">
+            <span class="value-card__icon" aria-hidden="true">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wheat"></use></svg>
+            </span>
+            <h3 class="value-card__title">Fibre without effort</h3>
+            <p class="value-card__text">Vegetables, beans, lentils, oats and whole grains quietly carry the day. Adding a handful of greens or a spoon of lentils to a meal you already like usually moves fibre more than any supplement aisle will.</p>
+          </article>
+          <article class="value-card nutrition-balance-card">
+            <span class="value-card__icon" aria-hidden="true">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-leaf"></use></svg>
+            </span>
+            <h3 class="value-card__title">Fats that feel generous</h3>
+            <p class="value-card__text">Olive oil, nuts, seeds, tahini and oily fish bring flavour and satiety. Fat is not the enemy of a balanced week — it is often the reason a meal feels satisfying enough to stop comfortably.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section--tight nutrition-cta-section" aria-labelledby="nutrition-cta-title">
+      <div class="container">
+        <div class="cta-band nutrition-cta-band">
+          <div>
+            <h2 class="cta-band__title" id="nutrition-cta-title">Turn numbers into this week’s meals.</h2>
+            <p>Your targets mean little until they meet a menu. Build a week around them in the planner, or start with a single Verdant meal that fits.</p>
+          </div>
+          <div class="cta-band__actions">
+            <a class="btn btn--light" href="planner.html">Build my planner
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+            </a>
+            <a class="btn btn--terracotta" href="menu.html">Browse the menu</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="cart-root"></div>
+  <div id="search-root"></div>
+  <div id="modal-root"></div>
+  <div class="toast-root" id="toast-root" role="region" aria-label="Notifications" aria-live="polite"></div>
+  <div id="mobile-root"></div>
+
+  <script src="assets/js/data.js?v=8" defer></script>
+  <script src="assets/js/data-ar.js?v=8" defer></script>
+  <script src="assets/js/i18n-dictionary.js?v=8" defer></script>
+  <script src="assets/js/i18n-dictionary-eg.js?v=8" defer></script>
+  <script src="assets/js/i18n.js?v=8" defer></script>
+  <script src="assets/js/store.js?v=8" defer></script>
+  <script src="assets/js/ui.js?v=8" defer></script>
+  <script src="assets/js/layout.js?v=8" defer></script>
+  <script src="assets/js/pages/nutrition.js?v=8" defer></script>
+  <script src="assets/js/motion.js?v=8" defer></script>
+  <script src="assets/js/pwa.js?v=8" defer></script>
+</body>
+</html>

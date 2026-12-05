@@ -1,0 +1,616 @@
+/* ==========================================================================
+   Verdant — pages/recipes.css
+   Page-owned layout for recipes.html only. Shared tokens, cards, filter bar,
+   buttons and CTA band come from base.css / layout.css / components.css.
+   Selectors are scoped to this page (body[data-page="recipes"] + .recipes-*)
+   so nothing here leaks into other pages. Breakpoints: 900 / 720 / 520px.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. HERO
+   ========================================================================== */
+
+body[data-page="recipes"] .recipes-hero__lede strong {
+  color: var(--forest-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-page="recipes"] .recipes-hero__unit {
+  font-size: .45em;
+  letter-spacing: 0;
+}
+
+body[data-page="recipes"] .recipes-hero__aside-note {
+  margin: 0;
+  font-size: .92rem;
+  line-height: 1.55;
+}
+
+
+/* ==========================================================================
+   2. FEATURED RECIPE (editorial split banner — first recipe)
+   ========================================================================== */
+
+body[data-page="recipes"] .recipes-featured-section {
+  padding-block: .25rem calc(var(--section) * .55);
+}
+
+body[data-page="recipes"] .recipes-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background-color: var(--paper);
+  box-shadow: var(--shadow-sm);
+}
+
+body[data-page="recipes"] .recipes-featured__loading {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+body[data-page="recipes"] .recipes-featured__media {
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+  background-color: var(--lime);
+}
+
+body[data-page="recipes"] .recipes-featured__media-link {
+  position: absolute;
+  inset: 0;
+  display: block;
+  text-decoration: none;
+}
+
+body[data-page="recipes"] .recipes-featured__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease);
+}
+
+body[data-page="recipes"] .recipes-featured__badge {
+  position: absolute;
+  top: 1rem;
+  inset-inline-start: 1rem;
+  z-index: 2;
+  box-shadow: var(--shadow-sm);
+  pointer-events: none;
+}
+
+body[data-page="recipes"] .recipes-featured__fav {
+  z-index: 3;
+}
+
+body[data-page="recipes"] .recipes-featured__body {
+  display: grid;
+  align-content: center;
+  gap: .85rem;
+  min-width: 0;
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+
+body[data-page="recipes"] .recipes-featured__eyebrow {
+  margin: 0;
+}
+
+body[data-page="recipes"] .recipes-featured__title {
+  margin: 0;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -.028em;
+}
+
+body[data-page="recipes"] .recipes-featured__desc {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+body[data-page="recipes"] .recipes-featured__meta,
+body[data-page="recipes"] .recipes-featured__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  min-width: 0;
+}
+
+body[data-page="recipes"] .recipes-featured__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .38rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background-color: var(--cream);
+  color: var(--ink-soft);
+  font-size: .85rem;
+  font-weight: 650;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+body[data-page="recipes"] .recipes-featured__meta-item svg {
+  width: 15px;
+  height: 15px;
+  color: var(--leaf);
+}
+
+body[data-page="recipes"] .recipes-featured__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: .3rem .7rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--lime);
+  color: var(--forest-deep);
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+body[data-page="recipes"] .recipes-featured__tip {
+  margin: 0;
+  padding-inline-start: .95rem;
+  border-inline-start: 2px solid var(--sage);
+  color: var(--ink-soft);
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+body[data-page="recipes"] .recipes-featured__tip strong {
+  color: var(--forest-deep);
+}
+
+body[data-page="recipes"] .recipes-featured__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .7rem;
+  margin-top: .35rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body[data-page="recipes"] .recipes-featured:hover .recipes-featured__img {
+    transform: scale(1.03);
+  }
+}
+
+
+/* ==========================================================================
+   3. FILTER BAR (search · max time · category chips · tag chips)
+   ========================================================================== */
+
+body[data-page="recipes"] .recipes-filter-row-main {
+  align-items: center;
+}
+
+body[data-page="recipes"] .recipes-search {
+  flex: 1 1 260px;
+}
+
+body[data-page="recipes"] .recipes-time {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: .55rem;
+  min-width: 0;
+}
+
+body[data-page="recipes"] .recipes-time__label {
+  font-size: .92rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+body[data-page="recipes"] .recipes-time__select {
+  flex: none;
+  width: auto;
+  min-width: 10rem;
+}
+
+body[data-page="recipes"] .recipes-chip-row {
+  align-items: center;
+}
+
+body[data-page="recipes"] .recipes-filter-label {
+  flex: none;
+  min-width: 4.4rem;
+  font-size: .92rem;
+  font-weight: 700;
+  color: var(--forest-deep);
+}
+
+body[data-page="recipes"] .recipes-chips {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: .5rem;
+  min-width: 0;
+}
+
+body[data-page="recipes"] .recipes-chip {
+  flex: none;
+  white-space: nowrap;
+}
+
+body[data-page="recipes"] .recipes-result-count {
+  margin: 0;
+  margin-inline-start: auto;
+}
+
+
+/* ==========================================================================
+   4. RESULTS GRID + EMPTY STATE
+   ========================================================================== */
+
+body[data-page="recipes"] .recipes-results {
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+}
+
+body[data-page="recipes"] .recipes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.1rem, 2.5vw, 1.75rem);
+  align-items: stretch;
+}
+
+body[data-page="recipes"] .recipes-empty[hidden] {
+  display: none;
+}
+
+
+/* ==========================================================================
+   5. CTA BAND LINK ON DARK
+   ========================================================================== */
+
+body[data-page="recipes"] .recipes-cta__link {
+  color: var(--lime);
+  text-decoration-color: var(--sage);
+}
+
+body[data-page="recipes"] .recipes-cta__link:hover {
+  color: var(--sun);
+  text-decoration-color: currentColor;
+}
+
+
+/* ==========================================================================
+   6. RECIPE DETAIL MODAL POLISH (scoped to this page)
+   The modal markup/logic lives in ui.js (VerdantUI.openRecipe); these rules
+   only give its detail classes spacing, list structure and the checked /
+   done states that openRecipe toggles. No modal is duplicated here.
+   ========================================================================== */
+
+body[data-page="recipes"] .recipe-detail {
+  display: grid;
+  gap: 1.15rem;
+}
+
+body[data-page="recipes"] .recipe-detail__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+
+body[data-page="recipes"] .recipe-detail__desc {
+  margin: 0;
+}
+
+body[data-page="recipes"] .meal-detail__heading {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin: 0 0 .75rem;
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.015em;
+}
+
+body[data-page="recipes"] .nutrition-grid__item {
+  padding: .8rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background-color: var(--paper);
+  text-align: center;
+}
+
+body[data-page="recipes"] .nutrition-grid__item dt {
+  font-size: .7rem;
+  font-weight: 750;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+body[data-page="recipes"] .nutrition-grid__item dd {
+  margin: .1rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 620;
+  color: var(--forest-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-page="recipes"] .recipe-detail__ingredients-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem 1rem;
+  margin-bottom: .8rem;
+}
+
+body[data-page="recipes"] .recipe-detail__ingredients-head .meal-detail__heading {
+  margin: 0;
+}
+
+body[data-page="recipes"] .recipe-detail__ingredients {
+  display: grid;
+  gap: .35rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+body[data-page="recipes"] .recipe-detail__ingredient-item.is-checked .recipe-detail__ingredient-text {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+body[data-page="recipes"] .recipe-detail__steps {
+  display: grid;
+  gap: .65rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+body[data-page="recipes"] .recipe-detail__step-label {
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+  cursor: pointer;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+body[data-page="recipes"] .recipe-detail__step-label input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: .2rem;
+  accent-color: var(--forest);
+  cursor: pointer;
+}
+
+body[data-page="recipes"] .recipe-detail__step.is-done .recipe-detail__step-label span {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+body[data-page="recipes"] .recipe-detail__tip {
+  padding: 1rem 1.15rem;
+}
+
+body[data-page="recipes"] .recipe-detail__tip-text {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+body[data-page="recipes"] .recipe-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .65rem;
+}
+
+
+/* ==========================================================================
+   7. RESPONSIVE (900 / 720 / 520) — grid 3 → 2 → 1, chips scroll on mobile
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  body[data-page="recipes"] .recipes-featured {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="recipes"] .recipes-featured__media {
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+  }
+
+  body[data-page="recipes"] .recipes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  /* The recipe filters are not sticky, so wrapping is cheaper than a
+     silent horizontal scroller: every diet chip stays visible at 360px. */
+  body[data-page="recipes"] .recipes-chip-row {
+    flex-wrap: wrap;
+  }
+
+  body[data-page="recipes"] .recipes-chips {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  body[data-page="recipes"] .recipes-result-count {
+    margin-inline-start: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  body[data-page="recipes"] .recipes-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body[data-page="recipes"] .recipes-search {
+    flex-basis: 100%;
+  }
+
+  body[data-page="recipes"] .recipes-time {
+    flex: 1 1 100%;
+  }
+
+  body[data-page="recipes"] .recipes-time__select {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+  }
+
+  body[data-page="recipes"] .recipes-featured__body {
+    padding: 1.4rem 1.2rem 1.6rem;
+  }
+
+  body[data-page="recipes"] .recipes-featured__actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+
+/* ==========================================================================
+   8. MOTION & PRINT
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="recipes"] .recipes-featured__img {
+    transition: none;
+  }
+}
+
+@media print {
+  body[data-page="recipes"].printing-recipe main {
+    display: none !important;
+  }
+
+  body[data-page="recipes"].printing-recipe .modal {
+    position: static;
+    visibility: visible;
+    pointer-events: auto;
+    padding: 0;
+  }
+
+  body[data-page="recipes"].printing-recipe .modal__panel {
+    width: 100%;
+    max-height: none;
+    opacity: 1;
+    transform: none;
+    box-shadow: none;
+  }
+
+  body[data-page="recipes"].printing-recipe .modal__backdrop,
+  body[data-page="recipes"].printing-recipe .modal__close {
+    display: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   MARKET POLISH — featured recipe moves onto the charcoal block the
+   brief calls for (theme left it white); headings legible; hero blobs
+   tamed on mobile; featured colours kept off paper in print.
+   ========================================================================== */
+
+/* Headlines: relax the theme's tight tracking so words stay legible */
+body[data-page="recipes"] #main h1,
+body[data-page="recipes"] #main h2,
+body[data-page="recipes"] #main h3 {
+  letter-spacing: -.01em;
+}
+
+/* Featured recipe: charcoal panel, photographic side unchanged */
+body[data-page="recipes"] main .recipes-featured {
+  border-color: var(--forest);
+  background-color: var(--forest);
+  color: var(--paper);
+}
+
+body[data-page="recipes"] main .recipes-featured .recipes-featured__eyebrow {
+  color: var(--sun);
+}
+
+body[data-page="recipes"] main .recipes-featured .recipes-featured__title,
+body[data-page="recipes"] main .recipes-featured .recipes-featured__title a {
+  color: var(--paper);
+}
+
+body[data-page="recipes"] main .recipes-featured .recipes-featured__title a:hover {
+  color: var(--sun);
+}
+
+body[data-page="recipes"] main .recipes-featured .recipes-featured__desc {
+  color: color-mix(in srgb, var(--paper) 78%, transparent);
+}
+
+body[data-page="recipes"] main .recipes-featured .recipes-featured__tip {
+  border-inline-start-color: var(--terracotta);
+  color: color-mix(in srgb, var(--paper) 78%, transparent);
+}
+
+body[data-page="recipes"] main .recipes-featured .recipes-featured__tip strong {
+  color: var(--sun);
+}
+
+/* Ghost action on the charcoal panel must stay readable */
+body[data-page="recipes"] main .recipes-featured .recipes-featured__actions .btn--ghost {
+  color: var(--paper);
+}
+
+body[data-page="recipes"] main .recipes-featured .recipes-featured__actions .btn--ghost:hover {
+  background-color: color-mix(in srgb, var(--paper) 14%, transparent);
+  color: var(--paper);
+}
+
+@media (max-width: 720px) {
+  /* Page-hero blobs: shrink so they frame the headline instead of
+     sitting behind the lede text */
+  body[data-page="recipes"] main .page-hero::before {
+    top: -110px;
+    inset-inline-end: -70px;
+    width: 200px;
+    height: 200px;
+    opacity: .45;
+  }
+
+  body[data-page="recipes"] main .page-hero::after {
+    width: 110px;
+    height: 110px;
+    opacity: .08;
+  }
+}
+
+@media print {
+  body[data-page="recipes"] main .recipes-featured {
+    border-color: var(--line-strong);
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  body[data-page="recipes"] main .recipes-featured .recipes-featured__title,
+  body[data-page="recipes"] main .recipes-featured .recipes-featured__title a,
+  body[data-page="recipes"] main .recipes-featured .recipes-featured__desc,
+  body[data-page="recipes"] main .recipes-featured .recipes-featured__tip {
+    color: var(--ink);
+  }
+
+  body[data-page="recipes"] main .recipes-featured .recipes-featured__tip strong {
+    color: var(--ink);
+  }
+
+  body[data-page="recipes"] main .recipes-featured .recipes-featured__eyebrow {
+    color: var(--ink);
+  }
+}

@@ -1,0 +1,1099 @@
+/* ==========================================================================
+   Verdant — pages/home.css
+   Home page only. Scoped under body[data-page="home"] / .home-*.
+   Shared components stay in base/layout/components.css; this file adds
+   the hero composition, marquee, planner preview, testimonials carousel
+   and newsletter band.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   0. HEADING TRACKING — comfortable Clash Display spacing on home.
+   theme-market.css sets -.04em, which visually merges words at display
+   sizes ("Eatwell.", "Thisweek'sfavourites"); -.01em stays tight but
+   keeps word spaces readable. The #main ancestor out-ranks the theme
+   rules even though this file loads before theme-market.css.
+   ========================================================================== */
+
+body[data-page="home"] #main h1,
+body[data-page="home"] #main h2,
+body[data-page="home"] #main h3,
+body[data-page="home"] #main .display-1,
+body[data-page="home"] #main .display-2,
+body[data-page="home"] .home-hero__title {
+  letter-spacing: -.01em;
+}
+
+
+/* ==========================================================================
+   1. HERO — asymmetric editorial split
+   ========================================================================== */
+
+body[data-page="home"] .home-hero {
+  padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(3.5rem, 7vw, 6.5rem);
+  overflow: clip;
+}
+
+body[data-page="home"] .home-hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+body[data-page="home"] .home-hero__title {
+  margin-block-end: 1.25rem;
+}
+
+body[data-page="home"] .home-hero__accent {
+  color: var(--forest);
+}
+
+body[data-page="home"] .home-hero__lede {
+  margin-block-end: 1.75rem;
+}
+
+body[data-page="home"] .home-hero__ctas {
+  margin-block-end: 2.25rem;
+}
+
+body[data-page="home"] .home-hero__trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .85rem 2rem;
+  margin: 0;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+body[data-page="home"] .home-hero__trust-item {
+  min-width: 0;
+}
+
+body[data-page="home"] .home-hero__trust-value {
+  margin: 0;
+  font-size: .95rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+body[data-page="home"] .home-hero__trust-value strong {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 620;
+  letter-spacing: -.02em;
+  color: var(--forest-deep);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/*
+  Charcoal panel with a huge circular plate. The extra .home-hero ancestor
+  deliberately out-ranks the matching theme-market hero rules (loaded later)
+  so the plate can lift out of the panel without causing page overflow —
+  the section itself is overflow: clip.
+*/
+body[data-page="home"] .home-hero .home-hero__visual {
+  position: relative;
+  min-width: 0;
+  margin-top: 36px;
+  padding: 36px clamp(18px, 3.5vw, 40px) 128px;
+  border-radius: 40px;
+  background-color: var(--market-charcoal);
+  box-shadow: var(--shadow-lg);
+}
+
+body[data-page="home"] .home-hero .home-hero__plate {
+  position: relative;
+  z-index: 1;
+  width: min(480px, 100%);
+  margin-inline: auto;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 10px solid var(--paper);
+  border-radius: var(--radius-pill);
+  background-color: var(--market-charcoal);
+  box-shadow: 0 24px 54px rgba(17, 17, 17, .45);
+  transform: translateY(-36px);
+}
+
+body[data-page="home"] .home-hero .home-hero__plate img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+}
+
+/* Offset outline ring peeking out from behind the plate. */
+body[data-page="home"] .home-hero__orbit {
+  position: absolute;
+  z-index: 0;
+  top: 6px;
+  left: 50%;
+  width: min(512px, calc(100% - 20px));
+  aspect-ratio: 1 / 1;
+  border: 2px solid color-mix(in srgb, var(--paper) 38%, transparent);
+  border-radius: var(--radius-pill);
+  translate: -54% 0;
+  pointer-events: none;
+}
+
+/* Thin vertical side label — desktop only, hidden below 1101px. */
+body[data-page="home"] .home-hero__side-label {
+  display: none;
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  right: 10px;
+  translate: 0 -50%;
+  writing-mode: vertical-rl;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .34em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--market-on-dark-soft);
+  pointer-events: none;
+}
+
+body[data-page="home"] .home-hero .home-hero__chip {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  padding: .6rem 1rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--market-amber);
+  box-shadow: 0 12px 26px rgba(17, 17, 17, .32);
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.3;
+  /* The delivery line is longer in Arabic; let it wrap inside the pill
+     instead of overflowing the hero's clipped edge. */
+  white-space: normal;
+  text-align: start;
+  color: var(--market-black);
+}
+
+body[data-page="home"] .home-hero .home-hero__chip svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  color: var(--market-orange-dark);
+}
+
+body[data-page="home"] .home-hero .home-hero__chip--top {
+  top: 1.15rem;
+  left: 1.15rem;
+}
+
+body[data-page="home"] .home-hero .home-hero__chip--bottom {
+  right: 1.15rem;
+  /* Sits above the orange price card, not behind it. The card is ~185–215px
+     tall once the dish name wraps in Arabic, and its bottom offset is 1.5rem;
+     240–264px keeps a clear gap at every width. */
+  bottom: clamp(250px, 18vw, 274px);
+  background-color: var(--paper);
+}
+
+/* Orange info card overlapping the lower-left of the plate. */
+body[data-page="home"] .home-hero__price-card {
+  position: absolute;
+  z-index: 4;
+  left: clamp(1rem, 3vw, 1.75rem);
+  bottom: 1.5rem;
+  width: min(272px, calc(100% - 2.5rem));
+  padding: 1.05rem 1.15rem 1.1rem;
+  border-radius: 22px;
+  background-color: var(--market-orange);
+  color: var(--market-black);
+  box-shadow: 0 18px 38px rgba(17, 17, 17, .42);
+  transform: rotate(-2deg);
+}
+
+body[data-page="home"] .home-hero__price-eyebrow {
+  margin: 0 0 .3rem;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--market-black) 72%, transparent);
+}
+
+body[data-page="home"] .home-hero__price-name {
+  margin: 0 0 .45rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.025em;
+  color: var(--market-black);
+}
+
+body[data-page="home"] .home-hero__price-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .85rem;
+  margin: 0 0 .85rem;
+  font-size: .92rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--market-black);
+}
+
+body[data-page="home"] .home-hero__price-meta strong {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-page="home"] .home-hero__price-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  white-space: nowrap;
+}
+
+body[data-page="home"] .home-hero__price-meta svg {
+  width: 1em;
+  height: 1em;
+  color: var(--market-black);
+}
+
+body[data-page="home"] .home-hero__price-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 36px;
+  padding: .45rem .85rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--paper);
+  color: var(--market-black);
+  font-size: .84rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+body[data-page="home"] .home-hero__price-link svg {
+  width: 14px;
+  height: 14px;
+}
+
+body[data-page="home"] .home-hero__price-link:hover {
+  background-color: var(--market-black);
+  color: var(--paper);
+}
+
+body[data-page="home"] .home-hero__price-link:hover svg {
+  color: var(--market-amber);
+}
+
+
+/* ==========================================================================
+   2. VALUE MARQUEE
+   ========================================================================== */
+
+body[data-page="home"] .home-marquee {
+  position: relative;
+  max-width: 100%;
+  padding-block: 1.05rem;
+  background-color: var(--forest-deep);
+  color: var(--cream);
+  overflow: hidden;
+}
+
+body[data-page="home"] .home-marquee__viewport {
+  max-width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, var(--ink) 6%, var(--ink) 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, var(--ink) 6%, var(--ink) 94%, transparent);
+}
+
+/* The track is wider than the viewport by design; both clipped ancestors
+   above keep it from ever expanding the document. */
+body[data-page="home"] .home-marquee__track {
+  display: flex;
+  width: max-content;
+  max-width: none;
+  animation: home-marquee-scroll 30s linear infinite;
+}
+
+body[data-page="home"] .home-marquee:hover .home-marquee__track,
+body[data-page="home"] .home-marquee:focus-within .home-marquee__track {
+  animation-play-state: paused;
+}
+
+body[data-page="home"] .home-marquee__group {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-style: italic;
+  font-weight: 480;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+
+body[data-page="home"] .home-marquee__leaf {
+  display: inline-grid;
+  place-items: center;
+  color: var(--sun);
+}
+
+body[data-page="home"] .home-marquee__leaf svg {
+  width: 16px;
+  height: 16px;
+}
+
+@keyframes home-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .home-marquee__track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  body[data-page="home"] .home-marquee__viewport {
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  body[data-page="home"] .home-marquee__group {
+    flex-wrap: wrap;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+
+/* ==========================================================================
+   3. SECTION HEADS & FEATURED MEALS
+   ========================================================================== */
+
+body[data-page="home"] .section-head__row {
+  max-width: none;
+}
+
+/*
+  Four featured meals. The dark cards carry their own top margin for the
+  overlapping circular plates; the extra block padding keeps the first row
+  clear of the section head.
+*/
+body[data-page="home"] .home-meals-grid {
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: 2.25rem;
+}
+
+/* Grid/card chains must be allowed to shrink below content size. */
+body[data-page="home"] .home-meals-grid,
+body[data-page="home"] .home-meals-grid .meal-card,
+body[data-page="home"] .home-meals-grid .meal-card__body,
+body[data-page="home"] .home-cats__list,
+body[data-page="home"] .home-cats__link,
+body[data-page="home"] .home-cats__thumb {
+  min-width: 0;
+}
+
+body[data-page="home"] .home-meals-grid .meal-card {
+  max-width: 100%;
+}
+
+/*
+  ≤520px card footer: the theme switches the footer to a column but keeps
+  flex-wrap: wrap and a 100% flex-basis price, so the actions wrap into a
+  phantom second column and overflow the card (~65px at 390px). Pin the
+  footer to a single non-wrapping column (same fix as the menu page).
+  The #main ancestor out-ranks the later-loaded theme rules.
+*/
+@media (max-width: 520px) {
+  body[data-page="home"] #main .home-meals-grid .meal-card:not(.meal-card--compact):not(.meal-card--skeleton) .meal-card__footer {
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    min-width: 0;
+    gap: .55rem;
+  }
+
+  body[data-page="home"] #main .home-meals-grid .meal-card:not(.meal-card--compact):not(.meal-card--skeleton) .meal-card__footer .price {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+  }
+
+  body[data-page="home"] #main .home-meals-grid .meal-card:not(.meal-card--compact):not(.meal-card--skeleton) .meal-card__actions {
+    display: flex;
+    flex: none;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    gap: .5rem;
+    justify-content: center;
+  }
+
+  body[data-page="home"] #main .home-meals-grid .meal-card:not(.meal-card--compact):not(.meal-card--skeleton) .meal-card__actions .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    padding-inline: .6rem;
+    font-size: .88rem;
+  }
+}
+
+/* Circular category shortcuts under the featured row. */
+body[data-page="home"] .home-cats {
+  margin-top: clamp(2.75rem, 5vw, 4rem);
+}
+
+body[data-page="home"] .home-cats__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.9rem, 2.5vw, 1.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body[data-page="home"] .home-cats__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .8rem;
+  color: var(--market-black);
+  text-decoration: none;
+}
+
+body[data-page="home"] .home-cats__thumb {
+  display: block;
+  width: min(132px, 100%);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 5px solid var(--paper);
+  border-radius: var(--radius-pill);
+  background-color: var(--market-peach);
+  box-shadow: var(--shadow-md);
+  transition:
+    transform 260ms var(--ease),
+    border-color 260ms var(--ease),
+    box-shadow 260ms var(--ease);
+}
+
+body[data-page="home"] .home-cats__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+  transition: transform 320ms var(--ease);
+}
+
+body[data-page="home"] .home-cats__label {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  text-align: center;
+  color: var(--market-black);
+  transition: color 200ms var(--ease);
+}
+
+body[data-page="home"] .home-cats__link:hover .home-cats__thumb,
+body[data-page="home"] .home-cats__link:focus-visible .home-cats__thumb {
+  border-color: var(--market-orange);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+body[data-page="home"] .home-cats__link:hover .home-cats__thumb img,
+body[data-page="home"] .home-cats__link:focus-visible .home-cats__thumb img {
+  transform: scale(1.06);
+}
+
+body[data-page="home"] .home-cats__link:hover .home-cats__label,
+body[data-page="home"] .home-cats__link:focus-visible .home-cats__label {
+  color: var(--market-orange-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .home-cats__thumb,
+  body[data-page="home"] .home-cats__thumb img,
+  body[data-page="home"] .home-cats__label {
+    transition: none;
+  }
+
+  body[data-page="home"] .home-cats__link:hover .home-cats__thumb,
+  body[data-page="home"] .home-cats__link:focus-visible .home-cats__thumb,
+  body[data-page="home"] .home-cats__link:hover .home-cats__thumb img,
+  body[data-page="home"] .home-cats__link:focus-visible .home-cats__thumb img,
+  body[data-page="home"] .home-hero__price-card {
+    transform: none;
+  }
+}
+
+body[data-page="home"] .home-meals-grid .meal-card.reveal,
+body[data-page="home"] .home-values-grid .value-card.reveal,
+body[data-page="home"] .home-journal-grid .article-card.reveal {
+  transition:
+    opacity 500ms var(--ease),
+    transform 260ms var(--ease),
+    box-shadow 260ms var(--ease),
+    border-color 260ms var(--ease);
+}
+
+
+/* ==========================================================================
+   4. HOW IT WORKS
+   ========================================================================== */
+
+body[data-page="home"] .home-steps__grid .step p:last-child {
+  margin-block-start: 1rem;
+  margin-block-end: 0;
+}
+
+/* Market retune: steps read as white cards on the warm canvas. */
+body[data-page="home"] .home-steps__grid .step {
+  height: 100%;
+  padding: 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background-color: var(--paper);
+  box-shadow: var(--shadow-sm);
+}
+
+body[data-page="home"] .home-steps__grid .step__num {
+  font-style: normal;
+}
+
+
+/* ==========================================================================
+   5. PLANNER FEATURE — miniature week preview
+   ========================================================================== */
+
+body[data-page="home"] .home-planner__ring-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-block: 1.75rem;
+}
+
+body[data-page="home"] .home-planner__ring {
+  flex: none;
+  width: 132px;
+  height: 132px;
+}
+
+body[data-page="home"] .home-planner__ring-text {
+  margin: 0;
+  max-width: 38ch;
+  font-size: .97rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+body[data-page="home"] .home-planner__ring-text strong {
+  color: var(--forest-deep);
+}
+
+body[data-page="home"] .home-planner-panel {
+  min-width: 0;
+}
+
+body[data-page="home"] .home-week {
+  display: grid;
+  gap: .55rem;
+}
+
+body[data-page="home"] .home-week__day {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .4rem .9rem;
+  padding: .65rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background-color: var(--cream);
+}
+
+body[data-page="home"] .home-week__day-name {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 620;
+  letter-spacing: -.01em;
+  color: var(--forest-deep);
+}
+
+body[data-page="home"] .home-week__slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body[data-page="home"] .home-week__slot {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .35rem;
+  max-width: 100%;
+  padding: .3rem .6rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  font-size: .82rem;
+  font-weight: 620;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+body[data-page="home"] .home-week__slot-label {
+  font-size: .66rem;
+  font-weight: 780;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+body[data-page="home"] .home-week__slot-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-page="home"] .home-week__slot.is-empty {
+  border-style: dashed;
+  background-color: transparent;
+  color: var(--muted);
+  font-weight: 550;
+}
+
+body[data-page="home"] .home-week__kcal {
+  font-size: .85rem;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+  color: var(--forest-deep);
+  white-space: nowrap;
+}
+
+body[data-page="home"] .home-week__note {
+  margin: 1rem 0 0;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+body[data-page="home"] .home-week__foot-text {
+  margin: 0;
+  font-weight: 680;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================================================
+   6. NUTRITION TEASER
+   ========================================================================== */
+
+body[data-page="home"] .home-nutrition-panel {
+  min-width: 0;
+}
+
+body[data-page="home"] .home-nutrition__range {
+  max-width: none;
+  margin-block-start: .35rem;
+}
+
+/* Native drag must track the pointer exactly: no thumb/value transition lag. */
+body[data-page="home"] .home-nutrition__range input[type="range"]::-webkit-slider-thumb,
+body[data-page="home"] .home-nutrition__range .range__value {
+  transition: none;
+}
+
+body[data-page="home"] .home-nutrition__stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block-start: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+body[data-page="home"] .home-nutrition-panel .stat__value {
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+}
+
+body[data-page="home"] .home-nutrition-panel .stat__label {
+  font-size: .85rem;
+}
+
+body[data-page="home"] .home-nutrition__note {
+  margin: 0;
+  font-size: .88rem;
+}
+
+
+/* ==========================================================================
+   7. TESTIMONIALS CAROUSEL
+   ========================================================================== */
+
+body[data-page="home"] .home-testimonials__controls {
+  flex-wrap: nowrap;
+}
+
+body[data-page="home"] .home-testimonial-btn {
+  flex: none;
+}
+
+body[data-page="home"] .home-testimonial-viewport {
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+
+body[data-page="home"] .home-testimonial-viewport:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+body[data-page="home"] .home-testimonial-track {
+  display: flex;
+  transition: transform 520ms var(--ease);
+  will-change: transform;
+}
+
+body[data-page="home"] .home-testimonial-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding-inline: 2px;
+}
+
+body[data-page="home"] .home-testimonial-card {
+  height: 100%;
+  padding: clamp(1.8rem, 4vw, 3rem);
+  border-radius: var(--radius-xl);
+}
+
+body[data-page="home"] .home-testimonials .testimonial-card__quote {
+  max-width: 34ch;
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  line-height: 1.4;
+}
+
+body[data-page="home"] .home-testimonials .testimonial-card__quote::before {
+  font-size: 3.2rem;
+}
+
+body[data-page="home"] .home-testimonial-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+  margin-top: 1.25rem;
+}
+
+body[data-page="home"] .home-testimonial-dot {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  cursor: pointer;
+  transition:
+    width var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+body[data-page="home"] .home-testimonial-dot:hover {
+  border-color: var(--forest);
+}
+
+body[data-page="home"] .home-testimonial-dot.is-active {
+  width: 30px;
+  border-color: var(--forest);
+  background-color: var(--forest);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .home-testimonial-track {
+    transition: none;
+  }
+}
+
+
+/* ==========================================================================
+   8. NEWSLETTER
+   ========================================================================== */
+
+body[data-page="home"] .home-newsletter__copy {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+body[data-page="home"] .home-newsletter__eyebrow {
+  color: var(--lime);
+}
+
+body[data-page="home"] .home-newsletter .home-newsletter__copy p:last-child {
+  margin-block-end: 0;
+}
+
+body[data-page="home"] .home-newsletter__form {
+  display: grid;
+  gap: .55rem;
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+body[data-page="home"] .home-newsletter__label {
+  color: var(--cream);
+}
+
+body[data-page="home"] .home-newsletter__row {
+  display: flex;
+  gap: .6rem;
+  align-items: stretch;
+}
+
+body[data-page="home"] .home-newsletter__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border-color: transparent;
+}
+
+body[data-page="home"] .home-newsletter__input:hover {
+  border-color: var(--sage);
+}
+
+body[data-page="home"] .home-newsletter__submit {
+  flex: none;
+}
+
+body[data-page="home"] .home-newsletter__privacy {
+  margin: 0;
+  color: color-mix(in srgb, var(--cream) 76%, transparent);
+}
+
+body[data-page="home"] .home-newsletter__message {
+  margin: 0;
+  font-weight: 680;
+}
+
+body[data-page="home"] .home-newsletter__message.is-error {
+  color: color-mix(in srgb, var(--terracotta) 30%, var(--paper));
+}
+
+body[data-page="home"] .home-newsletter__message.is-success {
+  color: var(--lime);
+}
+
+
+/* ==========================================================================
+   9. RESPONSIVE — max four breakpoints (1100 / 900 / 720 / 520)
+   ========================================================================== */
+
+@media (min-width: 721px) {
+  body[data-page="home"] .home-hero__inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(2.5rem, 4vw, 4rem);
+  }
+
+  body[data-page="home"] .home-meals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1101px) {
+  body[data-page="home"] .home-hero__inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  body[data-page="home"] .home-hero__side-label {
+    display: block;
+  }
+
+  body[data-page="home"] .home-hero__orbit {
+    top: -28px;
+  }
+
+  /* Reference-like row: four featured meals across. */
+  body[data-page="home"] .home-meals-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  body[data-page="home"] .home-cats__list {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  body[data-page="home"] .home-cats__thumb {
+    width: min(148px, 100%);
+  }
+}
+
+@media (max-width: 900px) {
+  body[data-page="home"] .home-steps__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  body[data-page="home"] .home-hero .home-hero__visual {
+    margin-top: 26px;
+    padding: 34px 16px 124px;
+    border-radius: 32px;
+  }
+
+  body[data-page="home"] .home-hero .home-hero__plate {
+    border-width: 7px;
+    transform: translateY(-22px);
+  }
+
+  body[data-page="home"] .home-hero .home-hero__chip {
+    font-size: .82rem;
+    padding: .5rem .8rem;
+  }
+
+  body[data-page="home"] .home-hero .home-hero__chip--top {
+    top: .75rem;
+    left: .75rem;
+  }
+
+  body[data-page="home"] .home-hero .home-hero__chip--bottom {
+    right: .75rem;
+    /* Keep the delivery chip above the price card on phones. The card is
+       ~185px tall + its bottom offset, so 172px used to sit underneath it. */
+    bottom: 244px;
+  }
+
+  body[data-page="home"] .home-hero__price-card {
+    left: .9rem;
+    bottom: .9rem;
+    width: min(256px, calc(100% - 1.8rem));
+  }
+
+  body[data-page="home"] .home-week__day {
+    grid-template-columns: 3rem minmax(0, 1fr);
+  }
+
+  body[data-page="home"] .home-week__kcal {
+    grid-column: 2;
+  }
+
+  body[data-page="home"] .home-planner__ring-row {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  body[data-page="home"] .home-hero .home-hero__visual {
+    padding: 30px 14px 122px;
+    border-radius: 28px;
+  }
+
+  body[data-page="home"] .home-hero .home-hero__plate {
+    border-width: 6px;
+  }
+
+  body[data-page="home"] .home-hero .home-hero__chip {
+    font-size: .78rem;
+    padding: .45rem .7rem;
+  }
+
+  body[data-page="home"] .home-hero__price-card {
+    padding: .9rem 1rem .95rem;
+    border-radius: 18px;
+  }
+
+  body[data-page="home"] .home-hero__price-name {
+    font-size: 1.28rem;
+  }
+
+  body[data-page="home"] .home-hero__price-meta {
+    font-size: .86rem;
+  }
+
+  body[data-page="home"] .home-hero__price-link {
+    font-size: .8rem;
+  }
+
+  body[data-page="home"] .home-cats__list {
+    gap: .8rem;
+  }
+
+  body[data-page="home"] .home-cats__thumb {
+    border-width: 4px;
+  }
+
+  body[data-page="home"] .home-cats__label {
+    font-size: .95rem;
+  }
+
+  body[data-page="home"] .home-hero__trust {
+    gap: .7rem 1.25rem;
+  }
+
+  body[data-page="home"] .home-hero__trust-value strong {
+    font-size: 1.12rem;
+  }
+
+  body[data-page="home"] .home-nutrition__stats {
+    gap: .75rem;
+  }
+
+  body[data-page="home"] .home-nutrition-panel .stat__value {
+    font-size: 1.5rem;
+  }
+
+  body[data-page="home"] .home-newsletter__row {
+    flex-direction: column;
+  }
+
+  body[data-page="home"] .home-newsletter__submit {
+    width: 100%;
+  }
+
+  body[data-page="home"] .home-planner__ring {
+    width: 116px;
+    height: 116px;
+  }
+}
+
+@media print {
+  body[data-page="home"] .home-marquee,
+  body[data-page="home"] .home-testimonials__controls,
+  body[data-page="home"] .home-testimonial-dots {
+    display: none;
+  }
+
+  body[data-page="home"] .home-testimonial-track {
+    transform: none;
+  }
+
+  body[data-page="home"] .home-testimonial-slide {
+    flex-basis: auto;
+  }
+}

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verdant — Eat well. Live rooted. Healthy food delivered in Cairo</title>
+  <meta name="description" content="Chef-crafted, balanced meals cooked fresh in Maadi and delivered across Cairo. Build your week in the meal planner, explore the menu, and eat well without the planning.">
+  <meta property="og:title" content="Verdant — Eat well. Live rooted.">
+  <meta property="og:description" content="Chef-crafted seasonal meals, balanced by a nutritionist and delivered daily across Cairo. Plan your week in minutes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://verdant.example/">
+  <meta property="og:image" content="https://verdant.example/assets/images/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Verdant — Eat well. Live rooted.">
+  <meta name="twitter:description" content="Chef-crafted seasonal meals, balanced by a nutritionist and delivered daily across Cairo. Plan your week in minutes.">
+  <meta name="twitter:image" content="https://verdant.example/assets/images/og-cover.jpg">
+  <link rel="canonical" href="https://verdant.example/">
+  <meta name="theme-color" content="#F26A1B">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/images/food/meal-01.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="assets/fonts/clash-display-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Shell bootstrap: runs before the stylesheets so a dismissed
+       announcement is already reflected in the reserved shell height.
+       Parser-blocking by design; it is not an event handler. -->
+  <script>
+    (function () {
+      try {
+        if (window.sessionStorage.getItem("verdant.announce") === "1") {
+          document.documentElement.classList.add("shell-announcement-dismissed");
+        }
+      } catch (err) { /* storage blocked: keep the reserved bar */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/fonts.css?v=8">
+  <link rel="stylesheet" href="assets/css/base.css?v=8">
+  <link rel="stylesheet" href="assets/css/layout.css?v=8">
+  <link rel="stylesheet" href="assets/css/components.css?v=8">
+  <link rel="stylesheet" href="assets/css/pages/home.css?v=8">
+  <link rel="stylesheet" href="assets/css/theme-market.css?v=8">
+  <link rel="stylesheet" href="assets/css/rtl.css?v=8">
+  <link rel="stylesheet" href="assets/css/i18n.css?v=8">
+  <link rel="stylesheet" href="assets/css/motion.css?v=8">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "Restaurant",
+      "LocalBusiness"
+    ],
+    "name": "Verdant",
+    "url": "https://verdant.example/",
+    "image": "https://verdant.example/assets/images/og-cover.jpg",
+    "telephone": "+20 100 123 4567",
+    "email": "hello@verdant.eg",
+    "priceRange": "EGP",
+    "servesCuisine": [
+      "Egyptian",
+      "Healthy"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "14 Road 9",
+      "addressLocality": "Maadi",
+      "addressRegion": "Cairo",
+      "addressCountry": "EG"
+    },
+    "sameAs": [
+      "https://www.instagram.com/verdant.eg",
+      "https://www.facebook.com/verdant.eg",
+      "https://www.tiktok.com/@verdant.eg"
+    ]
+  }
+  </script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <!-- 1. Hero ------------------------------------------------------- -->
+    <section class="home-hero" aria-labelledby="home-hero-title">
+      <div class="container container--wide home-hero__inner">
+        <div class="home-hero__copy reveal is-visible">
+          <p class="eyebrow">Seasonal · Local · Chef-crafted</p>
+          <h1 class="display-1 home-hero__title" id="home-hero-title">
+            Eat well.<br>
+            <span class="serif-italic home-hero__accent">Live rooted.</span>
+          </h1>
+          <p class="lede home-hero__lede">
+            Chef-crafted meals balanced by our nutritionist, cooked fresh in
+            Maadi and delivered across Cairo. Plan the week once, in minutes,
+            then get on with your life.
+          </p>
+          <div class="cluster home-hero__ctas">
+            <a class="btn btn--primary btn--lg" href="menu.html">
+              Order now
+              <span data-home-icon="arrow-right" aria-hidden="true"></span>
+            </a>
+            <a class="btn btn--secondary btn--lg" href="planner.html">Build my week</a>
+          </div>
+          <dl class="home-hero__trust" aria-label="Verdant in numbers">
+            <div class="home-hero__trust-item">
+              <dt class="sr-only">Meals served</dt>
+              <dd class="home-hero__trust-value"><strong>12,000+</strong> meals served</dd>
+            </div>
+            <div class="home-hero__trust-item">
+              <dt class="sr-only">Average rating</dt>
+              <dd class="home-hero__trust-value"><strong>4.9/5</strong> average rating</dd>
+            </div>
+            <div class="home-hero__trust-item">
+              <dt class="sr-only">Packaging</dt>
+              <dd class="home-hero__trust-value"><strong>100%</strong> recyclable packaging</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="home-hero__visual reveal is-visible" style="--i:1">
+          <span class="home-hero__side-label" aria-hidden="true">Fresh · Local · Daily</span>
+          <span class="home-hero__orbit" aria-hidden="true"></span>
+          <figure class="home-hero__media home-hero__plate">
+            <img
+              src="assets/images/food/meal-01.webp"
+              alt="The Harvest Bowl — quinoa, roasted sweet potato, chickpeas, kale and avocado served on a dark plate, photographed overhead"
+              width="900" height="675"
+              loading="eager" decoding="async" fetchpriority="high">
+          </figure>
+          <p class="home-hero__chip home-hero__chip--top">
+            <span data-home-icon="shield" aria-hidden="true"></span>
+            Balanced by a nutritionist
+          </p>
+          <p class="home-hero__chip home-hero__chip--bottom">
+            <span data-home-icon="clock" aria-hidden="true"></span>
+            Delivered in 45 min across Cairo
+          </p>
+          <div class="home-hero__price-card">
+            <p class="home-hero__price-eyebrow">Today&rsquo;s bowl</p>
+            <p class="home-hero__price-name">Harvest Bowl</p>
+            <p class="home-hero__price-meta">
+              <strong>EGP 185</strong>
+              <span class="home-hero__price-rating">
+                <span data-home-icon="star" aria-hidden="true"></span>
+                <span class="sr-only">Rated</span> 4.9/5
+              </span>
+              <span class="home-hero__price-time">
+                <span data-home-icon="clock" aria-hidden="true"></span>
+                45 min
+              </span>
+            </p>
+            <a class="home-hero__price-link" href="menu.html">
+              See it on the menu
+              <span data-home-icon="arrow-right" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Value marquee ---------------------------------------------- -->
+    <div class="home-marquee" role="region" aria-label="What Verdant stands for">
+      <p class="sr-only">Seasonal produce. Balanced macros. Local farms. Zero-waste packaging. Chef-crafted. Delivered daily.</p>
+      <div class="home-marquee__viewport" aria-hidden="true">
+        <div class="home-marquee__track">
+          <span class="home-marquee__group">
+            <span>Seasonal produce</span><span class="home-marquee__leaf" data-home-icon="leaf"></span>
+            <span>Balanced macros</span><span class="home-marquee__leaf" data-home-icon="leaf"></span>
+            <span>Local farms</span><span class="home-marquee__leaf" data-home-icon="leaf"></span>
+            <span>Zero-waste packaging</span><span class="home-marquee__leaf" data-home-icon="leaf"></span>
+            <span>Chef-crafted</span><span class="home-marquee__leaf" data-home-icon="leaf"></span>
+            <span>Delivered daily</span><span class="home-marquee__leaf" data-home-icon="leaf"></span>
+          </span>
+          <span class="home-marquee__group">
+            <span>Seasonal produce</span><span class="home-marquee__leaf" data-home-icon="leaf"></span>
+            <span>Balanced macros</span><span class="home-marquee__leaf" data-home-icon="leaf"></span>
+            <span>Local farms</span><span class="home-marquee__leaf" data-home-icon="leaf"></span>
+            <span>Zero-waste packaging</span><span class="home-marquee__leaf" data-home-icon="leaf"></span>
+            <span>Chef-crafted</span><span class="home-marquee__leaf" data-home-icon="leaf"></span>
+            <span>Delivered daily</span><span class="home-marquee__leaf" data-home-icon="leaf"></span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Featured meals --------------------------------------------- -->
+    <section class="section section--cream" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-head section-head__row reveal">
+          <div>
+            <p class="eyebrow">Featured menu</p>
+            <h2 id="featured-title">This week&rsquo;s favourites</h2>
+            <p class="lede">
+              The bowls, mains and breakfasts Cairo keeps ordering. Every one
+              shows its calories and macros before you commit.
+            </p>
+          </div>
+          <div class="section-head__actions">
+            <a class="link-arrow" href="menu.html">
+              View full menu
+              <span data-home-icon="arrow-right" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+        <div class="grid home-meals-grid" id="featured-meals-grid" aria-live="polite">
+          <!-- Rendered by home.js from VERDANT_DATA.meals -->
+          <article class="meal-card meal-card--skeleton" aria-hidden="true"><div class="meal-card__media"><span class="skeleton skeleton__media"></span></div><div class="meal-card__body"><span class="skeleton skeleton__line"></span><span class="skeleton skeleton__line skeleton__line--short"></span><span class="skeleton skeleton__line"></span></div></article>
+          <article class="meal-card meal-card--skeleton" aria-hidden="true"><div class="meal-card__media"><span class="skeleton skeleton__media"></span></div><div class="meal-card__body"><span class="skeleton skeleton__line"></span><span class="skeleton skeleton__line skeleton__line--short"></span><span class="skeleton skeleton__line"></span></div></article>
+          <article class="meal-card meal-card--skeleton" aria-hidden="true"><div class="meal-card__media"><span class="skeleton skeleton__media"></span></div><div class="meal-card__body"><span class="skeleton skeleton__line"></span><span class="skeleton skeleton__line skeleton__line--short"></span><span class="skeleton skeleton__line"></span></div></article>
+          <article class="meal-card meal-card--skeleton" aria-hidden="true"><div class="meal-card__media"><span class="skeleton skeleton__media"></span></div><div class="meal-card__body"><span class="skeleton skeleton__line"></span><span class="skeleton skeleton__line skeleton__line--short"></span><span class="skeleton skeleton__line"></span></div></article>
+        </div>
+
+        <nav class="home-cats reveal" aria-label="Browse the menu by category">
+          <ul class="home-cats__list">
+            <li>
+              <a class="home-cats__link" href="menu.html?category=breakfast">
+                <span class="home-cats__thumb">
+                  <img src="assets/images/food/meal-06.webp" alt="" width="900" height="675" loading="lazy" decoding="async">
+                </span>
+                <span class="home-cats__label">Breakfast</span>
+              </a>
+            </li>
+            <li>
+              <a class="home-cats__link" href="menu.html?category=bowls">
+                <span class="home-cats__thumb">
+                  <img src="assets/images/food/meal-01.webp" alt="" width="900" height="675" loading="lazy" decoding="async">
+                </span>
+                <span class="home-cats__label">Bowls</span>
+              </a>
+            </li>
+            <li>
+              <a class="home-cats__link" href="menu.html?category=mains">
+                <span class="home-cats__thumb">
+                  <img src="assets/images/food/meal-03.webp" alt="" width="900" height="675" loading="lazy" decoding="async">
+                </span>
+                <span class="home-cats__label">Mains</span>
+              </a>
+            </li>
+            <li>
+              <a class="home-cats__link" href="menu.html?category=salads">
+                <span class="home-cats__thumb">
+                  <img src="assets/images/food/meal-02.webp" alt="" width="900" height="675" loading="lazy" decoding="async">
+                </span>
+                <span class="home-cats__label">Salads</span>
+              </a>
+            </li>
+            <li>
+              <a class="home-cats__link" href="menu.html?category=soups">
+                <span class="home-cats__thumb">
+                  <img src="assets/images/food/meal-05.webp" alt="" width="900" height="675" loading="lazy" decoding="async">
+                </span>
+                <span class="home-cats__label">Soups</span>
+              </a>
+            </li>
+            <li>
+              <a class="home-cats__link" href="menu.html?category=drinks">
+                <span class="home-cats__thumb">
+                  <img src="assets/images/food/meal-08.webp" alt="" width="900" height="675" loading="lazy" decoding="async">
+                </span>
+                <span class="home-cats__label">Drinks</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 4. Why Verdant ------------------------------------------------- -->
+    <section class="section" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Why Verdant</p>
+          <h2 id="why-title">Food with its feet on the ground</h2>
+          <p class="lede">
+            We buy close, cook carefully and show our working. Four habits
+            shape every plate that leaves the Maadi kitchen.
+          </p>
+        </div>
+        <div class="grid grid--4 home-values-grid" id="home-values-grid">
+          <!-- Rendered by home.js from VERDANT_DATA.values -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. How it works ------------------------------------------------ -->
+    <section class="section section--tight home-steps" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">Three steps to a calmer week</h2>
+        </div>
+        <div class="grid grid--3 home-steps__grid">
+          <article class="step reveal" style="--i:0">
+            <span class="step__num" aria-hidden="true">01</span>
+            <h3 class="step__title">Tell us your goals</h3>
+            <p class="step__text">
+              Two minutes in the nutrition calculator sets a daily calorie and
+              macro target that fits your body and your week, not a generic chart.
+            </p>
+            <p><a class="link-arrow" href="nutrition.html">Calculate my targets <span data-home-icon="arrow-right" aria-hidden="true"></span></a></p>
+          </article>
+          <article class="step reveal" style="--i:1">
+            <span class="step__num" aria-hidden="true">02</span>
+            <h3 class="step__title">Pick your meals</h3>
+            <p class="step__text">
+              Choose each breakfast, lunch and dinner yourself, or let the
+              planner build a balanced week around your target and diet.
+            </p>
+            <p><a class="link-arrow" href="planner.html">Open the planner <span data-home-icon="arrow-right" aria-hidden="true"></span></a></p>
+          </article>
+          <article class="step reveal" style="--i:2">
+            <span class="step__num" aria-hidden="true">03</span>
+            <h3 class="step__title">We cook, you live</h3>
+            <p class="step__text">
+              Fresh meals arrive in recyclable packaging across Maadi, Zamalek,
+              New Cairo and Sheikh Zayed. Swap or pause any week, no lock-in.
+            </p>
+            <p><a class="link-arrow" href="menu.html">Browse this week&rsquo;s menu <span data-home-icon="arrow-right" aria-hidden="true"></span></a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Planner feature -------------------------------------------- -->
+    <section class="section section--cream" aria-labelledby="planner-feature-title">
+      <div class="container">
+        <div class="split home-planner__split">
+          <div class="reveal">
+            <p class="eyebrow">Meal planner</p>
+            <h2 id="planner-feature-title">Your week, planned before Sunday ends</h2>
+            <p class="lede">
+              Set a target, pick or auto-generate twenty-one meals, and see the
+              week balance itself. Swap anything that does not fit the day you
+              are actually having.
+            </p>
+            <div class="home-planner__ring-row">
+              <div class="macro-ring home-planner__ring" id="home-calorie-ring" style="--value:0%" role="img" aria-label="Average daily calories in this preview">
+                <span>
+                  <strong id="home-ring-value">—</strong>
+                  <small>kcal / day</small>
+                </span>
+              </div>
+              <p class="home-planner__ring-text" id="home-ring-text">
+                A miniature preview of your week, using the same dishes, targets and totals as the full planner.
+              </p>
+            </div>
+            <div class="cluster">
+              <a class="btn btn--primary" href="planner.html">
+                Plan my week
+                <span data-home-icon="arrow-right" aria-hidden="true"></span>
+              </a>
+              <a class="link-arrow" href="nutrition.html">Set a calorie target first</a>
+            </div>
+          </div>
+
+          <div class="panel home-planner-panel reveal" style="--i:1" aria-labelledby="home-week-title">
+            <div class="panel__head">
+              <h3 id="home-week-title">Your week</h3>
+              <span class="badge badge--sun" id="home-week-badge">Sample week</span>
+            </div>
+            <div class="panel__body">
+              <div class="home-week" id="home-week-grid">
+                <!-- Rendered by home.js from VerdantStore.planner.get() -->
+              </div>
+              <p class="muted home-week__note" id="home-week-note"></p>
+            </div>
+            <div class="panel__foot">
+              <p class="home-week__foot-text" id="home-week-foot">21 meals · balanced across the week</p>
+              <a class="btn btn--secondary btn--sm" href="planner.html">Open planner</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Nutrition teaser ------------------------------------------- -->
+    <section class="section" aria-labelledby="nutrition-teaser-title">
+      <div class="container">
+        <div class="split home-nutrition__split">
+          <div class="reveal">
+            <p class="eyebrow">Nutrition</p>
+            <h2 id="nutrition-teaser-title">Numbers you can trust, without the guilt</h2>
+            <p class="lede">
+              Every meal lists calories, protein, carbs, fat, fibre and sodium
+              in the open. Slide the target below to see how a day adds up,
+              then make it properly personal in the calculator.
+            </p>
+            <div class="cluster">
+              <a class="btn btn--primary" href="nutrition.html">
+                Calculate my targets
+                <span data-home-icon="arrow-right" aria-hidden="true"></span>
+              </a>
+              <a class="link-arrow" href="planner.html">Use targets in my planner</a>
+            </div>
+          </div>
+          <div class="panel home-nutrition-panel reveal" style="--i:1">
+            <div class="panel__body">
+              <div class="home-nutrition__control">
+                <label class="field__label" for="home-calorie-range">Daily calorie target</label>
+                <div class="range home-nutrition__range">
+                  <input type="range" id="home-calorie-range" min="1200" max="3600" step="50" value="2000" aria-describedby="home-calorie-help">
+                  <output class="range__value" id="home-calorie-output" for="home-calorie-range">2,000 kcal</output>
+                </div>
+                <p class="field__help" id="home-calorie-help">A quick preview using a 30 / 40 / 30 split. Your calculator personalises this to you.</p>
+              </div>
+              <div class="grid grid--3 home-nutrition__stats" id="home-macro-stats" aria-live="polite">
+                <!-- Rendered by home.js -->
+              </div>
+            </div>
+            <div class="panel__foot">
+              <p class="muted home-nutrition__note">Educational estimates, not medical advice.</p>
+              <a class="link-arrow" href="nutrition.html">How we calculate <span data-home-icon="arrow-up-right" aria-hidden="true"></span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Testimonials ------------------------------------------------- -->
+    <section class="section section--cream home-testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-head section-head__row reveal">
+          <div>
+            <p class="eyebrow">From our community</p>
+            <h2 id="testimonials-title">Cairo is eating with us</h2>
+            <p class="lede">Real weeks, real planners, real Tuesday lunches.</p>
+          </div>
+          <div class="section-head__actions home-testimonials__controls">
+            <button type="button" class="icon-btn home-testimonial-btn" id="testimonial-prev" aria-label="Previous testimonial" aria-controls="home-testimonial-viewport">
+              <span data-home-icon="arrow-left" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="icon-btn home-testimonial-btn" id="testimonial-next" aria-label="Next testimonial" aria-controls="home-testimonial-viewport">
+              <span data-home-icon="arrow-right" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="reveal" style="--i:1">
+          <div
+            class="home-testimonial-viewport"
+            id="home-testimonial-viewport"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Customer testimonials"
+            tabindex="0">
+            <div class="home-testimonial-track" id="home-testimonial-track">
+              <!-- Rendered by home.js from VERDANT_DATA.testimonials -->
+            </div>
+          </div>
+          <div class="home-testimonial-dots" id="home-testimonial-dots" role="group" aria-label="Choose a testimonial"></div>
+          <p class="sr-only" role="status" id="home-testimonial-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Journal preview --------------------------------------------- -->
+    <section class="section" aria-labelledby="journal-preview-title">
+      <div class="container">
+        <div class="section-head section-head__row reveal">
+          <div>
+            <p class="eyebrow">The Verdant journal</p>
+            <h2 id="journal-preview-title">Notes from the kitchen</h2>
+            <p class="lede">
+              Short, useful writing on balance, seasonality and cooking well on
+              weeknights. No lectures, no guilt.
+            </p>
+          </div>
+          <div class="section-head__actions">
+            <a class="link-arrow" href="journal.html">
+              Read the journal
+              <span data-home-icon="arrow-right" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+        <div class="grid grid--3 home-journal-grid" id="home-journal-grid">
+          <!-- Rendered by home.js from VERDANT_DATA.articles -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Newsletter -------------------------------------------------- -->
+    <section class="section section--tight" aria-labelledby="newsletter-title">
+      <div class="container">
+        <div class="cta-band home-newsletter reveal">
+          <div class="home-newsletter__copy">
+            <p class="eyebrow home-newsletter__eyebrow">Newsletter</p>
+            <h2 id="newsletter-title">Good food, in your inbox</h2>
+            <p>
+              One thoughtful email a week: the seasonal menu, a recipe worth
+              cooking, and the occasional kitchen note. Nothing more.
+            </p>
+          </div>
+          <form class="home-newsletter__form" data-newsletter novalidate>
+            <label class="field__label home-newsletter__label" for="home-newsletter-email">Email address</label>
+            <div class="home-newsletter__row">
+              <input
+                class="input home-newsletter__input"
+                type="email"
+                id="home-newsletter-email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+                aria-describedby="home-newsletter-privacy">
+              <button type="submit" class="btn btn--light home-newsletter__submit">
+                Subscribe
+                <span data-home-icon="arrow-right" aria-hidden="true"></span>
+              </button>
+            </div>
+            <p class="field__help home-newsletter__privacy" id="home-newsletter-privacy">
+              We use your email only for the Verdant newsletter. Unsubscribe at any time. This demo stores sign-ups in your browser.
+            </p>
+            <p class="field__error home-newsletter__message" data-newsletter-message aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="cart-root"></div>
+  <div id="search-root"></div>
+  <div id="modal-root"></div>
+  <div class="toast-root" id="toast-root" role="region" aria-label="Notifications" aria-live="polite"></div>
+  <div id="mobile-root"></div>
+
+  <script src="assets/js/data.js?v=8" defer></script>
+  <script src="assets/js/data-ar.js?v=8" defer></script>
+  <script src="assets/js/i18n-dictionary.js?v=8" defer></script>
+  <script src="assets/js/i18n-dictionary-eg.js?v=8" defer></script>
+  <script src="assets/js/i18n.js?v=8" defer></script>
+  <script src="assets/js/store.js?v=8" defer></script>
+  <script src="assets/js/ui.js?v=8" defer></script>
+  <script src="assets/js/layout.js?v=8" defer></script>
+  <script src="assets/js/pages/home.js?v=8" defer></script>
+  <script src="assets/js/motion.js?v=8" defer></script>
+  <script src="assets/js/pwa.js?v=8" defer></script>
+</body>
+</html>

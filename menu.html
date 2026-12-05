@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu — Verdant</title>
+  <meta name="description" content="Browse Verdant's seasonal Cairo menu: balanced bowls, salads, soups, mains and breakfasts with calories, protein and prices in EGP.">
+  <meta property="og:title" content="Menu — Verdant">
+  <meta property="og:description" content="Good food, made easy. Seasonal Verdant dishes with clear nutrition, delivered across Cairo.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://verdant.example/menu.html">
+  <meta property="og:image" content="https://verdant.example/assets/images/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Menu — Verdant">
+  <meta name="twitter:description" content="Good food, made easy. Seasonal Verdant dishes with clear nutrition, delivered across Cairo.">
+  <meta name="twitter:image" content="https://verdant.example/assets/images/og-cover.jpg">
+  <link rel="canonical" href="https://verdant.example/menu.html">
+  <meta name="theme-color" content="#F26A1B">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/clash-display-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Shell bootstrap: runs before the stylesheets so a dismissed
+       announcement is already reflected in the reserved shell height.
+       Parser-blocking by design; it is not an event handler. -->
+  <script>
+    (function () {
+      try {
+        if (window.sessionStorage.getItem("verdant.announce") === "1") {
+          document.documentElement.classList.add("shell-announcement-dismissed");
+        }
+      } catch (err) { /* storage blocked: keep the reserved bar */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/fonts.css?v=8">
+  <link rel="stylesheet" href="assets/css/base.css?v=8">
+  <link rel="stylesheet" href="assets/css/layout.css?v=8">
+  <link rel="stylesheet" href="assets/css/components.css?v=8">
+  <link rel="stylesheet" href="assets/css/pages/menu.css?v=8">
+  <link rel="stylesheet" href="assets/css/theme-market.css?v=8">
+  <link rel="stylesheet" href="assets/css/rtl.css?v=8">
+  <link rel="stylesheet" href="assets/css/i18n.css?v=8">
+  <link rel="stylesheet" href="assets/css/motion.css?v=8">
+</head>
+<body data-page="menu">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero menu-hero" aria-labelledby="menu-heading">
+      <div class="container page-hero__inner">
+        <div class="page-hero__content">
+          <p class="eyebrow">The menu</p>
+          <h1 id="menu-heading">Good food, made easy.</h1>
+          <p class="lede">Chef-crafted bowls, salads, soups and mains, with calories and protein on every card. Choose a few, add them to your basket, and we will cook them fresh in Maadi.</p>
+          <p class="menu-hero__note">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-leaf"></use></svg>
+            <span>Winter menu · updated weekly</span>
+          </p>
+        </div>
+        <aside class="page-hero__aside menu-hero__stats" aria-label="Menu at a glance">
+          <p class="eyebrow menu-hero__stats-label">On the menu</p>
+          <div class="menu-stats">
+            <div class="stat menu-stat">
+              <span class="stat__value">16</span>
+              <span class="stat__label">dishes this season</span>
+            </div>
+            <div class="stat menu-stat">
+              <span class="stat__value">7</span>
+              <span class="stat__label">dietary paths</span>
+            </div>
+          </div>
+          <p class="menu-hero__stats-note">Delivered to Maadi, Zamalek, New Cairo and Sheikh Zayed.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="menu-filter-sentinel" id="menu-filter-sentinel" aria-hidden="true"></div>
+
+    <div class="filter-bar menu-filter-bar" id="menu-filters">
+      <div class="container">
+        <div class="menu-filter-top">
+          <div class="filter-search menu-search">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+            <label class="sr-only" for="menu-search-input">Search dishes</label>
+            <input class="input" id="menu-search-input" type="search" name="q" placeholder="Search dishes or ingredients…" autocomplete="off" spellcheck="false">
+            <button type="button" class="icon-btn menu-search-clear" id="menu-search-clear" aria-label="Clear search" hidden>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
+            </button>
+          </div>
+
+          <div class="menu-control-field menu-calories-field">
+            <label class="menu-control-label" for="menu-max-calories">Max calories</label>
+            <div class="range menu-calories">
+              <input type="range" id="menu-max-calories" name="max" min="250" max="700" step="10" value="700" aria-describedby="menu-max-calories-value">
+              <output class="range__value" id="menu-max-calories-value" for="menu-max-calories">700 kcal</output>
+            </div>
+          </div>
+
+          <div class="menu-control-field">
+            <label class="menu-control-label" for="menu-sort">Sort</label>
+            <select class="select menu-sort-select" id="menu-sort" name="sort">
+              <option value="recommended">Recommended</option>
+              <option value="price-asc">Price low → high</option>
+              <option value="price-desc">Price high → low</option>
+              <option value="calories-asc">Calories low → high</option>
+              <option value="protein-desc">Protein high → low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-row menu-filter-group-row">
+          <span class="menu-filter-label" aria-hidden="true">Category</span>
+          <div class="menu-chip-row" id="menu-category-chips" role="group" aria-label="Filter by category">
+            <button type="button" class="chip menu-chip is-active" data-category="all" aria-pressed="true">All</button>
+            <button type="button" class="chip menu-chip" data-category="breakfast" aria-pressed="false">Breakfast</button>
+            <button type="button" class="chip menu-chip" data-category="bowls" aria-pressed="false">Bowls</button>
+            <button type="button" class="chip menu-chip" data-category="mains" aria-pressed="false">Mains</button>
+            <button type="button" class="chip menu-chip" data-category="salads" aria-pressed="false">Salads</button>
+            <button type="button" class="chip menu-chip" data-category="soups" aria-pressed="false">Soups</button>
+            <button type="button" class="chip menu-chip" data-category="wraps" aria-pressed="false">Wraps</button>
+            <button type="button" class="chip menu-chip" data-category="snacks" aria-pressed="false">Snacks</button>
+            <button type="button" class="chip menu-chip" data-category="drinks" aria-pressed="false">Drinks</button>
+          </div>
+        </div>
+
+        <div class="filter-row menu-filter-group-row menu-filter-diet-row">
+          <span class="menu-filter-label" aria-hidden="true">Diet</span>
+          <div class="menu-chip-row menu-chip-row--diets" id="menu-diet-chips" role="group" aria-label="Filter by diet">
+            <button type="button" class="chip menu-chip" data-diet="vegan" aria-pressed="false">Vegan</button>
+            <button type="button" class="chip menu-chip" data-diet="vegetarian" aria-pressed="false">Vegetarian</button>
+            <button type="button" class="chip menu-chip" data-diet="high-protein" aria-pressed="false">High protein</button>
+            <button type="button" class="chip menu-chip" data-diet="gluten-free" aria-pressed="false">Gluten-free</button>
+            <button type="button" class="chip menu-chip" data-diet="low-carb" aria-pressed="false">Low carb</button>
+            <button type="button" class="chip menu-chip" data-diet="dairy-free" aria-pressed="false">Dairy-free</button>
+          </div>
+          <p class="filter-count menu-count" id="menu-result-count" aria-live="polite">Showing 16 of 16 dishes</p>
+          <button type="button" class="filter-clear menu-clear" id="menu-clear-all">Clear all</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="menu-results" aria-labelledby="menu-results-heading">
+      <div class="container">
+        <h2 class="sr-only" id="menu-results-heading">Dishes</h2>
+
+        <div class="menu-grid" id="menu-grid" data-menu-grid aria-live="off">
+          <span class="sr-only" role="status">Loading dishes…</span>
+          <div class="skeleton-card" aria-hidden="true"><span class="skeleton skeleton--media"></span><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--text"></span><span class="skeleton skeleton--text-short"></span><span class="skeleton skeleton--price"></span></div>
+          <div class="skeleton-card" aria-hidden="true"><span class="skeleton skeleton--media"></span><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--text"></span><span class="skeleton skeleton--text-short"></span><span class="skeleton skeleton--price"></span></div>
+          <div class="skeleton-card" aria-hidden="true"><span class="skeleton skeleton--media"></span><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--text"></span><span class="skeleton skeleton--text-short"></span><span class="skeleton skeleton--price"></span></div>
+          <div class="skeleton-card" aria-hidden="true"><span class="skeleton skeleton--media"></span><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--text"></span><span class="skeleton skeleton--text-short"></span><span class="skeleton skeleton--price"></span></div>
+          <div class="skeleton-card" aria-hidden="true"><span class="skeleton skeleton--media"></span><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--text"></span><span class="skeleton skeleton--text-short"></span><span class="skeleton skeleton--price"></span></div>
+          <div class="skeleton-card" aria-hidden="true"><span class="skeleton skeleton--media"></span><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--text"></span><span class="skeleton skeleton--text-short"></span><span class="skeleton skeleton--price"></span></div>
+          <div class="skeleton-card" aria-hidden="true"><span class="skeleton skeleton--media"></span><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--text"></span><span class="skeleton skeleton--text-short"></span><span class="skeleton skeleton--price"></span></div>
+          <div class="skeleton-card" aria-hidden="true"><span class="skeleton skeleton--media"></span><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--text"></span><span class="skeleton skeleton--text-short"></span><span class="skeleton skeleton--price"></span></div>
+        </div>
+
+        <div class="menu-empty" id="menu-empty" hidden></div>
+
+        <noscript>
+          <div class="empty-state menu-noscript">
+            <span class="empty-state__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bowl"></use></svg></span>
+            <h3 class="empty-state__title">The menu needs JavaScript</h3>
+            <p class="empty-state__text">Please enable JavaScript to search and filter the dishes, or build a balanced week in the planner instead.</p>
+            <a class="btn btn--primary" href="planner.html">Go to the meal planner</a>
+          </div>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="menu-cta" aria-labelledby="menu-cta-heading">
+      <div class="container">
+        <div class="cta-band menu-cta-band">
+          <div class="menu-cta__copy">
+            <h2 id="menu-cta-heading">Can’t decide?</h2>
+            <p>Tell the planner your daily target and it will build a balanced week from these dishes, with room to swap anything you fancy.</p>
+          </div>
+          <div class="cta-band__actions">
+            <a class="btn btn--light" href="planner.html">Build my week <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
+            <a class="btn btn--ghost menu-cta__ghost" href="nutrition.html">Check your targets</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="cart-root"></div>
+  <div id="search-root"></div>
+  <div id="modal-root"></div>
+  <div class="toast-root" id="toast-root" role="region" aria-label="Notifications" aria-live="polite"></div>
+  <div id="mobile-root"></div>
+
+  <script src="assets/js/data.js?v=8" defer></script>
+  <script src="assets/js/data-ar.js?v=8" defer></script>
+  <script src="assets/js/i18n-dictionary.js?v=8" defer></script>
+  <script src="assets/js/i18n-dictionary-eg.js?v=8" defer></script>
+  <script src="assets/js/i18n.js?v=8" defer></script>
+  <script src="assets/js/store.js?v=8" defer></script>
+  <script src="assets/js/ui.js?v=8" defer></script>
+  <script src="assets/js/layout.js?v=8" defer></script>
+  <script src="assets/js/pages/menu.js?v=8" defer></script>
+  <script src="assets/js/motion.js?v=8" defer></script>
+  <script src="assets/js/pwa.js?v=8" defer></script>
+</body>
+</html>

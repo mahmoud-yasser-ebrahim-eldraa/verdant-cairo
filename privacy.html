@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy — Verdant</title>
+  <meta name="description" content="How the Verdant demo handles your information: data stored only in your browser's local storage, no real payments or orders, and how to clear it at any time.">
+  <meta property="og:title" content="Privacy policy — Verdant">
+  <meta property="og:description" content="A demo privacy policy for Verdant: what is stored in local storage, what is never sent anywhere, and how to contact us.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://verdant.example/privacy.html">
+  <meta property="og:image" content="https://verdant.example/assets/images/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy policy — Verdant">
+  <meta name="twitter:description" content="A demo privacy policy for Verdant: what is stored in local storage, what is never sent anywhere, and how to contact us.">
+  <meta name="twitter:image" content="https://verdant.example/assets/images/og-cover.jpg">
+  <link rel="canonical" href="https://verdant.example/privacy.html">
+  <meta name="theme-color" content="#F26A1B">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/clash-display-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Shell bootstrap: runs before the stylesheets so a dismissed
+       announcement is already reflected in the reserved shell height.
+       Parser-blocking by design; it is not an event handler. -->
+  <script>
+    (function () {
+      try {
+        if (window.sessionStorage.getItem("verdant.announce") === "1") {
+          document.documentElement.classList.add("shell-announcement-dismissed");
+        }
+      } catch (err) { /* storage blocked: keep the reserved bar */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/fonts.css?v=8">
+  <link rel="stylesheet" href="assets/css/base.css?v=8">
+  <link rel="stylesheet" href="assets/css/layout.css?v=8">
+  <link rel="stylesheet" href="assets/css/components.css?v=8">
+  <link rel="stylesheet" href="assets/css/theme-market.css?v=8">
+  <link rel="stylesheet" href="assets/css/rtl.css?v=8">
+  <link rel="stylesheet" href="assets/css/i18n.css?v=8">
+  <link rel="stylesheet" href="assets/css/motion.css?v=8">
+</head>
+<body data-page="privacy">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="privacy-title">
+      <div class="container page-hero__inner">
+        <div class="page-hero__content">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="index.html">Home</a></li>
+              <li aria-current="page">Privacy policy</li>
+            </ol>
+          </nav>
+          <p class="eyebrow">Legal</p>
+          <h1 id="privacy-title">Privacy policy</h1>
+          <p class="lede">
+            Verdant is a demonstration website for a fictional Cairo food company. This policy explains,
+            in plain terms, what the demo stores, where it stores it, and what never leaves your browser.
+          </p>
+        </div>
+        <div class="page-hero__aside">
+          <p>
+            <strong>Last updated</strong><br>
+            <time datetime="2026-12-05">5 December 2026</time>
+          </p>
+          <p class="muted">
+            Demo notice: there is no Verdant server behind this site. Accounts, orders and sign-ups
+            described below exist only in your browser and are not transmitted anywhere.
+          </p>
+          <p>
+            <a class="btn btn--secondary btn--sm" href="contact.html">Contact us</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-labelledby="privacy-policy-title">
+      <div class="container">
+        <div class="prose">
+          <h2 id="privacy-policy-title" class="sr-only">Privacy policy</h2>
+          <p>
+            <strong>Last updated: <time datetime="2026-12-05">5 December 2026</time>.</strong>
+            This is a demonstration policy written for a fictional service. It is not legal advice, and
+            it does not describe a real trading business. If Verdant were ever operated commercially,
+            this policy would be replaced by one written for that real service.
+          </p>
+
+          <h2>1. A demo, in short</h2>
+          <p>
+            This website runs entirely in your browser. There is no account database, no ordering
+            system and no payment processor behind it. When you browse the menu, build a basket or a
+            meal plan, create a demo account, place a demo order or subscribe to the newsletter, the
+            result is saved in your own browser&rsquo;s local storage. Nothing is sent to Verdant
+            servers, because there are none to receive it.
+          </p>
+          <p>
+            The only information that ever leaves this page through normal browsing is the technical
+            request for the files that make up the site itself. Every typeface used here, including
+            Alexandria for Arabic text, is served from this site, so loading them makes no
+            third-party font request.
+          </p>
+
+          <h2>2. What the demo stores, and where</h2>
+          <p>Everything below is stored locally under the site&rsquo;s own local-storage keys:</p>
+          <ul>
+            <li><strong>Language choice</strong> &mdash; English or Arabic (<code>verdant.lang</code>), so the site reloads in the language you picked.</li>
+            <li><strong>Basket and favourites</strong> &mdash; the meals you added and the ones you marked as favourites.</li>
+            <li><strong>Meal planner and nutrition targets</strong> &mdash; your planned week, calorie and macro targets, and any saved plan.</li>
+            <li><strong>Demo account</strong> &mdash; the name, email address, dietary preference and password you enter on the sign-up page. These never leave your browser, but please do not use a real password here: the demo is not a secure place for one.</li>
+            <li><strong>Demo orders, messages and newsletter sign-up</strong> &mdash; records of the demo checkout, contact-form messages and newsletter subscriptions you create on this device.</li>
+          </ul>
+          <p>
+            If you email us directly at <a href="mailto:hello@verdant.eg">hello@verdant.eg</a>, that
+            email is handled outside this website, in the ordinary way emails are handled.
+          </p>
+
+          <h2>3. Cookies and browser storage</h2>
+          <p>
+            This demo does not set advertising or analytics cookies, and it does not track you across
+            other websites. It uses your browser&rsquo;s local storage (and, if the offline service
+            worker is enabled, its cache storage) only so that the basket, planner, language choice
+            and demo account described above survive a reload. These are sometimes called essential
+            storage: the site cannot remember your basket or your language without them.
+          </p>
+          <p>
+            Because storage lives on your device, clearing your browser&rsquo;s site data for this
+            site removes it all at once: basket, favourites, planner, demo account, demo orders and
+            language choice. There is no copy held anywhere else to restore from.
+          </p>
+
+          <h2>4. How information is used</h2>
+          <ul>
+            <li>To run the demo features you asked for: remembering your basket, favourites, planner, targets and language between visits.</li>
+            <li>To show your demo account, demo orders and dashboard on this device.</li>
+            <li>To record a newsletter subscription locally, if you choose to make one. The demo cannot send you email.</li>
+            <li>To reply to you, if you contact us by email or through the details on the contact page.</li>
+          </ul>
+          <p>
+            We do not sell personal information, and the demo has no way to share it: the data described
+            in section 2 is never transmitted by the site.
+          </p>
+
+          <h2>5. Sharing and third parties</h2>
+          <p>
+            Your browser may contact the host serving this site&rsquo;s files in the ordinary course of
+            loading it. That host receives the usual technical information that accompanies any web
+            request, such as your IP address and browser type. The fonts are served from this site, so
+            there is no third-party font request. Links on this site to external services, such as
+            WhatsApp, are governed by those services&rsquo; own policies once you follow them.
+          </p>
+
+          <h2>6. Retention and security</h2>
+          <p>
+            Local data stays on your device until you clear it, remove it through the site, or clear
+            your browser storage. Because the demo has no server component, we cannot access, back up
+            or delete your stored data for you &mdash; clearing site data in your browser does all of
+            that immediately.
+          </p>
+          <p>
+            For the same reason, treat everything you type into this demo as visible to anyone who can
+            use this browser. Do not enter real passwords, payment details or sensitive personal or
+            health information. Payment is never taken here: checkout is a demonstration only.
+          </p>
+
+          <h2>7. Children</h2>
+          <p>
+            This demo is a general-audience showcase and is not directed at children. Please do not
+            submit personal information about a child through it.
+          </p>
+
+          <h2>8. Changes to this policy</h2>
+          <p>
+            We may update this policy as the demo develops. When we do, the &ldquo;Last updated&rdquo;
+            date at the top of this page will change, and the new version will apply from the moment it
+            is published here. Substantive changes to how data is handled would be described in plain
+            language at the top of the policy.
+          </p>
+
+          <h2>9. Contact us</h2>
+          <p>
+            Questions about this policy, or about anything the demo stores on your device, are welcome
+            at <a href="mailto:hello@verdant.eg">hello@verdant.eg</a> or through the
+            <a href="contact.html">contact page</a>. For the rules that govern using this site, see our
+            <a href="terms.html">terms of service</a>.
+          </p>
+
+          <div class="cluster">
+            <a class="btn btn--primary" href="contact.html">Contact us</a>
+            <a class="link-arrow" href="terms.html">Read our terms of service</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="cart-root"></div>
+  <div id="search-root"></div>
+  <div id="modal-root"></div>
+  <div class="toast-root" id="toast-root" role="region" aria-label="Notifications" aria-live="polite"></div>
+  <div id="mobile-root"></div>
+
+  <script src="assets/js/data.js?v=8" defer></script>
+  <script src="assets/js/data-ar.js?v=8" defer></script>
+  <script src="assets/js/i18n-dictionary.js?v=8" defer></script>
+  <script src="assets/js/i18n-dictionary-eg.js?v=8" defer></script>
+  <script src="assets/js/legal-i18n.js?v=8" defer></script>
+  <script src="assets/js/i18n.js?v=8" defer></script>
+  <script src="assets/js/store.js?v=8" defer></script>
+  <script src="assets/js/ui.js?v=8" defer></script>
+  <script src="assets/js/layout.js?v=8" defer></script>
+  <script src="assets/js/motion.js?v=8" defer></script>
+  <script src="assets/js/pwa.js?v=8" defer></script>
+</body>
+</html>

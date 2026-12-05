@@ -1,0 +1,1092 @@
+/* ==========================================================================
+   Verdant — rtl.css  (Arabic / RTL overlay)
+   Load LAST, after theme-market.css and every page stylesheet.
+   Active whenever <html dir="rtl" lang="ar"> is set:
+     - layout mirroring is keyed to [dir="rtl"]  (direction, not language)
+     - Arabic typography is keyed to html[lang="ar"] (script, not direction)
+   Colour stays with theme-market.css. The only type changes here are the
+   Alexandria family (already tokenised by the theme) and line-height /
+   letter-spacing, because Arabic must never inherit tight Latin tracking.
+
+   Specificity note: page and theme rules mostly use
+   `body[data-page="…"] .class` (0,2,1 / 0,3,1), so RTL overrides repeat
+   that prefix — `[dir="rtl"] body[data-page="menu"] .x` — plus the theme
+   meal-card `:not()` chain where the theme raises specificity further.
+   Anything already logical (margin-inline-*, padding-inline-*, inset-*,
+   flex/grid auto-mirroring) needs no rule here and gets none.
+
+   Deliberate decisions (see also the handover report):
+   - Cart drawer AND mobile menu slide from the LEFT in RTL (the side the
+     LTR header toggle / cart button sits on, mirrored). The LTR panels
+     sit at the inline-end edge; mirroring puts them at inline-end here.
+   - BMI gauge is mirrored as a unit with scaleX(-1) plus counter-flipped
+     labels: the scale's gradient segments and the marker use physical
+     `left` (marker via --pos, labels via inline styles), so a plain
+     left/right swap would strand the labels. Counter-flip keeps the
+     numerals readable.
+   - Home testimonial track is pinned `direction: ltr` (slides re-declared
+     `rtl`): home.js drives it with an inline `translateX(-N*100%)`, whose
+     sign is wrong under RTL flex. CSS cannot fix an inline transform;
+     the JS fix is translateX(+N*100%) in RTL — remove the pin then.
+   - Home marquee gets mirrored keyframes (translateX(+50%)) for the same
+     flex-overflow reason.
+   - Rates/prices/BMI numbers keep Latin digits with tabular figures.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. OVERFLOW SAFETY
+   body already clips x in base.css; decorative shapes below are mirrored
+   1:1, so the LTR gutter math keeps holding. This rule is a backstop for
+   pages that set overflow visible on cards (the theme meal card does).
+   ========================================================================== */
+
+[dir="rtl"] body {
+  overflow-x: clip;
+}
+
+
+/* ==========================================================================
+   2. ARABIC TYPOGRAPHY  (html[lang="ar"])
+   Alexandria leads both theme token stacks already; this layer removes
+   Latin tracking, forbids uppercase pseudo-casing problems by zeroing the
+   tracking that casing usually pairs with, and opens the line-height.
+   ========================================================================== */
+
+html[lang="ar"] body,
+html[lang="ar"] button,
+html[lang="ar"] input,
+html[lang="ar"] select,
+html[lang="ar"] textarea {
+  font-family: "Alexandria", var(--font-body);
+  letter-spacing: 0;
+}
+
+html[lang="ar"] body {
+  line-height: 1.8;
+}
+
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4,
+html[lang="ar"] .display-1,
+html[lang="ar"] .display-2,
+html[lang="ar"] .brand__word,
+html[lang="ar"] .footer-brand__word,
+html[lang="ar"] .footer-wordmark,
+html[lang="ar"] .drawer__title,
+html[lang="ar"] .modal__title,
+html[lang="ar"] .meal-card__title,
+html[lang="ar"] .recipe-card__title,
+html[lang="ar"] .article-card__title,
+html[lang="ar"] .value-card__title,
+html[lang="ar"] .value-card__num,
+html[lang="ar"] .stat__value,
+html[lang="ar"] .step__num,
+html[lang="ar"] .step__title,
+html[lang="ar"] .panel__head h2,
+html[lang="ar"] .panel__head h3,
+html[lang="ar"] .testimonial-card__quote,
+html[lang="ar"] .auth-visual__quote,
+html[lang="ar"] .dash-profile__avatar,
+html[lang="ar"] .macro-card__value,
+html[lang="ar"] .macro-ring strong,
+html[lang="ar"] .order-number,
+html[lang="ar"] .mobile-menu__nav a,
+html[lang="ar"] .home-marquee__group,
+html[lang="ar"] .story-manifesto__statement,
+html[lang="ar"] .story-manifesto__signature-name,
+html[lang="ar"] .error404__number {
+  font-family: var(--font-display);
+  letter-spacing: 0;
+}
+
+html[lang="ar"] h1,
+html[lang="ar"] .display-1 {
+  line-height: 1.15;
+}
+
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4,
+html[lang="ar"] .display-2 {
+  line-height: 1.25;
+}
+
+/* Small-caps style labels: tracking would sever Arabic joining. */
+html[lang="ar"] .eyebrow,
+html[lang="ar"] .badge,
+html[lang="ar"] .status,
+html[lang="ar"] .brand__tag,
+html[lang="ar"] .footer-col h4,
+html[lang="ar"] .footer-newsletter__label,
+html[lang="ar"] .search-group,
+html[lang="ar"] .search-group__title,
+html[lang="ar"] .article-card__category,
+html[lang="ar"] .meal-card__badge,
+html[lang="ar"] .meal-card__price small,
+html[lang="ar"] .slot__label,
+html[lang="ar"] .day-card__head span,
+html[lang="ar"] .nutrition-cell span,
+html[lang="ar"] .nutrition-grid__item dt,
+html[lang="ar"] .macro-ring small,
+html[lang="ar"] .auth-divider,
+html[lang="ar"] .dash-profile__meta,
+html[lang="ar"] .dash-page__today-label,
+html[lang="ar"] .dash-page__day-slot-label,
+html[lang="ar"] .story-team-card__role,
+html[lang="ar"] .story-sourcing__zones-label,
+html[lang="ar"] .journal-kicker,
+html[lang="ar"] .journal-author-card__kicker,
+html[lang="ar"] .cart-success-details dt,
+html[lang="ar"] .recipe-detail__servings-label {
+  letter-spacing: 0;
+}
+
+/* Comfortable Arabic measure + leading for prose-ish copy. Intentionally
+   centered blocks (empty states, macro cards, success panels, nutrition
+   cells, the theme meal card) keep their centering. */
+html[lang="ar"] .lede,
+html[lang="ar"] .meal-card__desc,
+html[lang="ar"] .recipe-card__desc,
+html[lang="ar"] .article-card__excerpt,
+html[lang="ar"] .value-card__text,
+html[lang="ar"] .step__text,
+html[lang="ar"] .accordion__panel-inner,
+html[lang="ar"] .prose p,
+html[lang="ar"] .article-body p {
+  line-height: 1.8;
+}
+
+
+/* ==========================================================================
+   3. BASE PRIMITIVES — lists, quotes, selects, icon inputs, link arrows
+   ========================================================================== */
+
+/* Physical list indentation in base.css → inline-start. The reset group
+   re-zeroes every classed list that owns its padding. */
+[dir="rtl"] ul,
+[dir="rtl"] ol {
+  padding-left: 0;
+  padding-right: 1.3rem;
+}
+
+[dir="rtl"] :is(
+  .footer-links,
+  .breadcrumbs ol,
+  .tag-list,
+  .ingredient-list,
+  .formula-list,
+  .meal-detail__ingredients,
+  .recipe-detail__ingredients,
+  .home-week__slots,
+  .nutrition-hero-list,
+  .cart-hero__notes,
+  .cart-trust-notes,
+  .checkout-items,
+  .auth-visual__points,
+  .story-timeline,
+  .story-sourcing__list,
+  .story-aside-list
+) {
+  padding: 0;
+}
+
+[dir="rtl"] blockquote {
+  padding-left: 0;
+  padding-right: 1.25rem;
+  border-left: 0;
+  border-right: 2px solid var(--market-orange, var(--terracotta));
+}
+
+[dir="rtl"] .skip-link {
+  left: auto;
+  right: 1rem;
+}
+
+/* Select caret flips to the inline-end (left) edge. */
+[dir="rtl"] .select {
+  padding-right: 1rem;
+  padding-left: 2.75rem;
+  background-position: 1.35rem 50%;
+}
+
+/* Icon inputs: icon to the start (right), text padded from the start;
+   password eye to the end (left), text padded from the end. */
+[dir="rtl"] .input-wrap > .icon,
+[dir="rtl"] .input-wrap > svg {
+  left: auto;
+  right: 1rem;
+}
+
+[dir="rtl"] .input-wrap .input {
+  padding-left: 1rem;
+  padding-right: 2.85rem;
+}
+
+[dir="rtl"] .input-wrap--password .input {
+  padding-right: 1rem;
+  padding-left: 3.2rem;
+}
+
+[dir="rtl"] .password-toggle {
+  right: auto;
+  left: .45rem;
+}
+
+/* Radio-card tick badge moves to inline-start. */
+[dir="rtl"] .radio-card::after {
+  right: auto;
+  left: .65rem;
+}
+
+/* CSS arrowhead in .link-arrow: border-right wedge → border-left wedge. */
+[dir="rtl"] .link-arrow::after {
+  border-top-color: currentColor;
+  border-right: 0;
+  border-left: 2px solid currentColor;
+  transform: rotate(-45deg) translateY(1px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [dir="rtl"] .link-arrow:hover::after {
+    transform: rotate(-45deg) translate(-2px, -2px);
+  }
+
+  [dir="rtl"] .link-arrow:hover svg {
+    transform: translateX(-3px) scaleX(-1);
+  }
+}
+
+/* Icons swapped in by JS sit inside a <span>, so base.css's
+   :has(> svg) guard misses them and both arrowheads paint. Suppress the
+   CSS wedge whenever a real icon is present (RTL only). */
+[dir="rtl"] .link-arrow:has(svg)::after {
+  display: none;
+}
+
+/* Checkbox tick mirrors with the box. */
+[dir="rtl"] .checkbox input::before {
+  border-left: 0;
+  border-right: 2px solid var(--paper);
+  transform: rotate(45deg) scale(0);
+}
+
+[dir="rtl"] .checkbox input:checked::before {
+  transform: rotate(45deg) scale(1);
+}
+
+/* Telephone / email links are bidi values; isolate them from prose. */
+[dir="rtl"] a[href^="tel:"],
+[dir="rtl"] a[href^="mailto:"] {
+  unicode-bidi: isolate;
+}
+
+
+/* ==========================================================================
+   4. DIRECTIONAL ICONS
+   Flip next/back arrows and chevrons only. Cart, heart, leaf, search,
+   clock etc. are deliberately untouched. arrow-up-right flips as an
+   outward/forward cue — except the back-to-top button, whose glyph means
+   "up", not "forward", so it is explicitly un-flipped.
+   ========================================================================== */
+
+[dir="rtl"] svg:has(use[href="#i-arrow-right"]),
+[dir="rtl"] svg:has(use[href="#i-arrow-left"]),
+[dir="rtl"] svg:has(use[href="#i-chevron-right"]),
+[dir="rtl"] svg:has(use[href="#i-chevron-left"]),
+[dir="rtl"] svg:has(use[href="#i-arrow-up-right"]) {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .back-to-top svg:has(use[href="#i-arrow-up-right"]),
+[dir="rtl"] .to-top svg:has(use[href="#i-arrow-up-right"]) {
+  transform: none;
+}
+
+
+/* ==========================================================================
+   5. SHELL — announcement, header, mobile menu, footer, drawer, search,
+      modal, toasts, page hero, breadcrumbs, progress, back-to-top
+   ========================================================================== */
+
+/* Cart badge mirrors to inline-start of the cart button. */
+[dir="rtl"] .icon-btn__badge {
+  right: auto;
+  left: -1px;
+}
+
+[dir="rtl"] .announcement__inner {
+  padding-right: var(--gutter);
+  padding-left: 3.25rem;
+}
+
+[dir="rtl"] .announcement__close {
+  right: auto;
+  left: var(--gutter);
+}
+
+@media (max-width: 720px) {
+  [dir="rtl"] .announcement__inner {
+    text-align: right;
+  }
+}
+
+/* Brand tag divider moves to the inline-start edge of the tag. */
+[dir="rtl"] body[data-page] .brand__tag {
+  padding-left: 0;
+  padding-right: .8rem;
+  margin-left: 0;
+  margin-right: .15rem;
+  border-left: 0;
+  border-right: 1px solid var(--line-strong);
+}
+
+[dir="rtl"] body[data-page] .footer-brand .brand__tag {
+  border-right-color: color-mix(in srgb, var(--cream) 30%, transparent);
+}
+
+/* Nav underline grows from the inline-start edge. Flex order itself
+   already mirrors brand → nav → actions (brand right, actions left). */
+[dir="rtl"] .primary-nav a::after {
+  transform-origin: right;
+}
+
+[dir="rtl"] .header-cta {
+  margin-left: 0;
+  margin-right: .55rem;
+}
+
+@media (max-width: 900px) {
+  [dir="rtl"] .header-actions {
+    margin-left: 0;
+    margin-right: auto;
+  }
+}
+
+/* Mobile menu: panel mirrors to the left (the mirrored toggle side),
+   sliding in from inline-end like the LTR original. */
+[dir="rtl"] .mobile-menu__panel {
+  right: auto;
+  left: 0;
+  transform: translateX(-104%);
+}
+
+[dir="rtl"] .mobile-menu__nav a {
+  transition:
+    color var(--dur-fast) var(--ease),
+    padding-right var(--dur-fast) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [dir="rtl"] .mobile-menu__nav a:hover {
+    padding-left: 0;
+    padding-right: .4rem;
+  }
+}
+
+[dir="rtl"] .mobile-menu__link {
+  transition:
+    color var(--dur-fast) var(--ease),
+    padding-right var(--dur-fast) var(--ease);
+}
+
+/* Trailing icon / basket-count pill stay at the inline-end edge. */
+[dir="rtl"] .mobile-menu__link-icon,
+[dir="rtl"] .mobile-menu__count {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [dir="rtl"] .footer-links a:hover {
+    transform: translateX(-3px);
+  }
+}
+
+/* Cart drawer: slides from the LEFT. The head is flex space-between, so
+   the close button lands at the inline-end (left) with no extra rule;
+   qty steppers and the free-delivery fill (block, width %) follow
+   direction automatically — fill grows from the right. */
+[dir="rtl"] .drawer__panel {
+  right: auto;
+  left: 0;
+  transform: translateX(-104%);
+}
+
+/* Search results: accent bar and text to the inline-start edge. */
+[dir="rtl"] .search-result {
+  border-left: 0;
+  border-right: 3px solid transparent;
+  text-align: right;
+}
+
+[dir="rtl"] body[data-page] .search-result:hover,
+[dir="rtl"] body[data-page] .search-result.is-selected,
+[dir="rtl"] body[data-page] .search-result[aria-selected="true"] {
+  border-left-color: transparent;
+  border-right-color: var(--terracotta);
+}
+
+/* Modal: head is flex (title grows, close button last) so the close lands
+   left automatically; .modal__foot / confirm actions use flex-end, which
+   is left in RTL — order mirrors with no override needed. */
+
+/* Toasts bottom-LEFT, accent bar on the inline-start (right) edge. */
+[dir="rtl"] .toast-root {
+  right: auto;
+  left: 1.1rem;
+}
+
+[dir="rtl"] body[data-page] .toast {
+  border-left-color: var(--line);
+  border-left-width: 1px;
+  border-right: 4px solid var(--leaf);
+}
+
+[dir="rtl"] body[data-page] .toast--success {
+  border-right-color: var(--success);
+}
+
+[dir="rtl"] body[data-page] .toast--error,
+[dir="rtl"] body[data-page] .toast--info {
+  border-right-color: var(--sun);
+}
+
+@media (max-width: 720px) {
+  /* layout.css centres toasts on small screens; keep that behaviour —
+     plain left/right from the base RTL rule would win over its media
+     query on specificity, so re-assert centring here. */
+  [dir="rtl"] .toast-root {
+    left: 50%;
+    right: auto;
+  }
+}
+
+/* Decorative hero / band shapes mirror to the opposite corner. Parents
+   clip (page-hero, .cta-band, .result-panel all overflow hidden). */
+[dir="rtl"] .page-hero::before {
+  right: auto;
+  left: -120px;
+}
+
+[dir="rtl"] body[data-page] .page-hero::after {
+  left: auto;
+  right: -52px;
+}
+
+[dir="rtl"] .cta-band::before {
+  right: auto;
+  left: -90px;
+}
+
+[dir="rtl"] .result-panel::before {
+  right: auto;
+  left: -90px;
+}
+
+/* Breadcrumbs: flex order mirrors (first crumb at right); the separator
+   glyph mirrors with the flow. */
+[dir="rtl"] .breadcrumbs li + li::before {
+  content: "\\";
+}
+
+/* Reading progress grows from the right. */
+[dir="rtl"] .scroll-progress span {
+  transform-origin: right;
+}
+
+[dir="rtl"] .back-to-top,
+[dir="rtl"] .to-top {
+  right: auto;
+  left: 1.1rem;
+}
+
+@media (max-width: 520px) {
+  [dir="rtl"] .back-to-top,
+  [dir="rtl"] .to-top {
+    left: .8rem;
+  }
+}
+
+
+/* ==========================================================================
+   6. SHARED COMPONENTS — cards, tables, accordion, filters, planner,
+      nutrition, auth, dashboard, cart bits, prose
+   ========================================================================== */
+
+/* Meal / recipe badges and favourites swap corners. The theme's big
+   meal card (overflow visible, badge hanging off the start edge) needs
+   its :not() chain repeated to win specificity. */
+[dir="rtl"] .meal-card__badge {
+  left: auto;
+  right: .8rem;
+}
+
+[dir="rtl"] .meal-card__fav {
+  right: auto;
+  left: .7rem;
+}
+
+[dir="rtl"] body[data-page] .meal-card:not(.meal-card--compact):not(.meal-card--skeleton) .meal-card__badge {
+  left: auto;
+  right: -18px;
+}
+
+[dir="rtl"] body[data-page] .meal-card:not(.meal-card--compact):not(.meal-card--skeleton) .meal-card__fav {
+  right: auto;
+  left: -14px;
+}
+
+[dir="rtl"] .meal-card--compact .meal-card__badge {
+  left: auto;
+  right: .5rem;
+}
+
+[dir="rtl"] .meal-card--compact .meal-card__fav {
+  right: auto;
+  left: .45rem;
+}
+
+[dir="rtl"] .recipe-card__media .badge,
+[dir="rtl"] .recipe-card__badge {
+  left: auto;
+  right: .8rem;
+}
+
+[dir="rtl"] .recipe-card__fav {
+  right: auto;
+  left: .7rem;
+}
+
+/* The circular plate photo is centred (left:50% + translateX(-50%)) in
+   both directions — symmetric, needs nothing. Card bodies keep the
+   theme's intentional centring; compact cards start-align via the
+   inherited direction. */
+
+/* Value-card ghost number sits at the inline-end corner. */
+[dir="rtl"] .value-card__num {
+  right: auto;
+  left: 1.1rem;
+}
+
+/* Physical text-align:left/right become logical start/end. */
+[dir="rtl"] .summary-row__value {
+  text-align: end;
+}
+
+[dir="rtl"] .table th,
+[dir="rtl"] .table td {
+  text-align: start;
+}
+
+[dir="rtl"] .accordion__trigger,
+[dir="rtl"] .slot.is-filled,
+[dir="rtl"] .picker-item,
+[dir="rtl"] .dash-nav a,
+[dir="rtl"] .dash-nav button,
+[dir="rtl"] .cart-line__name,
+[dir="rtl"] .mobile-menu__link {
+  text-align: start;
+}
+
+/* Filters: search icon to the start, count pushed to the end. Chip rows
+   and the result count follow flex order automatically. */
+[dir="rtl"] .filter-search > svg,
+[dir="rtl"] .filter-search > .icon {
+  left: auto;
+  right: .95rem;
+}
+
+[dir="rtl"] .filter-search .input {
+  padding-left: 1rem;
+  padding-right: 2.75rem;
+}
+
+[dir="rtl"] .filter-count {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+@media (max-width: 720px) {
+  [dir="rtl"] .filter-count {
+    margin-right: 0;
+  }
+}
+
+/* Native range direction follows dir; pin it so the mirrored travel
+   does not depend on UA inheritance quirks. */
+[dir="rtl"] .range input[type="range"] {
+  direction: rtl;
+}
+
+/* Planner: filled-slot text reserves inline-end room for the remove
+   button, which itself mirrors to the inline-start corner. Summary
+   macro fills are width-% blocks — they grow from the right already. */
+[dir="rtl"] .slot__meal {
+  padding-right: 0;
+  padding-left: 1.4rem;
+}
+
+[dir="rtl"] .slot__remove {
+  right: auto;
+  left: .35rem;
+}
+
+/* Nutrition formula rows: code pushed to the end. */
+[dir="rtl"] .formula-list code {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+@media (max-width: 520px) {
+  [dir="rtl"] .formula-list code {
+    margin-right: 0;
+  }
+}
+
+/* BMI gauge mirrored as a unit (see header note): scaleX(-1) flips the
+   gradient segments and the --pos marker; labels counter-flip so the
+   numerals stay readable while landing at the mirrored positions. */
+[dir="rtl"] .bmi-scale {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .nutrition-bmi-labels {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .nutrition-bmi-labels span {
+  transform: translateX(-50%) scaleX(-1);
+}
+
+[dir="rtl"] .nutrition-bmi-labels span:first-child {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .nutrition-bmi-labels span:last-child {
+  transform: translateX(-100%) scaleX(-1);
+}
+
+@media (max-width: 520px) {
+  [dir="rtl"] body[data-page="nutrition"] .nutrition-bmi-labels span:nth-child(2) {
+    transform: translateX(-50%) scaleX(-1);
+  }
+}
+
+/* Macro rings keep their physical clockwise conic sweep (radial widget,
+   common in Arabic dashboards too). Radius-corner icon chips keep their
+   LTR corner cut — decorative asymmetry only. */
+
+/* Meal-detail modal badge + recipe method indentation. */
+[dir="rtl"] .meal-detail__badge {
+  left: auto;
+  right: .8rem;
+}
+
+[dir="rtl"] .recipe-detail__steps {
+  padding-left: 0;
+  padding-right: 1.5rem;
+}
+
+[dir="rtl"] .recipe-detail__step {
+  padding-left: 0;
+  padding-right: .25rem;
+}
+
+/* Auth: the split grid mirrors by itself (visual right, card left);
+   tabs are a 1fr/1fr grid; strength bars fill from the right via flex
+   order. Only the password eye needed moving (section 3). */
+
+/* Dashboard: sidebar is grid column 1, so direction puts it on the
+   RIGHT with no override. Hover nudges mirror. */
+@media (hover: hover) and (pointer: fine) {
+  [dir="rtl"] .dash-nav a:hover,
+  [dir="rtl"] .dash-nav button:hover {
+    transform: translateX(-2px);
+  }
+}
+
+/* Prose lists indent from the start (generic ul/ol rule above covers
+   .prose / .article-body; pull-quotes there stay centred by design). */
+
+
+/* ==========================================================================
+   7. PER-PAGE — home, menu, planner, nutrition, cart, dashboard,
+      journal, recipes, story (about / contact / 404)
+   ========================================================================== */
+
+/* ---- Home ----------------------------------------------------------- */
+
+[dir="rtl"] body[data-page="home"] .home-hero::before {
+  right: auto;
+  left: -90px;
+}
+
+[dir="rtl"] body[data-page="home"] .home-hero__visual::before {
+  right: auto;
+  left: -22px;
+}
+
+[dir="rtl"] body[data-page="home"] .home-hero__visual::after {
+  left: auto;
+  right: -34px;
+}
+
+[dir="rtl"] body[data-page="home"] .home-hero__chip--top {
+  left: auto;
+  right: 1.1rem;
+}
+
+[dir="rtl"] body[data-page="home"] .home-hero__chip--bottom {
+  right: auto;
+  left: 1.1rem;
+}
+
+/* Marquee: under RTL flex the track overflows to the left, so the loop
+   must travel +50% (content enters from the left). Group padding swaps
+   sides to keep the seam gap. */
+[dir="rtl"] body[data-page="home"] .home-marquee__group {
+  padding-right: 0;
+  padding-left: 2.5rem;
+}
+
+[dir="rtl"] body[data-page="home"] .home-marquee__track {
+  animation-name: home-marquee-scroll-rtl;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [dir="rtl"] body[data-page="home"] .home-marquee__track {
+    animation: none;
+  }
+}
+
+@keyframes home-marquee-scroll-rtl {
+  from { transform: translateX(0); }
+  to { transform: translateX(50%); }
+}
+
+/* Testimonial carousel: pinned LTR track (see header note) with each
+   slide re-declared RTL so the quote copy aligns correctly. Prev/next
+   buttons and dots mirror through flex order + the icon flips. */
+[dir="rtl"] .home-testimonial-track {
+  direction: ltr;
+}
+
+[dir="rtl"] .home-testimonial-slide {
+  direction: rtl;
+}
+
+@media (max-width: 520px) {
+  [dir="rtl"] body[data-page] .meal-card:not(.meal-card--compact):not(.meal-card--skeleton) .meal-card__badge {
+    right: -8px;
+    left: auto;
+  }
+
+  [dir="rtl"] body[data-page] .meal-card:not(.meal-card--compact):not(.meal-card--skeleton) .meal-card__fav {
+    left: -6px;
+    right: auto;
+  }
+
+  [dir="rtl"] body[data-page="home"] .home-hero__visual::before {
+    right: auto;
+    left: -12px;
+  }
+
+  [dir="rtl"] body[data-page="home"] .home-hero__visual::after {
+    right: -20px;
+    left: auto;
+  }
+
+  [dir="rtl"] body[data-page="home"] .home-hero__chip--top {
+    right: .7rem;
+    left: auto;
+  }
+
+  [dir="rtl"] body[data-page="home"] .home-hero__chip--bottom {
+    left: .7rem;
+    right: auto;
+  }
+}
+
+/* ---- Menu ----------------------------------------------------------- */
+
+/* Search: filter icon at the start (right), clear button at the end
+   (left); input pads both ends accordingly. */
+[dir="rtl"] body[data-page="menu"] .menu-search .input {
+  padding-right: 2.75rem;
+  padding-left: 3.4rem;
+}
+
+[dir="rtl"] body[data-page="menu"] .menu-search-clear {
+  right: auto;
+  left: .35rem;
+}
+
+[dir="rtl"] body[data-page="menu"] .menu-count {
+  margin-left: 0;
+  margin-right: .35rem;
+}
+
+@media (max-width: 720px) {
+  [dir="rtl"] body[data-page="menu"] .menu-count {
+    margin-right: 0;
+  }
+
+  [dir="rtl"] body[data-page="menu"] .menu-clear {
+    margin-left: 0;
+    margin-right: auto;
+  }
+}
+
+/* ---- Planner -------------------------------------------------------- */
+
+/* planner.html is the only page shipping a literal separator
+   <li aria-hidden="true">/</li> on top of the shared ::before rule, so
+   LTR already paints it twice. In RTL, collapse to a single mirrored
+   separator: hide the literal glyph + both pseudos around it, then draw
+   one backslash from the separator item itself. */
+[dir="rtl"] body[data-page="planner"] .breadcrumbs li[aria-hidden="true"] {
+  font-size: 0;
+}
+
+[dir="rtl"] body[data-page="planner"] .breadcrumbs li[aria-hidden="true"]::before {
+  content: none;
+}
+
+[dir="rtl"] body[data-page="planner"] .breadcrumbs li[aria-hidden="true"]::after {
+  content: "\\";
+  font-size: .87rem;
+}
+
+[dir="rtl"] body[data-page="planner"] .breadcrumbs li[aria-hidden="true"] + li::before {
+  content: none;
+}
+
+[dir="rtl"] body[data-page="planner"] .slot__pick {
+  text-align: start;
+}
+
+@media (min-width: 1100px) {
+  /* Vertical slots: photo on top, so no end-side reservation is needed
+     for the remove button in wide layout (mirrors the LTR reset). */
+  [dir="rtl"] body[data-page="planner"] .slot.is-filled .slot__meal {
+    padding-left: 0;
+  }
+}
+
+/* ---- Nutrition ------------------------------------------------------ */
+
+[dir="rtl"] body[data-page="nutrition"] .nutrition-fieldset legend {
+  float: right;
+}
+
+[dir="rtl"] body[data-page="nutrition"] .nutrition-fieldset .radio-group,
+[dir="rtl"] body[data-page="nutrition"] .nutrition-fieldset .field__error {
+  clear: right;
+}
+
+/* Target figure sits at the inline-end corner (left in RTL). */
+[dir="rtl"] body[data-page="nutrition"] .nutrition-target {
+  text-align: left;
+}
+
+@media (max-width: 900px) {
+  [dir="rtl"] body[data-page="nutrition"] .nutrition-target {
+    text-align: right;
+  }
+}
+
+/* ---- Cart / checkout ------------------------------------------------ */
+
+[dir="rtl"] body[data-page="cart"] .checkout-fieldset legend {
+  float: right;
+}
+
+[dir="rtl"] body[data-page="cart"] .cart-success-details {
+  text-align: right;
+}
+
+/* cart.css re-declares the line name left-aligned at page specificity. */
+[dir="rtl"] body[data-page="cart"] .cart-items .cart-line__name {
+  text-align: start;
+}
+
+@media (max-width: 520px) {
+  /* Wrapped line actions indent under the thumb, mirrored. */
+  [dir="rtl"] .cart-line__actions {
+    margin-left: 0;
+    margin-right: 82px;
+  }
+
+  [dir="rtl"] .cart-items .cart-line__actions {
+    margin-left: 0;
+    margin-right: 82px;
+  }
+}
+
+/* ---- Dashboard ------------------------------------------------------ */
+
+/* Sidebar, week grid, stat cards and profile forms all mirror through
+   grid/flex direction alone. Numeric table columns align to the start
+   (right) via the shared .table rule in section 6. Quick-action rows
+   re-declare left alignment at page specificity in dashboard.css. */
+[dir="rtl"] body[data-page="dashboard"] .dash-page__action {
+  text-align: start;
+}
+
+/* ---- Journal -------------------------------------------------------- */
+
+/* Featured split, masthead grid, newsletter rows and the reader measure
+   (margin-inline) all mirror automatically. The featured badge already
+   uses inset-inline-start, so it lands correctly untouched. */
+
+/* ---- Recipes -------------------------------------------------------- */
+
+[dir="rtl"] body[data-page="recipes"] .recipes-featured__badge {
+  left: auto;
+  right: 1rem;
+}
+
+[dir="rtl"] body[data-page="recipes"] .recipes-featured__tip {
+  padding-left: 0;
+  padding-right: .95rem;
+  border-left: 0;
+  border-right: 2px solid var(--sage);
+}
+
+[dir="rtl"] body[data-page="recipes"] .recipes-result-count {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+@media (max-width: 720px) {
+  [dir="rtl"] body[data-page="recipes"] .recipes-result-count {
+    margin-right: 0;
+  }
+}
+
+/* ---- Story: about --------------------------------------------------- */
+
+[dir="rtl"] body[data-page="about"] .story-hero__media::before {
+  inset: 6% 8% -5% -4%;
+}
+
+[dir="rtl"] body[data-page="about"] .story-hero__chip {
+  right: auto;
+  left: 1rem;
+}
+
+[dir="rtl"] body[data-page="about"] .story-stats .stat {
+  padding-left: 0;
+  padding-right: 1.25rem;
+  border-left: 0;
+  border-right: 1px solid var(--sage);
+  border-right-color: color-mix(in srgb, var(--cream) 28%, transparent);
+}
+
+[dir="rtl"] body[data-page="about"] .story-timeline::before {
+  left: auto;
+  right: 7.375rem;
+}
+
+[dir="rtl"] body[data-page="about"] .story-timeline__year {
+  text-align: left;
+}
+
+[dir="rtl"] body[data-page="about"] .story-timeline__body {
+  padding-left: 0;
+  padding-right: .25rem;
+}
+
+[dir="rtl"] body[data-page="about"] .story-timeline__body::before {
+  left: auto;
+  right: -27px;
+}
+
+@media (max-width: 900px) {
+  [dir="rtl"] body[data-page="about"] .story-hero__media::before {
+    inset: 5% 6% -4% 0;
+  }
+}
+
+@media (max-width: 720px) {
+  [dir="rtl"] body[data-page="about"] .story-stats .stat {
+    padding-left: 0;
+    padding-right: 1rem;
+  }
+
+  [dir="rtl"] body[data-page="about"] .story-timeline::before {
+    left: auto;
+    right: 5.35rem;
+  }
+
+  [dir="rtl"] body[data-page="about"] .story-timeline__body::before {
+    right: -16px;
+    left: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  [dir="rtl"] body[data-page="about"] .story-timeline::before {
+    left: auto;
+    right: .35rem;
+  }
+
+  [dir="rtl"] body[data-page="about"] .story-timeline__item {
+    padding-left: 0;
+    padding-right: 1.6rem;
+  }
+
+  [dir="rtl"] body[data-page="about"] .story-timeline__year {
+    text-align: right;
+  }
+
+  [dir="rtl"] body[data-page="about"] .story-timeline__body {
+    padding-right: 0;
+  }
+
+  [dir="rtl"] body[data-page="about"] .story-timeline__body::before {
+    right: -25px;
+    left: auto;
+  }
+}
+
+/* ---- Story: contact ------------------------------------------------- */
+
+[dir="rtl"] body[data-page="contact"] .story-form__count {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir="rtl"] body[data-page="contact"] .story-map__card {
+  left: auto;
+  right: 1rem;
+}
+
+/* ---- Story: 404 ----------------------------------------------------- */
+
+[dir="rtl"] body[data-page="error"] .error404__search {
+  text-align: right;
+}
+
+
+/* ==========================================================================
+   8. PRINT
+   Direction carries into print through dir alone (planner week reads
+   right-to-left; tables and forms start-align right). Only physical
+   leftovers need help: the filled-slot end reservation (planner, wider
+   than print anyway) and the mirrored BMI gauge, which keeps its
+   scaleX flip so gradient, marker and labels stay consistent on paper.
+   ========================================================================== */
+
+@media print {
+  [dir="rtl"] body[data-page="planner"] .slot.is-filled .slot__meal {
+    padding-left: 0;
+  }
+
+  [dir="rtl"] .slot__meal {
+    padding-left: 0;
+  }
+}

@@ -1,0 +1,232 @@
+/* ==========================================================================
+   Verdant — auth.css (login page refinements)
+   Page-scoped refinements on top of the shared auth components in
+   components.css (auth-layout, auth-visual, auth-card, auth-tabs, strength).
+   Tokens only; breakpoints limited to 1100 / 900 / 720 / 520.
+   ========================================================================== */
+
+body[data-page="login"] .auth-page {
+  padding-block-start: clamp(1.5rem, 4vw, 3rem);
+}
+
+body[data-page="login"] .auth-page__back {
+  margin-block-end: 1.25rem;
+}
+
+body[data-page="login"] .auth-page__layout {
+  margin-inline: auto;
+}
+
+body[data-page="login"] .auth-page__signed-title {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+  margin-block-end: 0.35em;
+}
+
+body[data-page="login"] .auth-page__eyebrow {
+  color: var(--sun);
+}
+
+/* Form card */
+body[data-page="login"] .auth-page__card h1 {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+}
+
+body[data-page="login"] .auth-page__lede {
+  font-size: 1.02rem;
+  margin-block-end: 0;
+}
+
+body[data-page="login"] .auth-page__panel {
+  padding-top: 0.25rem;
+}
+
+body[data-page="login"] .auth-page__panel.is-active {
+  animation: auth-page-fade 240ms var(--ease);
+}
+
+@keyframes auth-page-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Inline form alert (uses shared .alert styles) */
+body[data-page="login"] .auth-page__alert {
+  margin-block-end: 0;
+}
+
+/* Remember-me / forgot-password row */
+body[data-page="login"] .auth-page__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+body[data-page="login"] .auth-page__forgot {
+  min-height: 0;
+  padding: 0.3rem 0.5rem;
+  color: var(--forest);
+  text-decoration: underline;
+  text-decoration-color: var(--sage);
+  text-underline-offset: 3px;
+}
+
+body[data-page="login"] .auth-page__forgot:hover {
+  color: var(--terracotta-dark);
+}
+
+/* Demo note */
+body[data-page="login"] .auth-page__demo {
+  margin-block-start: 1.25rem;
+}
+
+body[data-page="login"] .auth-page__demo p {
+  margin-block-end: 0;
+}
+
+body[data-page="login"] .auth-page__demo code {
+  font-size: 0.92em;
+}
+
+body[data-page="login"] .auth-page__fill-demo {
+  min-height: 0;
+  padding: 0.2rem 0.4rem;
+  margin-block-start: 0.35rem;
+  color: var(--forest-deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--sage);
+  text-underline-offset: 3px;
+}
+
+body[data-page="login"] .auth-page__fill-demo:hover {
+  color: var(--terracotta-dark);
+}
+
+/* Switch prompt under the forms */
+body[data-page="login"] .auth-page__switch-btn {
+  min-height: 0;
+  padding: 0.2rem 0.35rem;
+  color: var(--forest);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--sage);
+  text-underline-offset: 3px;
+}
+
+body[data-page="login"] .auth-page__switch-btn:hover {
+  color: var(--terracotta-dark);
+}
+
+body[data-page="login"] .auth-page__note {
+  margin-block-start: 1.25rem;
+}
+
+body[data-page="login"] .auth-page__note p {
+  margin-block-end: 0;
+}
+
+/* Strength meter levels (shared .strength bars, coloured per level) */
+body[data-page="login"] .strength[data-level="1"] .strength__bar.is-active { background-color: var(--danger); }
+body[data-page="login"] .strength[data-level="2"] .strength__bar.is-active { background-color: var(--terracotta); }
+body[data-page="login"] .strength[data-level="3"] .strength__bar.is-active { background-color: var(--sun); }
+body[data-page="login"] .strength[data-level="4"] .strength__bar.is-active { background-color: var(--success); }
+
+/* Signed-in state */
+body[data-page="login"] .auth-page__signed-in {
+  display: grid;
+  justify-items: start;
+  gap: 0.9rem;
+}
+
+body[data-page="login"] .auth-page__signed-in[hidden] {
+  display: none;
+}
+
+body[data-page="login"] .auth-page__signed-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-pill);
+  background-color: var(--lime);
+  color: var(--success);
+}
+
+body[data-page="login"] .auth-page__signed-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+body[data-page="login"] .auth-page__signed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-block-start: 0.4rem;
+}
+
+/* Responsive refinements (shared components handle the 900px split collapse) */
+@media (max-width: 720px) {
+  body[data-page="login"] .auth-page__card {
+    padding: 1.35rem 1.15rem 1.5rem;
+  }
+
+  body[data-page="login"] .auth-page__row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  /* Phone touch target (QA v4 §6): the demo-fill link is a text button,
+     so grow its box, not its type. */
+  body[data-page="login"] .auth-page__fill-demo {
+    min-height: 44px;
+    padding-inline: .6rem;
+  }
+
+  body[data-page="login"] .auth-page__signed-actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 520px) {
+  body[data-page="login"] .auth-page__visual {
+    min-height: 0;
+  }
+
+  body[data-page="login"] .auth-visual__quote {
+    font-size: 1.35rem;
+  }
+
+  body[data-page="login"] .auth-page__signed-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="login"] .auth-page__panel.is-active {
+    animation: none;
+  }
+}
+
+
+/* ==========================================================================
+   MARKET POLISH — relax display tracking on the card headings and the
+   charcoal visual panel quote. Tabs, fields, strength meter and the
+   orange CTA already follow the market language via the theme.
+   ========================================================================== */
+
+body[data-page="login"] #main h1,
+body[data-page="login"] #main h2,
+body[data-page="login"] #main h3 {
+  letter-spacing: -.01em;
+}
+
+body[data-page="login"] main .auth-visual__quote {
+  letter-spacing: -.02em;
+}

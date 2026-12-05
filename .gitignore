@@ -1,0 +1,23 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Logs / temp
+*.log
+*.tmp
+*.bak
+node_modules/
+_site/
+dist/
+.cache/
+
+# Local agent scratch
+.opencode/
+tmp/

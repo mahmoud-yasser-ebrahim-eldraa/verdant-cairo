@@ -1,0 +1,264 @@
+{
+  "scan": [
+    {
+      "name": "home",
+      "url": "/index.html",
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "rejected": [],
+      "msa": [],
+      "consoleErrors": [],
+      "h1": "أكل حقيقي.\n            معمول بعناية."
+    },
+    {
+      "name": "menu",
+      "url": "/menu.html",
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "rejected": [],
+      "msa": [],
+      "consoleErrors": [],
+      "h1": "أكل حلو، من غير تعقيد."
+    },
+    {
+      "name": "planner",
+      "url": "/planner.html",
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "rejected": [],
+      "msa": [],
+      "consoleErrors": [],
+      "h1": "أسبوعك جاهز."
+    },
+    {
+      "name": "nutrition",
+      "url": "/nutrition.html",
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "rejected": [],
+      "msa": [],
+      "consoleErrors": [],
+      "h1": "اعرف أرقامك. مش ذنبك."
+    },
+    {
+      "name": "recipes",
+      "url": "/recipes.html",
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "rejected": [],
+      "msa": [],
+      "consoleErrors": [],
+      "h1": "اطبخها بنفسك."
+    },
+    {
+      "name": "journal",
+      "url": "/journal.html",
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "rejected": [],
+      "msa": [],
+      "consoleErrors": [],
+      "h1": "مجلة فيردانت"
+    },
+    {
+      "name": "about",
+      "url": "/about.html",
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "rejected": [],
+      "msa": [],
+      "consoleErrors": [],
+      "h1": "أكل له جذور."
+    },
+    {
+      "name": "contact",
+      "url": "/contact.html",
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "rejected": [],
+      "msa": [],
+      "consoleErrors": [],
+      "h1": "قول مرحبًا."
+    },
+    {
+      "name": "cart",
+      "url": "/cart.html",
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "rejected": [],
+      "msa": [],
+      "consoleErrors": [],
+      "h1": "سلتك"
+    },
+    {
+      "name": "login",
+      "url": "/login.html",
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "rejected": [],
+      "msa": [],
+      "consoleErrors": [],
+      "h1": "أهلًا بعودتك."
+    },
+    {
+      "name": "dashboard",
+      "url": "/dashboard.html",
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "rejected": [],
+      "msa": [],
+      "consoleErrors": [],
+      "h1": "أهلًا."
+    },
+    {
+      "name": "404",
+      "url": "/404.html",
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "rejected": [],
+      "msa": [],
+      "consoleErrors": [],
+      "h1": "الطبق ده رجع فاضي."
+    },
+    {
+      "name": "privacy",
+      "url": "/privacy.html",
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "rejected": [],
+      "msa": [],
+      "consoleErrors": [],
+      "h1": "سياسة الخصوصية"
+    },
+    {
+      "name": "terms",
+      "url": "/terms.html",
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "rejected": [],
+      "msa": [],
+      "consoleErrors": [],
+      "h1": "شروط الخدمة"
+    }
+  ],
+  "qa": [
+    {
+      "name": "home",
+      "width": 360,
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "consoleErrors": []
+    },
+    {
+      "name": "home",
+      "width": 1280,
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "consoleErrors": []
+    },
+    {
+      "name": "menu",
+      "width": 360,
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "consoleErrors": []
+    },
+    {
+      "name": "menu",
+      "width": 1280,
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "consoleErrors": []
+    },
+    {
+      "name": "about",
+      "width": 360,
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "consoleErrors": [],
+      "has4Zones": true,
+      "has4ZoneWrong": false
+    },
+    {
+      "name": "about",
+      "width": 1280,
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "consoleErrors": [],
+      "has4Zones": true,
+      "has4ZoneWrong": false
+    },
+    {
+      "name": "journal",
+      "width": 360,
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "consoleErrors": [],
+      "journalH1": "مجلة فيردانت",
+      "journalCount": "6 قصص"
+    },
+    {
+      "name": "journal",
+      "width": 1280,
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "consoleErrors": [],
+      "journalH1": "مجلة فيردانت",
+      "journalCount": "6 قصص"
+    },
+    {
+      "name": "contact",
+      "width": 360,
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "consoleErrors": []
+    },
+    {
+      "name": "contact",
+      "width": 1280,
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "consoleErrors": []
+    },
+    {
+      "name": "cart",
+      "width": 360,
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "consoleErrors": []
+    },
+    {
+      "name": "cart",
+      "width": 1280,
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0,
+      "consoleErrors": []
+    }
+  ]
+}

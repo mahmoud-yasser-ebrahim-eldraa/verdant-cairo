@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your dashboard — Verdant</title>
+  <meta name="description" content="Your Verdant dashboard: today&rsquo;s plan, weekly meals, favourites, order history and profile settings.">
+  <meta property="og:title" content="Your dashboard — Verdant">
+  <meta property="og:description" content="Eat well. Live rooted. Your plan, favourites and orders in one calm place.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://verdant.example/dashboard.html">
+  <meta property="og:image" content="https://verdant.example/assets/images/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Your dashboard — Verdant">
+  <meta name="twitter:description" content="Eat well. Live rooted. Your plan, favourites and orders in one calm place.">
+  <meta name="twitter:image" content="https://verdant.example/assets/images/og-cover.jpg">
+  <link rel="canonical" href="https://verdant.example/dashboard.html">
+  <meta name="theme-color" content="#F26A1B">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/clash-display-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Shell bootstrap: runs before the stylesheets so a dismissed
+       announcement is already reflected in the reserved shell height.
+       Parser-blocking by design; it is not an event handler. -->
+  <script>
+    (function () {
+      try {
+        if (window.sessionStorage.getItem("verdant.announce") === "1") {
+          document.documentElement.classList.add("shell-announcement-dismissed");
+        }
+      } catch (err) { /* storage blocked: keep the reserved bar */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/fonts.css?v=8">
+  <link rel="stylesheet" href="assets/css/base.css?v=8">
+  <link rel="stylesheet" href="assets/css/layout.css?v=8">
+  <link rel="stylesheet" href="assets/css/components.css?v=8">
+  <link rel="stylesheet" href="assets/css/pages/dashboard.css?v=8">
+  <link rel="stylesheet" href="assets/css/theme-market.css?v=8">
+  <link rel="stylesheet" href="assets/css/rtl.css?v=8">
+  <link rel="stylesheet" href="assets/css/i18n.css?v=8">
+  <link rel="stylesheet" href="assets/css/motion.css?v=8">
+</head>
+<body data-page="dashboard">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="section section--tight dash-page">
+      <div class="container">
+
+        <!-- Locked state (signed out) -->
+        <div id="dash-locked">
+          <div class="locked-state dash-page__locked">
+            <span class="dash-page__locked-icon" aria-hidden="true"><span data-icon="lock"></span></span>
+            <p class="eyebrow">Your Verdant account</p>
+            <h2 id="dash-locked-h1">This part needs a sign-in.</h2>
+            <p>Your week&rsquo;s plan, saved favourites and order history live in your dashboard. Sign in with the demo account, or create one in under a minute &mdash; it&rsquo;s stored only in this browser.</p>
+            <div class="locked-state__actions">
+              <a class="btn btn--primary btn--lg" href="login.html?next=dashboard.html">Sign in</a>
+              <a class="btn btn--secondary btn--lg" href="login.html?mode=signup&amp;next=dashboard.html">Create account</a>
+            </div>
+            <p class="muted dash-page__locked-demo">Demo: <code>demo@verdant.eg</code> &middot; <code>verdant123</code></p>
+          </div>
+
+          <div class="dash-page__preview" aria-label="What you get with a dashboard">
+            <article class="value-card dash-page__preview-card">
+              <span class="value-card__icon" aria-hidden="true"><span data-icon="calendar"></span></span>
+              <h2 class="value-card__title">Your week, at a glance</h2>
+              <p class="value-card__text">Today&rsquo;s three meals, your full seven-day plan and progress towards your daily target &mdash; all in one calm view.</p>
+            </article>
+            <article class="value-card dash-page__preview-card">
+              <span class="value-card__icon" aria-hidden="true"><span data-icon="heart"></span></span>
+              <h2 class="value-card__title">Favourites, kept safe</h2>
+              <p class="value-card__text">Save meals and recipes while you browse the menu and recipes library, then find them together here.</p>
+            </article>
+            <article class="value-card dash-page__preview-card">
+              <span class="value-card__icon" aria-hidden="true"><span data-icon="package"></span></span>
+              <h2 class="value-card__title">Orders and profile</h2>
+              <p class="value-card__text">See every order&rsquo;s status and total, and keep your name, diet preference and calorie target up to date.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Signed-in dashboard -->
+        <div id="dash-app" hidden>
+          <div class="dash-layout dash-page__layout">
+            <aside class="dash-sidebar dash-page__sidebar" aria-label="Account">
+              <div class="dash-profile dash-page__profile">
+                <span class="dash-profile__avatar" id="dash-avatar" aria-hidden="true">V</span>
+                <p class="dash-profile__meta" id="dash-joined">Member</p>
+                <h2 class="dash-profile__name" id="dash-name"></h2>
+                <p class="dash-profile__email" id="dash-email"></p>
+                <p><span class="badge badge--sun" id="dash-diet"></span></p>
+              </div>
+
+              <nav class="dash-nav dash-page__nav" aria-label="Dashboard sections">
+                <button type="button" class="is-active" data-dash-tab="overview" aria-current="page"><span data-icon="grid" aria-hidden="true"></span> Overview</button>
+                <button type="button" data-dash-tab="plan"><span data-icon="calendar" aria-hidden="true"></span> My plan</button>
+                <button type="button" data-dash-tab="favourites"><span data-icon="heart" aria-hidden="true"></span> Favourites</button>
+                <button type="button" data-dash-tab="orders"><span data-icon="package" aria-hidden="true"></span> Orders</button>
+                <button type="button" data-dash-tab="profile"><span data-icon="user" aria-hidden="true"></span> Profile</button>
+              </nav>
+
+              <div class="dash-signout dash-page__signout">
+                <button type="button" class="btn btn--light btn--block" data-signout><span data-icon="log-out" aria-hidden="true"></span> Sign out</button>
+              </div>
+            </aside>
+
+            <div class="dash-main dash-page__main">
+              <header class="dash-page__header">
+                <p class="eyebrow">Your Verdant week</p>
+                <h1 id="dash-greeting">Hello.</h1>
+                <p class="lede dash-page__subline" id="dash-subline"></p>
+              </header>
+
+              <div class="dash-grid dash-page__stats" aria-label="Your Verdant at a glance">
+                <div class="dash-stat">
+                  <span class="dash-stat__icon" aria-hidden="true"><span data-icon="flame"></span></span>
+                  <span class="dash-stat__body">
+                    <span class="dash-stat__value" id="stat-target">&mdash;</span>
+                    <span class="dash-stat__label">Daily calorie target</span>
+                  </span>
+                </div>
+                <div class="dash-stat">
+                  <span class="dash-stat__icon" aria-hidden="true"><span data-icon="calendar"></span></span>
+                  <span class="dash-stat__body">
+                    <span class="dash-stat__value" id="stat-plan">&mdash;</span>
+                    <span class="dash-stat__label">Meals in this week&rsquo;s plan</span>
+                  </span>
+                </div>
+                <div class="dash-stat">
+                  <span class="dash-stat__icon" aria-hidden="true"><span data-icon="heart"></span></span>
+                  <span class="dash-stat__body">
+                    <span class="dash-stat__value" id="stat-favs">&mdash;</span>
+                    <span class="dash-stat__label">Saved meals &amp; recipes</span>
+                  </span>
+                </div>
+                <div class="dash-stat">
+                  <span class="dash-stat__icon" aria-hidden="true"><span data-icon="package"></span></span>
+                  <span class="dash-stat__body">
+                    <span class="dash-stat__value" id="stat-orders">&mdash;</span>
+                    <span class="dash-stat__label">Orders placed</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Overview -->
+              <section class="dash-panel-tab" data-dash-panel="overview" aria-labelledby="dash-overview-title" tabindex="-1">
+                <div class="dash-page__overview-grid">
+                  <div class="panel dash-page__panel">
+                    <div class="panel__head">
+                      <h2 id="dash-overview-title">Today&rsquo;s plan</h2>
+                      <a class="link-arrow" href="planner.html">Open planner <span data-icon="arrow-right" aria-hidden="true"></span></a>
+                    </div>
+                    <div class="panel__body dash-page__today" id="today-slots" aria-live="polite"></div>
+                  </div>
+
+                  <div class="panel dash-page__panel">
+                    <div class="panel__head">
+                      <h2>Today against your target</h2>
+                    </div>
+                    <div class="panel__body dash-page__progress" id="target-progress" aria-live="polite"></div>
+                    <div class="panel__foot">
+                      <p class="muted dash-page__progress-note">Adjust your target any time in <button type="button" class="btn btn--ghost btn--sm dash-page__inline-btn" data-dash-goto="profile">Profile</button> or the <a href="nutrition.html">nutrition calculator</a>.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="panel dash-page__panel dash-page__quick">
+                  <div class="panel__head">
+                    <h2>Quick actions</h2>
+                  </div>
+                  <div class="panel__body dash-page__quick-grid">
+                    <a class="dash-page__action" href="planner.html">
+                      <span class="dash-page__action-icon" aria-hidden="true"><span data-icon="calendar"></span></span>
+                      <span><strong>Build my week</strong><small>Generate or edit your 7-day plan</small></span>
+                      <span data-icon="arrow-right" aria-hidden="true"></span>
+                    </a>
+                    <a class="dash-page__action" href="menu.html">
+                      <span class="dash-page__action-icon" aria-hidden="true"><span data-icon="bowl"></span></span>
+                      <span><strong>Browse the menu</strong><small>Add something good to your basket</small></span>
+                      <span data-icon="arrow-right" aria-hidden="true"></span>
+                    </a>
+                    <a class="dash-page__action" href="recipes.html">
+                      <span class="dash-page__action-icon" aria-hidden="true"><span data-icon="chef"></span></span>
+                      <span><strong>Cook a recipe</strong><small>Save ideas to cook yourself</small></span>
+                      <span data-icon="arrow-right" aria-hidden="true"></span>
+                    </a>
+                    <button type="button" class="dash-page__action" data-dash-goto="favourites">
+                      <span class="dash-page__action-icon" aria-hidden="true"><span data-icon="heart"></span></span>
+                      <span><strong>See favourites</strong><small>Meals and recipes you&rsquo;ve saved</small></span>
+                      <span data-icon="arrow-right" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              <!-- My plan -->
+              <section class="dash-panel-tab" data-dash-panel="plan" aria-labelledby="dash-plan-title" tabindex="-1" hidden>
+                <div class="section-head dash-page__section-head">
+                  <div>
+                    <p class="eyebrow">My plan</p>
+                    <h2 id="dash-plan-title">Your week, planned.</h2>
+                    <p class="lede">Your seven-day plan at a glance. Click through to the planner to swap meals, regenerate or print.</p>
+                  </div>
+                  <div class="section-head__actions">
+                    <a class="btn btn--primary" href="planner.html"><span data-icon="edit" aria-hidden="true"></span> Edit in planner</a>
+                  </div>
+                </div>
+                <div id="week-plan" aria-live="polite"></div>
+              </section>
+
+              <!-- Favourites -->
+              <section class="dash-panel-tab" data-dash-panel="favourites" aria-labelledby="dash-fav-title" tabindex="-1" hidden>
+                <div class="section-head dash-page__section-head">
+                  <div>
+                    <p class="eyebrow">Favourites</p>
+                    <h2 id="dash-fav-title">Saved for later.</h2>
+                    <p class="lede">Meals to order again and recipes to cook yourself. Tap the heart on any card to remove it.</p>
+                  </div>
+                </div>
+                <div id="fav-root" aria-live="polite"></div>
+              </section>
+
+              <!-- Orders -->
+              <section class="dash-panel-tab" data-dash-panel="orders" aria-labelledby="dash-orders-title" tabindex="-1" hidden>
+                <div class="section-head dash-page__section-head">
+                  <div>
+                    <p class="eyebrow">Orders</p>
+                    <h2 id="dash-orders-title">Order history.</h2>
+                    <p class="lede">Every Verdant order you&rsquo;ve placed in this browser, newest first.</p>
+                  </div>
+                  <div class="section-head__actions">
+                    <a class="btn btn--primary" href="menu.html"><span data-icon="bowl" aria-hidden="true"></span> Browse the menu</a>
+                  </div>
+                </div>
+                <div id="orders-root" aria-live="polite"></div>
+              </section>
+
+              <!-- Profile -->
+              <section class="dash-panel-tab" data-dash-panel="profile" aria-labelledby="dash-profile-title" tabindex="-1" hidden>
+                <div class="section-head dash-page__section-head">
+                  <div>
+                    <p class="eyebrow">Profile</p>
+                    <h2 id="dash-profile-title">Your details.</h2>
+                    <p class="lede">Keep your name, diet preference and daily target in step with your week.</p>
+                  </div>
+                </div>
+
+                <form class="panel dash-page__profile-form" id="profile-form" novalidate>
+                  <div class="panel__body">
+                    <div class="alert alert--error dash-page__alert" id="profile-alert" role="alert" hidden>
+                      <span data-icon="alert" aria-hidden="true"></span><span id="profile-alert-text"></span>
+                    </div>
+                    <div class="alert alert--success dash-page__alert" id="profile-success" hidden>
+                      <span data-icon="check" aria-hidden="true"></span><span>Profile saved. Your dashboard has been updated.</span>
+                    </div>
+
+                    <div class="form-grid form-grid--2">
+                      <div class="field">
+                        <label class="field__label field__label--required" for="profile-name">Full name</label>
+                        <input class="input" type="text" id="profile-name" name="name" autocomplete="name" required aria-describedby="profile-name-error">
+                        <p class="field__error" id="profile-name-error" aria-live="polite"></p>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="profile-email">Email address</label>
+                        <input class="input" type="email" id="profile-email" name="email" autocomplete="email" disabled aria-describedby="profile-email-help">
+                        <p class="field__help" id="profile-email-help">Your sign-in email stays the same in this demo.</p>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="profile-phone">Phone <span class="muted">(optional)</span></label>
+                        <input class="input" type="tel" id="profile-phone" name="phone" autocomplete="tel" placeholder="+20 100 000 0000" aria-describedby="profile-phone-error">
+                        <p class="field__error" id="profile-phone-error" aria-live="polite"></p>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="profile-diet">Diet preference</label>
+                        <select class="select" id="profile-diet" name="diet">
+                          <option value="balanced">Balanced &mdash; a bit of everything</option>
+                          <option value="vegetarian">Vegetarian</option>
+                          <option value="vegan">Vegan</option>
+                          <option value="high-protein">High protein</option>
+                          <option value="gluten-free">Gluten-free</option>
+                          <option value="low-carb">Low carb</option>
+                          <option value="dairy-free">Dairy-free</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label class="field__label field__label--required" for="profile-kcal">Daily calorie target (kcal)</label>
+                        <input class="input" type="number" id="profile-kcal" name="kcal" min="1200" max="3600" step="10" inputmode="numeric" required aria-describedby="profile-kcal-error profile-kcal-help">
+                        <p class="field__error" id="profile-kcal-error" aria-live="polite"></p>
+                        <p class="field__help" id="profile-kcal-help">Between 1,200 and 3,600. Your protein, carb and fat targets update to a 30 / 40 / 30 split.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="panel__foot dash-page__profile-foot">
+                    <button type="submit" class="btn btn--primary" id="profile-save"><span data-icon="check" aria-hidden="true"></span> Save changes</button>
+                    <button type="button" class="btn btn--terracotta" data-signout><span data-icon="log-out" aria-hidden="true"></span> Sign out</button>
+                  </div>
+                </form>
+
+                <div class="form-note dash-page__note">
+                  <span data-icon="shield" aria-hidden="true"></span>
+                  <p>Demo account &mdash; your profile is saved only in this browser&rsquo;s local storage. Signing out keeps your plan, favourites and orders on this device.</p>
+                </div>
+              </section>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="cart-root"></div>
+  <div id="search-root"></div>
+  <div id="modal-root"></div>
+  <div class="toast-root" id="toast-root" role="region" aria-label="Notifications" aria-live="polite"></div>
+  <div id="mobile-root"></div>
+
+  <script src="assets/js/data.js?v=8" defer></script>
+  <script src="assets/js/data-ar.js?v=8" defer></script>
+  <script src="assets/js/i18n-dictionary.js?v=8" defer></script>
+  <script src="assets/js/i18n-dictionary-eg.js?v=8" defer></script>
+  <script src="assets/js/i18n.js?v=8" defer></script>
+  <script src="assets/js/store.js?v=8" defer></script>
+  <script src="assets/js/ui.js?v=8" defer></script>
+  <script src="assets/js/layout.js?v=8" defer></script>
+  <script src="assets/js/pages/dashboard.js?v=8" defer></script>
+  <script src="assets/js/motion.js?v=8" defer></script>
+  <script src="assets/js/pwa.js?v=8" defer></script>
+</body>
+</html>

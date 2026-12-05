@@ -1,0 +1,854 @@
+/* ==========================================================================
+   Verdant — motion.css  (v3 motion & loading layer, workstream C)
+   Load LAST, after i18n.css (and after theme-market.css + rtl.css):
+     fonts -> base -> layout -> components -> pages -> theme -> rtl
+     -> i18n -> motion
+   Wiring is done separately (see motion.js header); this file is inert
+   until motion.js adds its classes. No-JS users never see hidden states:
+   `.motion-pending` only exists inside the no-preference block below and
+   only motion.js ever adds it.
+
+   Rules honoured here (AGENTS.md + animation-performance):
+   - transform / opacity only for motion (image shimmer background-position
+     is the one loading-state exception, and it stops once loaded);
+   - explicit transition properties, never `transition: all`;
+   - hover motion gated behind (hover: hover) and (pointer: fine);
+   - every animation gated behind prefers-reduced-motion: no-preference;
+   - colours/fonts from tokens only; logical properties where a direction
+     matters, plus the few [dir="rtl"] pairs a transform needs (progress
+     line origin, macro-fill origin, arrow nudge) — mirroring stays in
+     rtl.css, these rules only preserve this layer's own transforms in RTL.
+   ========================================================================== */
+
+:root {
+  --motion-ease: cubic-bezier(.22, 1, .36, 1);
+  --motion-ease-spring: cubic-bezier(.22, 1.15, .36, 1);
+  --motion-dur-in: 600ms;
+  --motion-dur-page: 320ms;
+  --motion-dur-leave: 260ms;
+  /* Short and gentle: the entrance runs under the splash, and the hero
+     image (home LCP) must never sit at a low opacity while it waits. */
+  --motion-dur-enter: 320ms;
+  /* Above --z-toast (110) / --z-progress (120) from base.css. */
+  --z-motion-transition: 190;
+  --z-motion-splash: 200;
+}
+
+
+/* ==========================================================================
+   1. SPLASH SCREEN (created + removed by motion.js; aria-hidden, no focus)
+   Charcoal panel, orange/amber brand punctuation, thin progress line.
+   ========================================================================== */
+
+.motion-splash {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-motion-splash);
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background-color: var(--market-black, var(--forest-deep));
+  background-image: radial-gradient(120% 90% at 85% -10%,
+    color-mix(in srgb, var(--market-orange, var(--terracotta)) 30%, transparent),
+    transparent 55%);
+  color: var(--paper);
+}
+
+.motion-splash__inner {
+  display: grid;
+  justify-items: center;
+  gap: .9rem;
+  text-align: center;
+}
+
+.motion-splash__mark {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px 18px 18px 6px;
+  background-color: var(--market-orange, var(--terracotta));
+  color: var(--market-black, var(--forest-deep));
+}
+
+.motion-splash__mark svg {
+  width: 30px;
+  height: 30px;
+}
+
+.motion-splash__word {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 8vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1;
+  color: var(--paper);
+}
+
+html[lang="ar"] .motion-splash__word {
+  letter-spacing: 0;
+}
+
+.motion-splash__line {
+  display: block;
+  width: min(220px, 56vw);
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background-color: color-mix(in srgb, var(--paper) 16%, transparent);
+  overflow: hidden;
+}
+
+.motion-splash__line > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--market-orange-bright, var(--terracotta));
+  background-image: linear-gradient(90deg, var(--market-amber, var(--sun)), var(--market-orange, var(--terracotta)));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+[dir="rtl"] .motion-splash__line > span {
+  transform-origin: right;
+}
+
+.motion-splash__text {
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--market-on-dark, color-mix(in srgb, var(--paper) 78%, transparent));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-splash {
+    transition: opacity var(--motion-dur-leave) var(--motion-ease);
+  }
+
+  .motion-splash__inner {
+    animation: motion-splash-in 420ms var(--motion-ease);
+  }
+
+  .motion-splash__line > span {
+    animation: motion-splash-line 1000ms var(--motion-ease) forwards;
+  }
+
+  .motion-splash.is-leaving {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .motion-splash.is-leaving .motion-splash__inner {
+    transform: scale(.97);
+  }
+
+  .motion-splash__inner {
+    transition: transform var(--motion-dur-leave) var(--motion-ease);
+  }
+}
+
+@keyframes motion-splash-in {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes motion-splash-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+
+/* ==========================================================================
+   2. PAGE TRANSITION OVERLAY (created on demand by motion.js, ~320ms in,
+   then navigation; the destination page-enter animation takes over)
+   Branded: charcoal, leaf mark, verdant wordmark, thin orange line.
+   ========================================================================== */
+
+.motion-transition {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-motion-transition);
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background-color: var(--market-black, var(--forest-deep));
+  background-image: radial-gradient(120% 90% at 85% -10%,
+    color-mix(in srgb, var(--market-orange, var(--terracotta)) 32%, transparent),
+    transparent 55%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px);
+}
+
+.motion-transition__inner {
+  display: grid;
+  justify-items: center;
+  gap: .75rem;
+  text-align: center;
+}
+
+.motion-transition__mark {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px 16px 16px 6px;
+  background-color: var(--market-orange, var(--terracotta));
+  color: var(--market-black, var(--forest-deep));
+  transform: scale(.92);
+}
+
+.motion-transition__mark svg {
+  width: 28px;
+  height: 28px;
+}
+
+.motion-transition__word {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 6vw, 2.3rem);
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1;
+  color: var(--paper);
+}
+
+html[lang="ar"] .motion-transition__word {
+  letter-spacing: 0;
+}
+
+.motion-transition__line {
+  display: block;
+  width: min(200px, 50vw);
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background-color: color-mix(in srgb, var(--paper) 16%, transparent);
+  overflow: hidden;
+}
+
+.motion-transition__line > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--market-orange-bright, var(--terracotta));
+  background-image: linear-gradient(90deg, var(--market-amber, var(--sun)), var(--market-orange, var(--terracotta)));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+[dir="rtl"] .motion-transition__line > span {
+  transform-origin: right;
+}
+
+.motion-transition__text {
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--market-on-dark, color-mix(in srgb, var(--paper) 78%, transparent));
+}
+
+.motion-transition.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-transition {
+    transition:
+      opacity var(--motion-dur-page) var(--motion-ease),
+      transform var(--motion-dur-page) var(--motion-ease),
+      visibility 0s linear var(--motion-dur-page);
+  }
+
+  .motion-transition.is-active {
+    transition:
+      opacity var(--motion-dur-page) var(--motion-ease),
+      transform var(--motion-dur-page) var(--motion-ease),
+      visibility 0s linear 0s;
+  }
+
+  .motion-transition__inner {
+    transition: transform var(--motion-dur-page) var(--motion-ease);
+  }
+
+  .motion-transition.is-active .motion-transition__inner {
+    animation: motion-transition-in var(--motion-dur-page) var(--motion-ease) both;
+  }
+
+  .motion-transition.is-active .motion-transition__line > span {
+    animation: motion-splash-line 300ms var(--motion-ease) 20ms both;
+  }
+
+  .motion-transition.is-active .motion-transition__text {
+    animation: motion-hero-fade 320ms var(--motion-ease) 60ms both;
+  }
+}
+
+@keyframes motion-transition-in {
+  from { opacity: .35; transform: translateY(8px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+
+/* ==========================================================================
+   2b. PAGE ENTER (motion.js adds .motion-page-enter to <main id="main"> on
+   every load; it starts immediately, underneath the splash, so the page
+   is already at full opacity when the splash clears)
+   Keyframe animations with fill both self-complete to the natural state
+   even if the JS cleanup timer never runs; motion.js removes the classes
+   afterwards (~900ms) so no transform lingers on <main>. The header and
+   footer live outside <main> and are never animated by this.
+   The opening opacity is deliberately gentle (.72) and short (320ms):
+   <main> contains the home LCP image, which must not be held faint.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  #main.motion-page-enter {
+    animation: motion-page-enter var(--motion-dur-enter) var(--motion-ease) both;
+  }
+
+  #main.motion-page-enter > *:nth-child(-n + 5) {
+    animation: motion-page-child-in 520ms var(--motion-ease) both;
+    animation-delay: calc(var(--motion-enter-i, 0) * 55ms);
+  }
+}
+
+@keyframes motion-page-enter {
+  from { opacity: .72; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes motion-page-child-in {
+  from { transform: translateY(8px); }
+  to { transform: translateY(0); }
+}
+
+
+/* ==========================================================================
+   3. SCROLL REVEALS (classes added by motion.js only)
+   `.motion-pending` is the hidden pre-reveal state; `.motion-in` is the
+   revealed state. --motion-i (set by motion.js, capped) staggers siblings.
+   Existing `.reveal` elements also get `.is-visible` from motion.js so the
+   base.css reveal transition and this layer stay in sync.
+   Macro fills grow via scaleX while their container is pending — the fill
+   width itself (set inline by page scripts) is never touched here.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-pending {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity var(--motion-dur-in) var(--motion-ease),
+      transform var(--motion-dur-in) var(--motion-ease);
+    transition-delay: calc(var(--motion-i, 0) * 70ms);
+  }
+
+  .motion-pending.motion-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .motion-in {
+    opacity: 1;
+  }
+
+  .motion-pending .macro-bar__fill,
+  .motion-pending.motion-in .macro-bar__fill {
+    transition:
+      transform 600ms var(--motion-ease),
+      width var(--dur-slow, 500ms) var(--ease);
+  }
+
+  .motion-pending .macro-bar__fill {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  [dir="rtl"] .motion-pending .macro-bar__fill {
+    transform-origin: right;
+  }
+
+  .motion-pending.motion-in .macro-bar__fill {
+    transform: scaleX(1);
+  }
+}
+
+
+/* ==========================================================================
+   4. MICRO-INTERACTIONS (hover/press gaps only — base/layout/components
+   and theme-market already cover button lift/press, chip press, card
+   image zoom, nav underline, footer-link nudge and link-arrow nudges.
+   This layer adds: card lift, chip lift, arrow nudge on buttons, floating
+   hero chips (home), a gentler testimonial-track easing and a slight
+   spring on the modal panel. Transforms only.)
+   ========================================================================== */
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body[data-page] .meal-card:not(.meal-card--skeleton):hover {
+    transform: translateY(-5px) scale(1.012);
+  }
+
+  body[data-page] .recipe-card:hover,
+  body[data-page] .article-card:hover {
+    transform: translateY(-4px) scale(1.01);
+  }
+
+  body[data-page] .value-card:hover,
+  body[data-page] .macro-card:hover,
+  body[data-page] .dash-stat:hover,
+  body[data-page="about"] .story-team-card:hover {
+    transform: translateY(-4px);
+  }
+
+  body[data-page="recipes"] .recipes-featured:hover {
+    transform: translateY(-3px) scale(1.005);
+  }
+
+  /* Category circles (home): extends the existing home.css hover lift
+     with a gentle scale; the thumb already transitions transform. */
+  body[data-page="home"] .home-cats__link:hover .home-cats__thumb {
+    transform: translateY(-4px) scale(1.05);
+  }
+
+  .home-testimonial-btn:hover:not(:active) {
+    transform: scale(1.1);
+  }
+
+  body[data-page="home"] .home-testimonial-dot:hover {
+    transform: scale(1.18);
+  }
+
+  .chip:hover:not(:active) {
+    transform: translateY(-1px);
+  }
+
+  .btn:hover svg,
+  .home-hero__price-link:hover svg {
+    transform: translateX(2px);
+  }
+
+  /* RTL: forward is -X. Preserve the directional flip rtl.css applies to
+     arrow glyphs (scaleX(-1)) instead of overriding it. */
+  [dir="rtl"] .btn:hover svg,
+  [dir="rtl"] .home-hero__price-link:hover svg {
+    transform: translateX(-2px);
+  }
+
+  [dir="rtl"] .btn:hover svg:has(use[href="#i-arrow-right"]),
+  [dir="rtl"] .btn:hover svg:has(use[href="#i-arrow-left"]),
+  [dir="rtl"] .btn:hover svg:has(use[href="#i-arrow-up-right"]),
+  [dir="rtl"] .home-hero__price-link:hover svg:has(use[href="#i-arrow-right"]) {
+    transform: translateX(-2px) scaleX(-1);
+  }
+}
+
+/* Icon transitions for the arrow nudge above (explicit property only).
+   Button SVGs mostly have no transition of their own; the nudge is 2px. */
+@media (prefers-reduced-motion: no-preference) {
+  .btn svg,
+  .home-hero__price-link svg {
+    transition: transform var(--dur-fast, 180ms) var(--motion-ease);
+  }
+
+  body[data-page="home"] .home-testimonial-track {
+    transition: transform 480ms var(--motion-ease);
+  }
+
+  /* Slight spring feel on modal entry; transform/opacity only, and the
+     panel's open transform (layout.css) is untouched. */
+  .modal__panel {
+    transition:
+      opacity 340ms var(--motion-ease),
+      transform 340ms var(--motion-ease-spring);
+  }
+
+  /* Featured recipe card had no transform transition of its own. */
+  body[data-page="recipes"] .recipes-featured {
+    transition: transform 280ms var(--motion-ease);
+  }
+
+  /* Testimonial dot: replicate home.css transition + add transform. */
+  body[data-page="home"] .home-testimonial-dot {
+    transition:
+      transform 180ms var(--motion-ease),
+      width var(--dur-fast) var(--ease),
+      background-color var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease);
+  }
+
+  /* Home hero continuous float: chips and the price card float on the
+     individual `translate` property, so it composes with (never replaces)
+     their existing transforms (plate translateY, price-card rotate). */
+  body[data-page="home"] .home-hero__chip--top {
+    animation: motion-float 5s ease-in-out infinite alternate;
+  }
+
+  body[data-page="home"] .home-hero__chip--bottom {
+    animation: motion-float 6s ease-in-out -2s infinite alternate;
+  }
+
+  body[data-page="home"] .home-hero__price-card {
+    animation: motion-float-soft 6s ease-in-out -3s infinite alternate;
+  }
+
+  body[data-page="home"] .home-hero__plate {
+    animation: motion-float-soft 6s ease-in-out infinite alternate;
+  }
+
+  /* Decorative amber/orange shapes behind the charcoal panel: slow drift.
+     They use positioning (no transform) in theme-market.css, so this is
+     purely additive and clipped by the hero section. */
+  body[data-page="home"] .home-hero__visual::before {
+    animation: motion-drift-a 9s ease-in-out infinite alternate;
+  }
+
+  body[data-page="home"] .home-hero__visual::after {
+    animation: motion-drift-b 11s ease-in-out -4s infinite alternate;
+  }
+
+  /* Scroll parallax: motion.js sets --motion-py (px, capped) directly on
+     each element from a rAF-throttled scroll handler. These transform
+     rules preserve each element's base transform (plate -36px, price-card
+     rotate) and compose with the `translate`-property floats above. The
+     entrance animations below win while they run/fill; parallax takes
+     over once motion.js removes .motion-hero-in after the choreography. */
+  body[data-page="home"] .home-hero .home-hero__plate {
+    transform: translateY(calc(-36px + var(--motion-py, 0px)));
+  }
+
+  body[data-page="home"] .home-hero .home-hero__chip {
+    transform: translateY(var(--motion-py, 0px));
+  }
+
+  body[data-page="home"] .home-hero .home-hero__price-card {
+    transform: rotate(-2deg) translateY(var(--motion-py, 0px));
+  }
+
+  body[data-page="home"] .home-hero .home-hero__orbit {
+    transform: translateY(var(--motion-py, 0px));
+  }
+
+  /* Plate shine sweep (transform only; long pauses between sweeps). */
+  body[data-page="home"] .home-hero__plate::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: linear-gradient(115deg,
+      transparent 32%,
+      color-mix(in srgb, var(--paper) 22%, transparent) 48%,
+      transparent 64%);
+    transform: translateX(-130%);
+    animation: motion-hero-shine 7.5s ease-in-out 1.8s infinite;
+  }
+
+  /* ---- Hero load choreography ----------------------------------------
+     motion.js adds .motion-hero-in to .home-hero when the page enter
+     starts (at load, underneath the splash) and removes it at ~1.7s.
+     Every entrance animation fills both to the element's natural state,
+     and the continuous float animations are re-listed so they keep
+     composing after the entrance ends. The visual and the plate move
+     with transform only — never opacity — because the plate carries the
+     home LCP image. */
+  body[data-page="home"] .motion-hero-in .home-hero__copy > .eyebrow {
+    animation: motion-hero-rise 520ms var(--motion-ease) both;
+  }
+
+  body[data-page="home"] .motion-hero-in .home-hero__title {
+    animation: motion-hero-rise 560ms var(--motion-ease) 70ms both;
+  }
+
+  body[data-page="home"] .motion-hero-in .home-hero__accent {
+    animation: motion-hero-fade 560ms var(--motion-ease) 180ms both;
+  }
+
+  body[data-page="home"] .motion-hero-in .home-hero__lede {
+    animation: motion-hero-rise 560ms var(--motion-ease) 150ms both;
+  }
+
+  body[data-page="home"] .motion-hero-in .home-hero__ctas {
+    animation: motion-hero-rise 560ms var(--motion-ease) 230ms both;
+  }
+
+  body[data-page="home"] .motion-hero-in .home-hero__trust {
+    animation: motion-hero-rise 560ms var(--motion-ease) 310ms both;
+  }
+
+  body[data-page="home"] .motion-hero-in .home-hero__visual {
+    animation: motion-hero-panel 640ms var(--motion-ease) 120ms both;
+  }
+
+  body[data-page="home"] .motion-hero-in .home-hero__orbit,
+  body[data-page="home"] .motion-hero-in .home-hero__side-label {
+    animation: motion-hero-fade 600ms var(--motion-ease) 400ms both;
+  }
+
+  body[data-page="home"] .motion-hero-in .home-hero__plate {
+    animation:
+      motion-hero-plate 720ms var(--motion-ease) 240ms both,
+      motion-float-soft 6s ease-in-out infinite alternate;
+  }
+
+  body[data-page="home"] .motion-hero-in .home-hero__chip--top {
+    animation:
+      motion-hero-pop 500ms var(--motion-ease-spring) 480ms both,
+      motion-float 5s ease-in-out infinite alternate;
+  }
+
+  body[data-page="home"] .motion-hero-in .home-hero__chip--bottom {
+    animation:
+      motion-hero-pop 500ms var(--motion-ease-spring) 580ms both,
+      motion-float 6s ease-in-out -2s infinite alternate;
+  }
+
+  body[data-page="home"] .motion-hero-in .home-hero__price-card {
+    animation:
+      motion-hero-price 560ms var(--motion-ease-spring) 620ms both,
+      motion-float-soft 6s ease-in-out -3s infinite alternate;
+  }
+
+  /* Price card slides in from the inline-start edge; RTL mirrors it. */
+  [dir="rtl"] body[data-page="home"] .motion-hero-in .home-hero__price-card {
+    animation-name: motion-hero-price-rtl, motion-float-soft;
+  }
+}
+
+@keyframes motion-float {
+  from { translate: 0 0; }
+  to { translate: 0 -6px; }
+}
+
+@keyframes motion-float-soft {
+  from { translate: 0 0; }
+  to { translate: 0 -4px; }
+}
+
+@keyframes motion-hero-rise {
+  from { opacity: .15; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes motion-hero-fade {
+  from { opacity: .2; }
+  to { opacity: 1; }
+}
+
+@keyframes motion-hero-panel {
+  from { transform: scale(.975); }
+  to { transform: scale(1); }
+}
+
+/* Plate entrance keeps its base translateY(-36px) (home.css) in both
+   keyframes so the plate never jumps when the animation fills/cleans up.
+   No opacity here: this plate holds the home LCP image, which must paint
+   fully opaque from the first frame. */
+@keyframes motion-hero-plate {
+  from { transform: translateY(-36px) scale(.92) rotate(-2.5deg); }
+  to { transform: translateY(-36px) scale(1) rotate(0deg); }
+}
+
+@keyframes motion-hero-pop {
+  from { opacity: .2; transform: scale(.65) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes motion-hero-price {
+  from { opacity: .3; transform: translateX(-18px) rotate(-4deg); }
+  to { opacity: 1; transform: translateX(0) rotate(-2deg); }
+}
+
+@keyframes motion-hero-price-rtl {
+  from { opacity: .3; transform: translateX(18px) rotate(-4deg); }
+  to { opacity: 1; transform: translateX(0) rotate(-2deg); }
+}
+
+@keyframes motion-hero-shine {
+  0%, 58% { transform: translateX(-130%); }
+  72%, 100% { transform: translateX(130%); }
+}
+
+@keyframes motion-drift-a {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-6px, 5px); }
+}
+
+@keyframes motion-drift-b {
+  from { transform: translate(0, 0); }
+  to { transform: translate(5px, -6px); }
+}
+
+
+/* ==========================================================================
+   5. IMAGE LOADING (motion.js adds .motion-img to the <img> and
+   .motion-img-shell to its media container; both are removed on load)
+   Opacity only on the image — no size changes, so no CLS. The shell
+   shimmer is a background sweep behind the not-yet-loaded image.
+   ========================================================================== */
+
+.motion-img {
+  opacity: 0;
+  transition: opacity 450ms var(--motion-ease);
+}
+
+.motion-img.is-loaded {
+  opacity: 1;
+}
+
+/* Hero/LCP image: motion.js never hides fetchpriority="high" images, but
+   keep this guard so a stray class can never blank the hero. */
+.motion-img[fetchpriority="high"] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-img-shell {
+    background-image: linear-gradient(100deg,
+      transparent 20%,
+      color-mix(in srgb, var(--paper) 55%, transparent) 50%,
+      transparent 80%);
+    background-size: 220% 100%;
+    animation: motion-shimmer 1400ms linear infinite;
+  }
+}
+
+@keyframes motion-shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+
+
+/* ==========================================================================
+   6. BUTTON LOADING STATE (motion.js adds .is-loading + aria-busy on a
+   valid form submit, removes it on navigation/pageshow/after ~1.6s)
+   Spinner is drawn on ::after; the button keeps its size (no CLS, no
+   label swap), so the layout never shifts.
+   ========================================================================== */
+
+.btn.is-loading {
+  position: relative;
+  opacity: .85;
+  pointer-events: none;
+}
+
+.btn.is-loading::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: .8rem;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: var(--radius-pill);
+  opacity: .9;
+}
+
+.btn--icon.is-loading::after {
+  inset-inline-end: 50%;
+  margin-inline-end: -8px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn.is-loading::after {
+    animation: motion-spin 700ms linear infinite;
+  }
+}
+
+@keyframes motion-spin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ==========================================================================
+   7. SMOOTH SCROLL + SCROLL PROGRESS POLISH
+   Native smooth scrolling only (no wheel hijacking). The shell owns
+   scroll-padding-top (base.css / layout workstream) — not repeated here.
+   Progress width updates stay owned by layout.js; this only softens the
+   existing width transition. Back-to-top show/hide stays layout-owned.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .scroll-progress span {
+    transition: width 120ms var(--motion-ease);
+  }
+}
+
+
+/* ==========================================================================
+   8. REDUCED MOTION + PRINT
+   Pending styles above only exist under no-preference, so reduced-motion
+   users always see content; these rules are the belt-and-braces pass for
+   any class that is already on the element when the preference flips.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-splash,
+  .motion-transition {
+    display: none !important;
+  }
+
+  .motion-pending {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Page-enter / hero choreography are no-preference animations only;
+     this restores the natural state if classes are already present. */
+  #main.motion-page-enter {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  #main.motion-page-enter > * {
+    animation: none;
+  }
+
+  .motion-hero-in *,
+  .motion-hero-in *::before,
+  .motion-hero-in *::after {
+    animation: none !important;
+  }
+
+  .motion-img,
+  .motion-img-shell {
+    opacity: 1;
+    background-image: none;
+    animation: none;
+  }
+
+  .btn.is-loading::after {
+    display: none;
+  }
+}
+
+@media print {
+  .motion-splash,
+  .motion-transition {
+    display: none !important;
+  }
+
+  #main.motion-page-enter,
+  .motion-hero-in * {
+    animation: none !important;
+  }
+
+  #main.motion-page-enter {
+    opacity: 1 !important;
+  }
+
+  .motion-pending {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .motion-img {
+    opacity: 1 !important;
+  }
+}

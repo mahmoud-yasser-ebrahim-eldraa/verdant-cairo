@@ -1,0 +1,687 @@
+/* ==========================================================================
+   Verdant — dashboard.css (account page refinements)
+   Page-scoped refinements on top of the shared dashboard components in
+   components.css (dash-layout, dash-sidebar, dash-stat, locked-state).
+   Tokens only; breakpoints limited to 1100 / 900 / 720 / 520.
+   ========================================================================== */
+
+body[data-page="dashboard"] .dash-page {
+  padding-block-start: clamp(1.5rem, 4vw, 3rem);
+}
+
+/* Locked state */
+body[data-page="dashboard"] .dash-page__locked-icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-pill);
+  background-color: var(--lime);
+  color: var(--forest);
+}
+
+body[data-page="dashboard"] .dash-page__locked-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+body[data-page="dashboard"] .dash-page__locked h2 {
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
+}
+
+body[data-page="dashboard"] .dash-page__locked-demo {
+  margin-block-start: 0.4rem;
+  font-size: 0.9rem;
+}
+
+body[data-page="dashboard"] .dash-page__preview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+  margin-block-start: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+body[data-page="dashboard"] .dash-page__preview-card {
+  height: 100%;
+}
+
+/* Greeting header */
+body[data-page="dashboard"] .dash-page__header {
+  display: grid;
+  gap: 0.4rem;
+}
+
+body[data-page="dashboard"] .dash-page__header h1 {
+  font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+  margin-block-end: 0.15em;
+}
+
+body[data-page="dashboard"] .dash-page__subline {
+  margin-block-end: 0;
+}
+
+/* Panels + section heads inside the dashboard */
+body[data-page="dashboard"] .dash-page__panel {
+  overflow: hidden;
+}
+
+body[data-page="dashboard"] .dash-page__section-head {
+  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-block-end: 1.5rem;
+}
+
+body[data-page="dashboard"] .dash-page__section-head .lede {
+  margin-block-end: 0;
+}
+
+body[data-page="dashboard"] .dash-page__section-head h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+}
+
+/* Overview grid */
+body[data-page="dashboard"] .dash-page__overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2rem);
+  align-items: start;
+  margin-block-end: clamp(1.25rem, 3vw, 2rem);
+}
+
+/* Today's plan slots */
+body[data-page="dashboard"] .dash-page__today {
+  display: grid;
+  gap: 0.85rem;
+}
+
+body[data-page="dashboard"] .dash-page__today-slot {
+  display: grid;
+  gap: 0.4rem;
+}
+
+body[data-page="dashboard"] .dash-page__today-label {
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--terracotta-dark);
+}
+
+body[data-page="dashboard"] .dash-page__today-meal {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background-color: var(--cream);
+}
+
+body[data-page="dashboard"] .dash-page__today-meal-thumb {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  background-color: var(--lime);
+  color: var(--forest);
+}
+
+body[data-page="dashboard"] .dash-page__today-meal img {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  object-fit: cover;
+  background-color: var(--lime);
+}
+
+body[data-page="dashboard"] .dash-page__today-meal-body {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 0.1rem;
+}
+
+body[data-page="dashboard"] .dash-page__today-meal-body strong {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  line-height: 1.2;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+body[data-page="dashboard"] .dash-page__today-meal-body small {
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+body[data-page="dashboard"] .dash-page__today-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  flex: none;
+}
+
+body[data-page="dashboard"] .dash-page__today-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  padding: 0.95rem 1rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--paper);
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+/* Target progress */
+body[data-page="dashboard"] .dash-page__progress {
+  display: grid;
+  gap: 1rem;
+}
+
+body[data-page="dashboard"] .dash-page__progress-close {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block-end: 0.9rem;
+  border-bottom: 1px dashed var(--line-strong);
+}
+
+body[data-page="dashboard"] .dash-page__progress-close strong {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  letter-spacing: -0.02em;
+  color: var(--forest-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-page="dashboard"] .dash-page__progress-note {
+  margin: 0;
+}
+
+body[data-page="dashboard"] .dash-page__inline-btn {
+  min-height: 0;
+  padding: 0.1rem 0.3rem;
+  color: var(--forest);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--sage);
+  text-underline-offset: 3px;
+}
+
+/* Quick actions */
+body[data-page="dashboard"] .dash-page__quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+body[data-page="dashboard"] .dash-page__action {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background-color: var(--cream);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+
+body[data-page="dashboard"] .dash-page__action:hover {
+  border-color: var(--forest);
+  background-color: var(--paper);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+}
+
+body[data-page="dashboard"] .dash-page__action:active {
+  transform: scale(0.99);
+}
+
+body[data-page="dashboard"] .dash-page__action > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 0.05rem;
+}
+
+body[data-page="dashboard"] .dash-page__action strong {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  letter-spacing: -0.01em;
+}
+
+body[data-page="dashboard"] .dash-page__action small {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+body[data-page="dashboard"] .dash-page__action-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px 14px 14px 6px;
+  background-color: var(--lime);
+  color: var(--forest-deep);
+}
+
+body[data-page="dashboard"] .dash-page__action-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Week plan (compact 7-day view) */
+body[data-page="dashboard"] .dash-page__week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.8rem;
+  align-items: stretch;
+}
+
+body[data-page="dashboard"] .dash-page__day {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background-color: var(--paper);
+  box-shadow: var(--shadow-sm);
+}
+
+body[data-page="dashboard"] .dash-page__day.is-today {
+  border-color: var(--forest);
+  box-shadow: var(--shadow-md), 0 0 0 1px var(--forest);
+}
+
+body[data-page="dashboard"] .dash-page__day-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--cream);
+}
+
+body[data-page="dashboard"] .dash-page__day-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+body[data-page="dashboard"] .dash-page__day-head span {
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--terracotta-dark);
+  white-space: nowrap;
+}
+
+body[data-page="dashboard"] .dash-page__day-slots {
+  display: grid;
+  gap: 0.55rem;
+  flex: 1;
+  padding: 0.65rem;
+  align-content: start;
+}
+
+body[data-page="dashboard"] .dash-page__day-slot {
+  display: grid;
+  gap: 0.08rem;
+  min-width: 0;
+  padding: 0.55rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--cream);
+  border: 1px solid var(--line);
+}
+
+body[data-page="dashboard"] .dash-page__day-slot.is-empty {
+  border-style: dashed;
+  background-color: var(--paper);
+  color: var(--muted);
+}
+
+body[data-page="dashboard"] .dash-page__day-slot-label {
+  font-size: 0.64rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+body[data-page="dashboard"] .dash-page__day-slot strong {
+  font-size: 0.84rem;
+  line-height: 1.3;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+body[data-page="dashboard"] .dash-page__day-slot small {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+body[data-page="dashboard"] .dash-page__day-total {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.65rem 0.8rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+body[data-page="dashboard"] .dash-page__day-total strong {
+  color: var(--forest-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Favourites */
+body[data-page="dashboard"] .dash-page__fav-group {
+  display: grid;
+  gap: 1rem;
+  margin-block-end: 2rem;
+}
+
+body[data-page="dashboard"] .dash-page__fav-group h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+body[data-page="dashboard"] .dash-page__fav-group h3 .muted {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+body[data-page="dashboard"] .dash-page__fav-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+/* Orders */
+body[data-page="dashboard"] .dash-page__order-items {
+  display: block;
+  max-width: 34ch;
+  line-height: 1.45;
+}
+
+/* Profile */
+body[data-page="dashboard"] .dash-page__profile-form {
+  display: block;
+}
+
+body[data-page="dashboard"] .dash-page__profile-form .panel__body {
+  display: grid;
+  gap: 1.1rem;
+}
+
+body[data-page="dashboard"] .dash-page__alert {
+  margin: 0;
+}
+
+body[data-page="dashboard"] .dash-page__profile-foot {
+  justify-content: flex-start;
+  gap: 0.7rem;
+}
+
+body[data-page="dashboard"] .dash-page__note {
+  margin-block-start: 1.25rem;
+}
+
+body[data-page="dashboard"] .dash-page__note p {
+  margin-block-end: 0;
+}
+
+/* Sidebar diet badge spacing */
+body[data-page="dashboard"] .dash-page__profile > p:last-child {
+  margin-block-end: 0;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  body[data-page="dashboard"] .dash-page__week {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  body[data-page="dashboard"] .dash-page__fav-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  body[data-page="dashboard"] .dash-page__preview {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="dashboard"] .dash-page__overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Sidebar becomes a top card with a horizontal nav (shared rules make
+     .dash-nav scroll horizontally; here the profile rows up beside it) */
+  body[data-page="dashboard"] .dash-page__sidebar {
+    gap: 1rem;
+    padding: 1.1rem 1.15rem;
+  }
+
+  body[data-page="dashboard"] .dash-page__profile {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 1rem;
+  }
+
+  body[data-page="dashboard"] .dash-page__profile .dash-profile__avatar {
+    width: 52px;
+    height: 52px;
+    font-size: 1.15rem;
+    margin-block-end: 0;
+  }
+
+  body[data-page="dashboard"] .dash-page__signout {
+    margin-top: 0;
+    padding-top: 0.8rem;
+  }
+}
+
+@media (max-width: 720px) {
+  body[data-page="dashboard"] .dash-page__week {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body[data-page="dashboard"] .dash-page__quick-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="dashboard"] .dash-page__fav-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="dashboard"] .dash-page__today-meal {
+    flex-wrap: wrap;
+  }
+
+  body[data-page="dashboard"] .dash-page__today-actions {
+    width: 100%;
+    padding-inline-start: calc(64px + 0.9rem);
+  }
+}
+
+@media (max-width: 520px) {
+  body[data-page="dashboard"] .dash-page__week {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="dashboard"] .dash-page__today-actions {
+    padding-inline-start: 0;
+  }
+
+  body[data-page="dashboard"] .dash-page__profile-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body[data-page="dashboard"] .dash-page__profile-foot .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="dashboard"] .dash-page__action {
+    transition: none;
+  }
+}
+
+
+/* ==========================================================================
+   MARKET POLISH — orange "today" ring on the week cards, legible
+   headings, and a stacked profile + hidden scrollbar on the mobile
+   sidebar. Sidebar/stat/card colours already follow the theme.
+   ========================================================================== */
+
+/* Headlines: relax the theme's tight tracking so words stay legible */
+body[data-page="dashboard"] #main h1,
+body[data-page="dashboard"] #main h2,
+body[data-page="dashboard"] #main h3 {
+  letter-spacing: -.01em;
+}
+
+/* Today is ringed in market orange instead of charcoal */
+body[data-page="dashboard"] main .dash-page__day.is-today {
+  border-color: var(--terracotta);
+  box-shadow: var(--shadow-md), 0 0 0 1px var(--terracotta);
+}
+
+@media (max-width: 900px) {
+  /* Profile: avatar column with meta / name / email / diet stacked
+     beside it instead of the email squeezing onto the name's line */
+  body[data-page="dashboard"] main .dash-page__profile {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 1rem;
+  }
+
+  body[data-page="dashboard"] main .dash-page__profile .dash-profile__avatar {
+    grid-row: 1 / span 4;
+  }
+
+  /* Horizontal sidebar nav: keep the scroll, drop the visible track */
+  body[data-page="dashboard"] main .dash-nav {
+    scrollbar-width: none;
+  }
+
+  body[data-page="dashboard"] main .dash-nav::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Today's plan compact row: the actions (Details + Add) used to crush
+   the meal name into a ~90px column — in Arabic that meant 4–5 broken
+   lines. The thumbnail stays a fixed 72px, the text block gets a real
+   flex basis so actions drop to a second row in narrow columns, and
+   the name clamps to two lines instead of wrapping word-per-line. */
+body[data-page="dashboard"] main .dash-page__today-meal {
+  flex-wrap: wrap;
+  row-gap: .55rem;
+}
+
+body[data-page="dashboard"] main .dash-page__today-meal-thumb,
+body[data-page="dashboard"] main .dash-page__today-meal img {
+  flex: none;
+  width: 72px;
+  height: 72px;
+}
+
+body[data-page="dashboard"] main .dash-page__today-meal-body {
+  flex: 1 1 11rem;
+  min-width: 0;
+}
+
+body[data-page="dashboard"] main .dash-page__today-meal-body strong {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+body[data-page="dashboard"] main .dash-page__today-actions {
+  margin-inline-start: auto;
+}
+
+/* Compact meal cards rendered inside the dashboard get the same
+   fixed thumbnail and a two-line title ceiling */
+body[data-page="dashboard"] main .meal-card--compact {
+  grid-template-columns: 72px minmax(0, 1fr);
+}
+
+body[data-page="dashboard"] main .meal-card--compact .meal-card__title {
+  display: -webkit-box;
+  overflow: hidden;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+body[data-page="dashboard"] main .meal-card--compact .meal-card__footer {
+  flex-wrap: wrap;
+}
+
+/* RTL: Arabic meal names get a taller line-height, and the actions
+   always take their own row, aligned under the text block */
+html[dir="rtl"] body[data-page="dashboard"] main .dash-page__today-meal-body strong {
+  font-size: .98rem;
+  line-height: 1.5;
+}
+
+html[dir="rtl"] body[data-page="dashboard"] main .dash-page__today-actions {
+  flex: 1 1 100%;
+  margin-inline-start: 0;
+  padding-inline-start: calc(72px + .9rem);
+}
+
+html[dir="rtl"] body[data-page="dashboard"] main .meal-card--compact .meal-card__title {
+  line-height: 1.45;
+}
+
+@media (max-width: 720px) {
+  /* Keep the wrapped actions aligned under the text block now that
+     the thumbnail is 72px (was 64px in the original rule) */
+  body[data-page="dashboard"] main .dash-page__today-actions {
+    padding-inline-start: calc(72px + .9rem);
+  }
+}

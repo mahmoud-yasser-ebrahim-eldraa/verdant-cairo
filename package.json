@@ -1,0 +1,18 @@
+{
+  "name": "verdant-cairo",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Verdant — bilingual Cairo healthy-food site (static demo)",
+  "scripts": {
+    "start": "python tools/serve.py 5173"
+  },
+  "keywords": [
+    "verdant",
+    "cairo",
+    "healthy-food",
+    "bilingual",
+    "static-site"
+  ],
+  "author": "Verdant demo contributors",
+  "license": "MIT"
+}

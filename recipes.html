@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recipes — Verdant</title>
+  <meta name="description" content="Cook it yourself with Verdant recipes: 10 chef-developed recipes from our Cairo kitchen, most ready in 30 minutes or less, with time, servings and nutrition up front.">
+  <meta property="og:title" content="Recipes — Verdant">
+  <meta property="og:description" content="10 healthy recipes from the Verdant kitchen. Most weeknight recipes are on the table in 30 minutes or less.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://verdant.example/recipes.html">
+  <meta property="og:image" content="https://verdant.example/assets/images/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Recipes — Verdant">
+  <meta name="twitter:description" content="10 healthy recipes from the Verdant kitchen. Most weeknight recipes are on the table in 30 minutes or less.">
+  <meta name="twitter:image" content="https://verdant.example/assets/images/og-cover.jpg">
+  <link rel="canonical" href="https://verdant.example/recipes.html">
+  <meta name="theme-color" content="#F26A1B">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/clash-display-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Shell bootstrap: runs before the stylesheets so a dismissed
+       announcement is already reflected in the reserved shell height.
+       Parser-blocking by design; it is not an event handler. -->
+  <script>
+    (function () {
+      try {
+        if (window.sessionStorage.getItem("verdant.announce") === "1") {
+          document.documentElement.classList.add("shell-announcement-dismissed");
+        }
+      } catch (err) { /* storage blocked: keep the reserved bar */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/fonts.css?v=8">
+  <link rel="stylesheet" href="assets/css/base.css?v=8">
+  <link rel="stylesheet" href="assets/css/layout.css?v=8">
+  <link rel="stylesheet" href="assets/css/components.css?v=8">
+  <link rel="stylesheet" href="assets/css/pages/recipes.css?v=8">
+  <link rel="stylesheet" href="assets/css/theme-market.css?v=8">
+  <link rel="stylesheet" href="assets/css/rtl.css?v=8">
+  <link rel="stylesheet" href="assets/css/i18n.css?v=8">
+  <link rel="stylesheet" href="assets/css/motion.css?v=8">
+</head>
+<body data-page="recipes">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero recipes-hero" aria-labelledby="recipes-hero-title">
+      <div class="container page-hero__inner">
+        <div class="page-hero__content recipes-hero__content">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="index.html">Home</a></li>
+              <li><span aria-current="page">Recipes</span></li>
+            </ol>
+          </nav>
+          <p class="eyebrow">From the Verdant kitchen</p>
+          <h1 id="recipes-hero-title">Cook it <span class="serif-italic">yourself.</span></h1>
+          <p class="lede recipes-hero__lede">
+            <strong><span data-recipe-count>10</span> recipes</strong> written for real weeknights:
+            most are on the table in 30 minutes or less, with the nutrition shown before you start
+            and nothing fussy to buy.
+          </p>
+          <div class="cluster recipes-hero__actions">
+            <a class="btn btn--primary" href="#recipes-browse">
+              <span>Browse recipes</span>
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+            </a>
+            <a class="btn btn--secondary" href="menu.html">Rather have us cook?</a>
+          </div>
+        </div>
+
+        <aside class="page-hero__aside recipes-hero__aside reveal" aria-label="Recipes at a glance">
+          <div class="stat">
+            <span class="stat__value" data-recipe-count>10</span>
+            <span class="stat__label">recipes to cook at home</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value">30<span class="recipes-hero__unit"> min</span></span>
+            <span class="stat__label">or less for most weeknight recipes</span>
+          </div>
+          <p class="muted recipes-hero__aside-note">Every recipe shows time, servings and nutrition before you start.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="recipes-featured-section" aria-labelledby="recipes-featured-title">
+      <div class="container">
+        <article id="recipes-featured" class="recipes-featured reveal" aria-busy="true">
+          <p class="muted recipes-featured__loading" aria-hidden="true">…</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="recipes-browse" class="recipes-browse" aria-labelledby="recipes-browse-title">
+      <h2 id="recipes-browse-title" class="sr-only">Browse recipes</h2>
+
+      <div class="filter-bar recipes-filter-bar" id="recipes-filter-bar">
+        <div class="container">
+          <div class="filter-row recipes-filter-row-main">
+            <div class="filter-search recipes-search">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+              <label class="sr-only" for="recipes-search">Search recipes</label>
+              <input class="input" id="recipes-search" type="search" name="q" placeholder="Search recipes, ingredients…" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="recipes-time">
+              <label class="recipes-time__label" for="recipes-max-time">Max time</label>
+              <select class="select recipes-time__select" id="recipes-max-time" name="maxTime">
+                <option value="">Any time</option>
+                <option value="15">Up to 15 min</option>
+                <option value="30">Up to 30 min</option>
+                <option value="45">Up to 45 min</option>
+              </select>
+            </div>
+            <p class="filter-count recipes-result-count" role="status" aria-live="polite">
+              <strong id="recipes-result-count">10</strong>
+              <span id="recipes-result-label">recipes</span>
+            </p>
+            <button type="button" class="filter-clear recipes-clear" id="recipes-clear-filters" data-clear-filters>Clear all</button>
+          </div>
+
+          <div class="filter-row recipes-chip-row">
+            <span class="recipes-filter-label" id="recipes-category-label">Category</span>
+            <div class="recipes-chips" role="group" aria-labelledby="recipes-category-label">
+              <button type="button" class="chip recipes-chip is-active" data-category="" aria-pressed="true">All</button>
+              <button type="button" class="chip recipes-chip" data-category="breakfast" aria-pressed="false">Breakfast</button>
+              <button type="button" class="chip recipes-chip" data-category="bowls" aria-pressed="false">Bowls</button>
+              <button type="button" class="chip recipes-chip" data-category="mains" aria-pressed="false">Mains</button>
+              <button type="button" class="chip recipes-chip" data-category="salads" aria-pressed="false">Salads</button>
+              <button type="button" class="chip recipes-chip" data-category="soups" aria-pressed="false">Soups</button>
+              <button type="button" class="chip recipes-chip" data-category="wraps" aria-pressed="false">Wraps</button>
+              <button type="button" class="chip recipes-chip" data-category="snacks" aria-pressed="false">Snacks</button>
+            </div>
+          </div>
+
+          <div class="filter-row recipes-chip-row">
+            <span class="recipes-filter-label" id="recipes-tags-label">Tags</span>
+            <div class="recipes-chips" role="group" aria-labelledby="recipes-tags-label">
+              <button type="button" class="chip recipes-chip" data-tag="vegan" aria-pressed="false">Vegan</button>
+              <button type="button" class="chip recipes-chip" data-tag="high-protein" aria-pressed="false">High protein</button>
+              <button type="button" class="chip recipes-chip" data-tag="gluten-free" aria-pressed="false">Gluten-free</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container recipes-results">
+        <div id="recipes-empty" class="recipes-empty" hidden></div>
+        <div id="recipes-grid" class="recipes-grid">
+          <div class="skeleton-card" aria-hidden="true"><span class="skeleton skeleton--media"></span><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--text"></span><span class="skeleton skeleton--text-short"></span><span class="skeleton skeleton--price"></span></div>
+          <div class="skeleton-card" aria-hidden="true"><span class="skeleton skeleton--media"></span><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--text"></span><span class="skeleton skeleton--text-short"></span><span class="skeleton skeleton--price"></span></div>
+          <div class="skeleton-card" aria-hidden="true"><span class="skeleton skeleton--media"></span><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--text"></span><span class="skeleton skeleton--text-short"></span><span class="skeleton skeleton--price"></span></div>
+          <div class="skeleton-card" aria-hidden="true"><span class="skeleton skeleton--media"></span><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--text"></span><span class="skeleton skeleton--text-short"></span><span class="skeleton skeleton--price"></span></div>
+          <div class="skeleton-card" aria-hidden="true"><span class="skeleton skeleton--media"></span><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--text"></span><span class="skeleton skeleton--text-short"></span><span class="skeleton skeleton--price"></span></div>
+          <div class="skeleton-card" aria-hidden="true"><span class="skeleton skeleton--media"></span><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--text"></span><span class="skeleton skeleton--text-short"></span><span class="skeleton skeleton--price"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight recipes-cta-section" aria-labelledby="recipes-cta-title">
+      <div class="container">
+        <div class="cta-band recipes-cta reveal">
+          <div>
+            <h2 id="recipes-cta-title">Rather have us cook?</h2>
+            <p>Chef-made meals with the same balance, cooked in our Maadi kitchen and delivered across Cairo in time for lunch or dinner.</p>
+          </div>
+          <div class="cta-band__actions">
+            <a class="btn btn--light" href="menu.html">
+              <span>Browse the menu</span>
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+            </a>
+            <a class="link-arrow recipes-cta__link" href="planner.html">Build my week</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="cart-root"></div>
+  <div id="search-root"></div>
+  <div id="modal-root"></div>
+  <div class="toast-root" id="toast-root" role="region" aria-label="Notifications" aria-live="polite"></div>
+  <div id="mobile-root"></div>
+
+  <script src="assets/js/data.js?v=8" defer></script>
+  <script src="assets/js/data-ar.js?v=8" defer></script>
+  <script src="assets/js/i18n-dictionary.js?v=8" defer></script>
+  <script src="assets/js/i18n-dictionary-eg.js?v=8" defer></script>
+  <script src="assets/js/i18n.js?v=8" defer></script>
+  <script src="assets/js/store.js?v=8" defer></script>
+  <script src="assets/js/ui.js?v=8" defer></script>
+  <script src="assets/js/layout.js?v=8" defer></script>
+  <script src="assets/js/pages/recipes.js?v=8" defer></script>
+  <script src="assets/js/motion.js?v=8" defer></script>
+  <script src="assets/js/pwa.js?v=8" defer></script>
+</body>
+</html>
