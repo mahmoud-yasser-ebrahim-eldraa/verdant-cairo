@@ -6,6 +6,8 @@ Curated open-source agent skills used by this project (a static healthy-food web
 
 `skills/verdant-brand/` is written for this project, not copied from the curated list below. It holds the Verdant brand/copy brief (`SKILL.md`), the complete Arabic copy deck (`COPY-AR.md`), the UI/pattern/attribute reference (`COPY-UI-AR.md`), the machine-readable inventory (`arabic-copy.csv`), the Arabic review that drove the v4 copy pass (`VERDANT-ARABIC-COPY-REVIEW.md`), and the deterministic extractor (`scripts/extract-copy.mjs`). It is **not** part of the 35-skill count.
 
+`skills/verdant-showcase/` is the project's case-study and visual portfolio: `SKILL.md` (idea, audience, stack, what was built, problems/solutions, results), `CASE-STUDY-AR.md` (full Arabic narrative), `SCREENSHOTS.md` (index and capture spec), and `screenshots/` (2× desktop/phone/tablet captures, no “Demo” wording). It is documentation only, not part of the deployed site. It is also outside the 35-skill count.
+
 ## Session skills (not curated)
 
 Two responsive-design skills are installed for this workspace under `.agents/skills/`, outside the curated `skills/` set and outside the 35 count:

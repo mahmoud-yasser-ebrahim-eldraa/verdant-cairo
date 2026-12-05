@@ -66,6 +66,8 @@ page).
 ## Screenshots
 
 Captured from a local server (`python tools/serve.py 5173`):
+For the full case study, stack notes, problems/solutions and high-quality 2× screenshot set
+(**no “Demo” images**), see [`skills/verdant-showcase/`](skills/verdant-showcase/README.md).
 
 ![Verdant home — English](docs/screenshots/home-en.png)
 

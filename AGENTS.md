@@ -71,7 +71,7 @@ dependency unless the plan is explicitly changed.
 │       ├── pwa.js                 # guarded, idle-time service-worker registration
 │       └── pages/<page>.js        # page-owned logic only
 ├── tools/serve.py                 # gzip preview server (local QA + screenshots)
-├── skills/                        # 35 curated open-source skills + verdant-brand (project-owned)
+├── skills/                        # 35 curated skills + verdant-brand + verdant-showcase
 ├── .agents/skills/                # responsive-design + responsiveness-check (session skills)
 ├── docs/
 │   ├── ARCHITECTURE.md          # BINDING contracts: tokens, classes, APIs, data, i18n/RTL
